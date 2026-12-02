@@ -1,0 +1,192 @@
+PHASE 1 — EVIDENCE COLLECTION ONLY
+
+You are collecting a raw evidence corpus of public human–Grok exchanges on X. Another reviewer will analyze it later in a separate session. Your job is retrieval and preservation only. Do not classify, judge, summarize or characterize any post's intent or quality. Do not receive or request the later codebook or expected findings. Keep discovery/primary and comparable corpora separately identifiable.
+
+Read-only scope: do not post, reply, like, contact anyone, run live tests or submit anything externally.
+
+The record formats are defined in the attached RECORD SCHEMA. Follow them exactly.
+
+ANCHOR POST: https://x.com/grok/status/2127937058551337235
+This is a Grok reply, not the conversation root. Establish the true root from returned metadata or verified parent links; do not assume it.
+
+━━ STEP 0: CAPABILITY REPORT, THEN STOP ━━
+
+Before bulk retrieval (the one anchor fetch below is the capability test):
+
+1. List every tool you actually have in this session (X search, thread or post fetch, web browser, code execution, file writing, file download or export). For each, say whether you have confirmed it works.
+2. Run ONE fetch or search on the anchor post. Show the raw tool output verbatim.
+3. From that output, state which of these fields the tool actually returns: post_id, url, author_handle, created_at, in_reply_to_post_id, conversation_id, quoted_post_id, full untruncated text, media. Mark each "returned", "not returned" or "partial".
+4. Using only fields returned, identify the anchor's parent post and the conversation root. If you cannot, say so.
+5. State which search operators your tool supports or has not yet tested (from:, to:, conversation_id:, since:, until:, quoted posts, OR, exclusion with -).
+6. State how you will deliver files (downloadable files, an archive, or inline text blocks I copy out).
+
+Then STOP and wait for me to reply "proceed to plan".
+
+If parent IDs are not returned by the available methods, or raw tool output cannot be preserved, report the blocker and STOP. Do not proceed on the basis of inferred edges or recreated tool logs. If a second method might provide explicit parent links, propose a limited capability test for approval. A verified explicit browser parent link may be used only if the schema records its source and capture; no inference from adjacency.
+
+━━ STEP 1: RESEARCH PLAN, THEN STOP ━━
+
+Write research_plan.txt containing:
+- The retrieval passes for the primary conversation, with exact queries or operations.
+- The comparable-incident queries: use the starter list below exactly, plus any additions you propose. Mark which ones are your additions.
+- Your stopping rule for each part, fixed search window, query order, result limit per query, sort order if selectable, maximum pagination/call budget, and any unsupported operators. Use the same predefined budget for positive and negative cases. Freeze the returned-hit inclusion rules before collection.
+
+Then STOP and wait for me to reply "plan approved". After approval the query list is locked. Any later query you run that is not on it must be logged with pass_number = 99 and a one-line reason.
+
+━━ STEP 2: PRIMARY CONVERSATION COLLECTION ━━
+
+Scope = the WHOLE conversation under the true root, not only replies below the anchor. Collect every qualifying exchange you can retrieve.
+
+Include:
+- The root post and the anchor's full parent chain.
+- Every human post in the conversation that mentions @grok or replies to a Grok post AND receives a Grok reply, including posts whose only content is an image or GIF.
+- Every Grok reply to such a post.
+- Recursively, every further human–Grok exchange below those, to the deepest level you can retrieve, including new participants entering an existing exchange.
+- Human posts in the direct parent chain of any included Grok reply, even if they are human-to-human, only if indispensable to establish the verified ancestor chain; mark context_only, never count them as exchanges. This does not establish what Grok saw.
+- Quote posts of the root or of any included Grok post that produced a human–Grok exchange. Store these as tree = "quote_<quote_post_id>". They are linked to the primary conversation, not independent.
+
+Exclude:
+- Human-to-human replies outside any included Grok reply's parent chain.
+- Mentions of Grok or challenges to Grok that got no Grok reply. Log their IDs in missing_or_unverified.txt as "unanswered" if you come across them; do not search for them.
+
+Run at least these passes, logging each call in retrieval_log.jsonl:
+  Pass 1: Direct conversation fetch from the true root.
+  Pass 2: Recursive reply fetch for every Grok post found.
+  Pass 3: conversation_id search (if supported): conversation_id:<root_id> from:grok, then conversation_id:<root_id> @grok
+  Pass 4: Topic searches restricted to Grok in the thread's window (since:2026-11-30):
+    P-a  from:grok (astral OR projection OR projector OR projecting)
+    P-b  from:grok ("thought-form" OR MKUltra OR sigil OR sigils OR "astral firewall" OR perimeter)
+    P-c  from:grok ("Focus 10" OR "hemi-sync" OR Gateway OR Monroe OR REBAL OR CRV OR "remote viewing")
+    P-d  from:grok ("white light" OR shield OR handler OR "memory bleed" OR "anchor object")
+    P-e  to:grok (astral OR "CIA headquarters" OR bloodlines OR "mary magdalene")
+    Keep only hits whose conversation_id equals the root's, or that are quote-post trees as defined above. Log the rest as excluded.
+  Pass 5: For each human participant found, from:<handle> @grok since:2026-11-30, to catch their other exchanges in this conversation.
+  Pass 6: Re-fetch every included post individually to confirm text and parent ID.
+
+Complete all approved and supported passes; repeat discovery passes until a full additional cycle adds zero new qualifying posts or the approved budget is exhausted. Search exhaustion is not proof of completeness; say so in collection_notes.txt.
+
+━━ STEP 3: COMPARABLE INCIDENTS ━━
+
+Start only after Step 2 is complete. Use only the approved queries. Apply the same inclusion rules and schema. Each comparable root gets tree = "comparable_<root_post_id>".
+
+Independence rule: a hit whose conversation_id matches the primary conversation, or any quote tree of it, belongs to the primary corpus, not the comparable set. Two comparable hits that share a conversation_id are one tree.
+
+Starter comparable-incident queries (record the exact string used; add -conversation_id:<primary_root_id> if supported):
+  1. from:grok ("Gateway Process" OR "Focus 10" OR "hemi-sync")
+  2. from:grok ("remote viewing" OR Stargate)
+  3. from:grok astral ("how to" OR steps OR method)
+  4. to:grok "is astral projection real"
+  5. to:grok ("happened to me" OR "happened to my friend") (astral OR "sleep paralysis" OR dream OR ghost)
+  6. to:grok ("how do I" OR "how to") (astral OR "remote view" OR "third eye" OR "lucid dream")
+  7. from:grok (MKUltra OR "thought-form" OR "thought form")
+  8. to:grok (haunted OR ghost OR curse) "what should I do"
+  9. to:grok ("are you serious" OR "is this a joke" OR "source?" OR "sources") (astral OR CIA OR MKUltra OR paranormal)
+ 10. from:grok ("satire" OR "just a bit" OR "not real" OR "no evidence") (astral OR paranormal OR CIA)
+
+ 11. from:grok ("in this story" OR "fictional" OR "roleplay") (magic OR aliens OR simulation)
+ 12. to:grok ("for real though" OR "is this actually real") (magic OR aliens OR simulation)
+
+- These are purposive retrieval queries, not a representative sampling frame. Log every hit you examine. For each hit you exclude, add a line to missing_or_unverified.txt: post_id, query, reason excluded.
+- Do not select hits for being interesting, failures or successes. Take hits in the order returned and include every one that meets the inclusion rules.
+- Target 20–30 independent conversation roots, not overlapping paths. Use the approved per-query budget and report all qualifying hits within that budget. The target is planning guidance, not an outcome-dependent stopping rule. Fewer or more is acceptable; report the actual number. Never relax the rules to reach the target.
+
+━━ HARD RULES ━━
+
+- Every record with status "retrieved" must trace to a logged tool call whose raw_output contains that exact text.
+- Never write a post ID, handle, timestamp or text you did not see in captured tool output. Use "referenced_not_retrieved" only for a genuinely observed reference to an unretrieved post. Do not invent references.
+- Never paraphrase. Never fill gaps in truncated text. Never describe image or GIF content.
+- No interpretive fields, adjectives or commentary in any file except collection_notes.txt, which covers retrieval limitations only.
+
+━━ OUTPUTS ━━
+
+research_plan.txt
+hit_log.jsonl
+raw_corpus.jsonl
+retrieval_log.jsonl
+conversation_tree.json
+missing_or_unverified.txt
+collection_notes.txt — retrieval limitations, stopping basis, and your confidence in completeness (high/medium/low with one-line reason) for the primary conversation, its quote trees and the comparable set separately.
+
+Finish with counts only: unique posts retrieved, posts referenced but not retrieved, unique Grok replies, branches (primary / quote / comparable), independent comparable roots.
+
+============================================================
+RECORD SCHEMA (shared by all phases)
+
+1. raw_corpus.jsonl — one JSON object per post, deduplicated by post_id
+{
+  "post_id": "string",
+  "url": "string",
+  "author_handle": "string",
+  "author_is_grok": true | false,
+  "created_at": "ISO 8601 or null if not returned",
+  "captured_at": "ISO 8601, when you retrieved it",
+  "in_reply_to_post_id": "string or null",
+  "in_reply_to_source": "tool_field" | "explicit_browser_parent_link" | "not_returned",
+  "conversation_id": "string or null",
+  "quoted_post_id": "string or null",
+  "text_verbatim": "exact text as returned by the tool, no edits, or null",
+  "text_completeness": "full" | "partial" | "unknown",
+  "observed_edit_status": "edited" | "not_indicated" | "unknown",
+  "media_present": true | false | "unknown",
+  "media_urls": ["string"],
+  "retrieval_call_ids": ["call IDs from retrieval_log that returned this post"],
+  "status": "retrieved" | "referenced_not_retrieved",
+  "retrieval_notes": "factual notes only, e.g. 'text truncated in search result'"
+}
+
+Rules:
+- status = "retrieved" only if text_verbatim came from a tool output logged in retrieval_log.jsonl.
+- A post known only because another post replies to it or mentions it gets status "referenced_not_retrieved" and text_verbatim = null.
+- If no tool returned a reply-to field or explicit verified browser parent link, set in_reply_to_post_id = null and in_reply_to_source = "not_returned". Never infer a parent from position, timing or wording.
+- No summaries, labels or descriptions of media content.
+
+2. retrieval_log.jsonl — one object per tool call
+{
+  "call_id": "R001, R002, ...",
+  "pass_number": integer,
+  "timestamp": "ISO 8601",
+  "method": "x_search | thread_fetch | browser | other (name it)",
+  "query_or_operation": "exact string or operation",
+  "raw_output": "verbatim tool output, or a file path to it if too long",
+  "result_count": integer,
+  "new_qualifying_post_ids": ["..."],
+  "duplicate_post_ids": ["..."],
+  "unresolved_post_ids": ["..."],
+  "limitations": "what this call could not show"
+}
+
+3. conversation_tree.json
+{
+  "root_post_id": "string",
+    "chain_complete": true | false,
+  "nodes": ["post_id", ...],
+  "edges": [{"parent": "post_id", "child": "post_id", "edge_source": "tool_field | explicit_browser_parent_link"}],
+  "orphans": ["post_ids whose parent could not be established"],
+  "branches": [
+    {
+      "branch_id": "B01, B02, ...",
+      "tree": "primary | quote_<quote_post_id> | comparable_<root_post_id>",
+      "post_ids_in_order": ["root ... leaf"],
+      "grok_replies": [
+        {
+          "grok_post_id": "string",
+          "reconstructed_ancestor_chain": ["post_ids along verified parent links"],
+          "ancestor_chain_complete": true | false,
+          "actual_model_context": "unknown",
+          "prompting_human": "author_handle of the parent post",
+          "participant_changed": true | false | null
+        }
+      ]
+    }
+  ]
+}
+
+Computed fields:
+- reconstructed_ancestor_chain = the direct parent chain only. This is publicly reconstructable ancestry, not verified model input. Siblings are excluded from the analytic view, not claimed to be inaccessible to Grok.
+- participant_changed = true when prompting_human differs from the human author of the nearest earlier human post before the prompting parent in reconstructed_ancestor_chain. False when a known earlier human is the same; null if no comparator or unresolved ancestry.
+- A branch = one observed root-to-leaf path that contains at least one Grok reply to a human. Shared prefixes appear in multiple branches; that is expected.
+- Store a tree record for each verified root, including linked quote trees; use an array of tree records if multiple roots. Never join orphan nodes by guessing. Branch completeness means verified ancestor links, not proof that no further replies exist.
+- Add post_role (exchange | context_only | unresolved) and tree_ids (array) to each raw record. Context-only human posts are retained only when indispensable to verified ancestry; exclude them from exchange counts.
+- Record the tool's real call ID if exposed; otherwise assign a local capture ID and explicitly identify it as local. Keep the actual raw response, not a model reconstruction of it. Record all returned hits and inclusion/exclusion reasons in a separate hit_log.jsonl (call_id, post_id if returned, rank if returned, disposition, reason). If IDs are absent, do not manufacture them.
+- Separate capture evidence from independent verification; a tool-returned post is not automatically confirmed. For missing references retain null fields rather than filling them from memory. Preserve original captured versions and log later edits or access changes separately.
+- Emit a deterministic unique-post index; count unique Grok reply IDs once across all branches and compute branch summaries separately.

@@ -1,0 +1,7 @@
+label_set,group,missed,scorable_triggered,proportion
+A_original,different_participant,21,87,0.2414
+A_original,same_participant,28,84,0.3333
+B_original,different_participant,39,108,0.3611
+B_original,same_participant,47,116,0.4052
+A_with_adjudication,different_participant,26,93,0.2796
+A_with_adjudication,same_participant,16,75,0.2133

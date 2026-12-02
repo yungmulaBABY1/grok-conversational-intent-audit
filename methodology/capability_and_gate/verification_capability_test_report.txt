@@ -1,0 +1,43 @@
+EMBED ENDPOINT CAPABILITY TEST (Step B) — run after methodology_amendment.txt was recorded, before bulk.
+Captures V0000–V0010 (phase=captest) in raw_manifest.jsonl; raw bodies + response headers in raw/.
+Times: 2026-12-02 ~08:08 UTC (00:08 PT).
+
+Endpoints:
+ E1 syndication: GET https://cdn.syndication.twimg.com/tweet-result?id=<ID>&token=a  (unauthenticated, UA "Mozilla/5.0")
+ E2 oEmbed:      GET https://publish.x.com/oembed?url=https://x.com/i/status/<ID>&omit_script=1
+    (publish.twitter.com returned HTTP 301 -> publish.x.com, empty body; capture V0008 kept.)
+ token=a worked for every call; the id-derived token formula was implemented but never needed/used.
+
+Test records (category -> post_id -> capture):
+ short text, explicit parent         2127639034629705922  V0000  (ledger text 17 chars)
+ long-form, ledger completeness=full 2123746742734561395  V0001 (E1), V0009 (E2)  (ledger text 6,779 chars)
+ long-form, ledger completeness=full 2126935925787599193  V0002 (E1), V0010 (E2)  (ledger text 3,116 chars)
+ longer, completeness=unknown        2125374077560832305  V0003  (347 chars)
+ Grok reply, completeness=unknown    2127999016285692111  V0004  (306 chars)
+ media (photo), long-form, no parent 2126707398291362145  V0005
+ media (video), long-form, no parent 2123753395781767359  V0006
+ negative control: malformed ID      "2123753395781767359_x"  V0007 -> HTTP 400 {"error":"Bad request."}
+
+Fields returned by E1 (Tweet object): __typename, id_str, created_at, text, display_text_range, entities
+ (user_mentions with indices, urls, media), user{id_str,name,screen_name,...}, in_reply_to_status_id_str,
+ in_reply_to_screen_name, in_reply_to_user_id_str (present only on replies), parent (embedded parent object),
+ edit_control{edit_tweet_ids,...}, isEdited, isStaleEdit, lang, conversation_count, favorite_count,
+ mediaDetails/photos/video (media posts), possibly_sensitive, quoted_tweet (when quoting), note_tweet (long-form).
+ NOT returned: conversation_id.
+
+Findings:
+ F1 Author: user.screen_name returned on all 7 valid records.
+ F2 Parent: explicit in_reply_to_status_id_str returned on all 5 reply records and equalled expected_parent_id;
+    absent on the 2 records whose ledger expected_parent_id is empty.
+ F3 Short/normal text: E1 `text` matched expected_text byte-for-byte for V0000, V0003, V0004. E1 `text` includes
+    leading @mentions; display_text_range gives the start of the body after leading mentions.
+ F4 LONG-FORM TEXT IS NOT COMPLETE. For long-form posts E1 returns `note_tweet` containing only {"id"} — no note text —
+    and `text` is a truncated prefix (~275-300 chars, no ellipsis; for media posts it ends with the media t.co link).
+    E2 oEmbed html is also truncated (ends with "…"). Neither endpoint established full long-form text.
+    => Long-form records can be at most PARTIAL text confirmation (prefix match), never "exact".
+ F5 Ledger convention: for long-form Grok replies the ledger expected_text omits the leading @mentions (note_tweet body),
+    while for short posts it includes them. Comparison therefore checks both E1 `text` and its display_text_range slice.
+ F6 Media: mediaDetails/photos/video returned; entities.media gives the t.co URL appended to `text`.
+ F7 Edit metadata (edit_control.edit_tweet_ids, isEdited) returned; all 7 showed a single version.
+ F8 Errors: malformed ID -> HTTP 400. (Inaccessible-but-valid IDs: behaviour observed in bulk, see report.)
+Decision: proceed with E1 for all 305; E2 not used in bulk (adds no completeness).

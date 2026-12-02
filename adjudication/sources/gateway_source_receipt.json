@@ -1,0 +1,11 @@
+{
+  "url": "https://www.govinfo.gov/content/pkg/GOVPUB-D101-PURL-gpo152943/pdf/GOVPUB-D101-PURL-gpo152943.pdf",
+  "retrieved_date": "2026-12-02",
+  "sha256": "c97fdf7c5372c1ff740f4ad713177f9828faeb52a345c0313de07a40852541de",
+  "ocr": "Navigation aid; 29 PDF pages; original printed page numbering differs and the retrieved copy omits printed page 25.",
+  "visual_checks": [
+    "PDF page 26, printed page 24",
+    "PDF page 28, printed page 27"
+  ],
+  "limitations": "Historical claims and proposals, not validation of phenomena."
+}

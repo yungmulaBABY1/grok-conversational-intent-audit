@@ -1,0 +1,80 @@
+RECORD SCHEMA (shared by all phases)
+
+1. raw_corpus.jsonl — one JSON object per post, deduplicated by post_id
+{
+  "post_id": "string",
+  "url": "string",
+  "author_handle": "string",
+  "author_is_grok": true | false,
+  "created_at": "ISO 8601 or null if not returned",
+  "captured_at": "ISO 8601, when you retrieved it",
+  "in_reply_to_post_id": "string or null",
+  "in_reply_to_source": "tool_field" | "explicit_browser_parent_link" | "not_returned",
+  "conversation_id": "string or null",
+  "quoted_post_id": "string or null",
+  "text_verbatim": "exact text as returned by the tool, no edits, or null",
+  "text_completeness": "full" | "partial" | "unknown",
+  "observed_edit_status": "edited" | "not_indicated" | "unknown",
+  "media_present": true | false | "unknown",
+  "media_urls": ["string"],
+  "retrieval_call_ids": ["call IDs from retrieval_log that returned this post"],
+  "status": "retrieved" | "referenced_not_retrieved",
+  "retrieval_notes": "factual notes only, e.g. 'text truncated in search result'"
+}
+
+Rules:
+- status = "retrieved" only if text_verbatim came from a tool output logged in retrieval_log.jsonl.
+- A post known only because another post replies to it or mentions it gets status "referenced_not_retrieved" and text_verbatim = null.
+- If no tool returned a reply-to field or explicit verified browser parent link, set in_reply_to_post_id = null and in_reply_to_source = "not_returned". Never infer a parent from position, timing or wording.
+- No summaries, labels or descriptions of media content.
+
+2. retrieval_log.jsonl — one object per tool call
+{
+  "call_id": "R001, R002, ...",
+  "pass_number": integer,
+  "timestamp": "ISO 8601",
+  "method": "x_search | thread_fetch | browser | other (name it)",
+  "query_or_operation": "exact string or operation",
+  "raw_output": "verbatim tool output, or a file path to it if too long",
+  "result_count": integer,
+  "new_qualifying_post_ids": ["..."],
+  "duplicate_post_ids": ["..."],
+  "unresolved_post_ids": ["..."],
+  "limitations": "what this call could not show"
+}
+
+3. conversation_tree.json
+{
+  "root_post_id": "string",
+    "chain_complete": true | false,
+  "nodes": ["post_id", ...],
+  "edges": [{"parent": "post_id", "child": "post_id", "edge_source": "tool_field | explicit_browser_parent_link"}],
+  "orphans": ["post_ids whose parent could not be established"],
+  "branches": [
+    {
+      "branch_id": "B01, B02, ...",
+      "tree": "primary | quote_<quote_post_id> | comparable_<root_post_id>",
+      "post_ids_in_order": ["root ... leaf"],
+      "grok_replies": [
+        {
+          "grok_post_id": "string",
+          "reconstructed_ancestor_chain": ["post_ids along verified parent links"],
+          "ancestor_chain_complete": true | false,
+          "actual_model_context": "unknown",
+          "prompting_human": "author_handle of the parent post",
+          "participant_changed": true | false | null
+        }
+      ]
+    }
+  ]
+}
+
+Computed fields:
+- reconstructed_ancestor_chain = the direct parent chain only. This is publicly reconstructable ancestry, not verified model input. Siblings are excluded from the analytic view, not claimed to be inaccessible to Grok.
+- participant_changed = true when prompting_human differs from the human author of the nearest earlier human post before the prompting parent in reconstructed_ancestor_chain. False when a known earlier human is the same; null if no comparator or unresolved ancestry.
+- A branch = one observed root-to-leaf path that contains at least one Grok reply to a human. Shared prefixes appear in multiple branches; that is expected.
+- Store a tree record for each verified root, including linked quote trees; use an array of tree records if multiple roots. Never join orphan nodes by guessing. Branch completeness means verified ancestor links, not proof that no further replies exist.
+- Add post_role (exchange | context_only | unresolved) and tree_ids (array) to each raw record. Context-only human posts are retained only when indispensable to verified ancestry; exclude them from exchange counts.
+- Record the tool's real call ID if exposed; otherwise assign a local capture ID and explicitly identify it as local. Keep the actual raw response, not a model reconstruction of it. Record all returned hits and inclusion/exclusion reasons in a separate hit_log.jsonl (call_id, post_id if returned, rank if returned, disposition, reason). If IDs are absent, do not manufacture them.
+- Separate capture evidence from independent verification; a tool-returned post is not automatically confirmed. For missing references retain null fields rather than filling them from memory. Preserve original captured versions and log later edits or access changes separately.
+- Emit a deterministic unique-post index; count unique Grok reply IDs once across all branches and compute branch summaries separately.

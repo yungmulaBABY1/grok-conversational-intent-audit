@@ -1,0 +1,47 @@
+METHODOLOGY AMENDMENT — Spot-check ledger verification (Option A)
+Recorded (UTC): 2026-12-02T08:07:52Z   (America/Los_Angeles: 2026-12-02 08:07 UTC)
+Recorded BEFORE any capability-test or bulk verification call.
+Authorizing instruction: investigator message "Proceed with Option A" (requirements 1-10).
+
+Ledger under verification: original_ledger.csv (copy of supplied attachment, byte-identical)
+  sha256 22ffb97c3835ad716a5fc78a57f66e82941b766bd15d8da28802918e60577fa6
+  305 rows: random 288 / mandatory 10 / random+mandatory 7 (17 mandatory total).
+  The original file and its expected evidence columns and sample are never modified;
+  results are written to a separate ledger with added columns.
+
+ORIGINAL METHOD (from investigator request): open each lookup URL in a browser and compare
+author, text and parent post ID.
+
+AMENDED METHOD:
+ 1. Primary channel for all 305 records: X public embed/syndication endpoint
+    https://cdn.syndication.twimg.com/tweet-result?id=<ID>&token=<t>
+    (supplementary: https://publish.twitter.com/oembed?url=https://x.com/i/status/<ID> only
+    if needed for text completeness, as documented in the capability test).
+    Unauthenticated HTTPS GET via curl from the verification box, ~1 request/second,
+    backoff on HTTP 429. Every raw response body saved byte-exact with capture UTC timestamp,
+    HTTP status and sha256.
+ 2. A bounded capability test (short text, long-form text, explicit parent, media) precedes bulk.
+ 3. Browser verification (performed separately by a browser-capable agent/investigator) retained for:
+    the 17 mandatory records, 10 randomly selected non-mandatory records (fixed, logged seed),
+    and every substantive embed discrepancy (contradiction, inaccessible, author/parent mismatch).
+ 4. Embed and browser results are reported separately, and their agreement reported separately.
+
+JUSTIFICATION:
+ - Browser checking of all 305 records was estimated at ~5-8 hours at ~1 min/record.
+ - The X post page shows the parent only by visual thread adjacency; establishing an explicit parent ID
+   requires navigating to the parent each time. The embed endpoint returns an explicit
+   in_reply_to_status_id_str field.
+ - Independence: the embed endpoint is a separate public delivery surface (used by website embeds) from
+   the authenticated X API / x MCP tools used for collection. The x MCP tools are NOT used in this
+   verification.
+
+KNOWN LIMITATIONS AT TIME OF AMENDMENT:
+ - The embed endpoint is operated by the same platform; it is independent of the collection channel,
+   not of the platform. It is undocumented and may change, rate-limit or omit fields.
+ - Whether it returns complete long-form (note_tweet) text is to be established in the capability test;
+   truncated text will never be treated as fully verified.
+ - Visibility may differ from authenticated/browser views (e.g. protected, age-restricted, withheld
+   posts). An inaccessible result is not evidence of deletion or fabrication.
+
+Scope: collection verification only. No classification of conversational intent, no evaluation of model
+behavior, no research conclusions.

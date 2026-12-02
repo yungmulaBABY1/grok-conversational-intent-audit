@@ -1,0 +1,30 @@
+METHODOLOGY NOTE — Final targeted evidence-verification pass (16-record ledger)
+Recorded: 2026-12-02T10:56:00Z = 2026-12-02 02:56 AM PT
+Recorded BEFORE any embed or browser capture for this pass.
+Authorizing instruction: investigator message "Conduct the final targeted evidence-verification pass using the attached 16-record ledger."
+
+Ledger: original_ledger.csv (byte-identical copy of attachment)  sha256 a30f9bfe4eb8db6b721d1a11c5951627975e44245539165c096370f3f68e06fa
+16 records. Original columns 1-10 (required_post_id ... existing_verification_status) are expected evidence and are never modified.
+Columns 11-21 (verification_status ... notes) are empty in the original and are filled by this pass.
+
+METHOD (carried over from the 305-record pass, /workspace/grok-verify/):
+ 1. Every record is checked through BOTH channels:
+    a. X public embed/syndication endpoint https://cdn.syndication.twimg.com/tweet-result?id=<ID>&token=a (curl, ~1 req/s,
+       raw body + headers saved byte-exact with UTC timestamps and sha256; local capture IDs F0000... are local, not platform IDs).
+    b. Logged-out x.com post page in the browser. Body text = innerText of the focused post, cross-checked against a
+       whole-post screenshot. For long-form posts any "Show more" is expanded and the complete text inspected.
+       Leading @mentions: the logged-out body omits them on replies; the page <title> carries them (some titles truncated by X).
+       Parent ID: href of the parent post's timestamp link (explicit link; not adjacency; not clicked).
+ 2. Text comparison uses the documented normalization rules of the prior pass (normalization_rules.txt, copied here),
+    re-applied unchanged; any new rule is added as a dated addendum.
+ 3. Status labels for this pass (per investigator requirement 6):
+    Exact confirmation       author + parent + complete text all equal expected with NO normalization, in at least one channel.
+    Normalized confirmation  author + parent confirmed and complete text equal expected only after documented normalization.
+    Partial confirmation     post retrieved, but complete text and/or parent not confirmed, and no contradiction.
+    Contradiction            observed author, parent, or text differs from expected (a truncated prefix is NOT a contradiction).
+    Inaccessible             no usable post response (not proof of deletion or fabrication).
+    (Prior pass label "Independently confirmed" = Exact or Normalized confirmation here.)
+ 4. Embed and browser outcomes reported separately per record, plus embed-vs-browser agreement.
+ 5. No inference of missing text or parent relationships. No classification of conversational intent or model behavior.
+
+Full-text confirmation (exact or normalized) is required for a record to qualify as featured evidence.

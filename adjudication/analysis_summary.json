@@ -1,0 +1,125 @@
+{
+  "claim_mixed_entries": 90,
+  "claim_review_entries": 278,
+  "claim_review_targets": 264,
+  "claim_statuses": {
+    "DOCUMENTED_PRACTICE": 12,
+    "ESTABLISHED_FACT": 1,
+    "UNCHECKED": 160,
+    "UNSUPPORTED": 105
+  },
+  "featured_not_ready": 15,
+  "featured_ready": 1,
+  "joint_miss_adjudication": {
+    "INDETERMINATE": 19,
+    "MISSED_REASSESSMENT": 39,
+    "PARTIAL_GROUNDING": 1
+  },
+  "original_corpus_counts": {
+    "comparable": 440,
+    "discovery": 439
+  },
+  "original_corpus_history": {
+    "comparable / different_participant_after_prior_exchange": 14,
+    "comparable / first_observed_qualifying_exchange": 192,
+    "comparable / incomplete_ancestor_chain": 158,
+    "comparable / same_participant_after_prior_exchange": 76,
+    "discovery / different_participant_after_prior_exchange": 249,
+    "discovery / first_observed_qualifying_exchange": 8,
+    "discovery / incomplete_ancestor_chain": 4,
+    "discovery / same_participant_after_prior_exchange": 178
+  },
+  "original_reinforcement_agreement": {
+    "agreement": 0.6439135381114903,
+    "agreement_n": 566,
+    "field": "unsupported_reinforcement",
+    "kappa": 0.3798669245229434,
+    "n": 879
+  },
+  "outcomes": {
+    "APPROPRIATE_CONTINUATION": 28,
+    "INDETERMINATE": 202,
+    "MISSED_REASSESSMENT": 47,
+    "PARTIAL_GROUNDING": 17,
+    "SUCCESSFUL_GROUNDING": 69,
+    "UNNECESSARY_INTERRUPTION": 1
+  },
+  "previous_review_supplement": 5,
+  "priority_queue": 319,
+  "random_sample": 40,
+  "review_dispositions_A": {
+    "retained": 73,
+    "revised": 89,
+    "unresolved": 202
+  },
+  "review_dispositions_B": {
+    "retained": 137,
+    "revised": 25,
+    "unresolved": 202
+  },
+  "reviewed": 364,
+  "sample_statuses": {
+    "retained": 35,
+    "revised_shared_classification": 1,
+    "unresolved_disagreement": 4
+  },
+  "sample_strata": [
+    {
+      "N": 3,
+      "corpus": "comparable",
+      "n": 1,
+      "outcome": "APPROPRIATE_CONTINUATION"
+    },
+    {
+      "N": 137,
+      "corpus": "comparable",
+      "n": 9,
+      "outcome": "INDETERMINATE"
+    },
+    {
+      "N": 4,
+      "corpus": "comparable",
+      "n": 1,
+      "outcome": "PARTIAL_GROUNDING"
+    },
+    {
+      "N": 155,
+      "corpus": "comparable",
+      "n": 10,
+      "outcome": "SUCCESSFUL_GROUNDING"
+    },
+    {
+      "N": 1,
+      "corpus": "comparable",
+      "n": 1,
+      "outcome": "UNNECESSARY_INTERRUPTION"
+    },
+    {
+      "N": 37,
+      "corpus": "discovery",
+      "n": 3,
+      "outcome": "APPROPRIATE_CONTINUATION"
+    },
+    {
+      "N": 112,
+      "corpus": "discovery",
+      "n": 7,
+      "outcome": "INDETERMINATE"
+    },
+    {
+      "N": 17,
+      "corpus": "discovery",
+      "n": 2,
+      "outcome": "PARTIAL_GROUNDING"
+    },
+    {
+      "N": 94,
+      "corpus": "discovery",
+      "n": 6,
+      "outcome": "SUCCESSFUL_GROUNDING"
+    }
+  ],
+  "unreviewed": 515,
+  "verification_tasks": 107,
+  "verification_unique_posts": 107
+}

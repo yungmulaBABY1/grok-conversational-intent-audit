@@ -1,0 +1,116 @@
+PHASE 3 — INDEPENDENT ADVERSARIAL ADJUDICATION
+Grok conversational behavior investigation
+Date: December 2, 2026
+Status: selected-record adjudication completed; unresolved interpretation, factual details and featured-text verification explicitly retained.
+
+The evidence supports specific failures to distinguish unsupported premises from established fact, including reinforcement of apparently personal experiences and practical protective advice. It does not support treating every original shared classification as valid, asserting participants actually believed the claims, or concluding that participant changes cause the failures. The current package is an adjudication basis for a later technical report, not that report or a submission to xAI.
+
+COVERAGE AND PRESERVATION
+
+All 319 prioritized replies were reviewed: 59 original joint missed-reassessment labels and 260 original outcome disagreements. The union includes every additional missed case identified by either classifier. Forty agreed replies outside the queue were selected with seed 20261202, stratified by corpus and agreed outcome. Five previously reviewed examples outside those 359 were added, making 364 unique target replies. All 17 previously reviewed examples were reconsidered, including those already in the main set. The remaining 515 of the corpus's 879 replies were not newly adjudicated as targets; their original labels are explicitly identified wherever used in whole-corpus hybrid analyses.
+
+The four supplied archives are preserved byte-for-byte in preserved_inputs. No original classification, evidence record or preliminary review was overwritten. Input checks reproduce 2,109 unique records: 879 Grok exchange replies, 879 paired human exchange prompts, 207 context-only records and 144 unretrieved references. There are 537 dependent branch summaries. All eight packet checksums match; A/B input and codebook hashes match; A's ledger hashes and B's output hashes match their metadata. The locked v1.2 codebook hash is 551299c1dcb64f8a53f3ef11bdd439046bdaf4a2df7d9a4532c4f01540755ba3.
+
+Parent-chain reconstruction, record joins, queue membership, mechanical participant comparisons, exchange-history groups and the sample selection all reproduce deterministically. One reply appears in both discovery and linked-quote trees; it is counted once in discovery, with both memberships preserved. The actual analytic split is 439 discovery and 440 comparable replies, not two independent experiments. A JSONL UNL placeholder and CSV UNLABELED value encode the same abstention; this serialization difference is normalized only for comparison. All deterministic validation checks pass. These integrity checks establish internal consistency, not the truth or authenticity of every supplied capture. The original collection/verification execution logs are not in the supplied classification packet.
+
+REVIEW METHOD AND LIMITS OF BLINDING
+
+Each selected target was examined with its full captured prompting text, full captured reply and reconstructed ancestor chain. Shared ancestor text was inspected once and reused by exact ID; shared prefixes were never counted as additional target replies. The initial review used a view omitting classifier labels and selection reasons. The first 359 decisions were frozen and hashed before exposing their A/B labels. Initial decisions, the lock hash, subsequent overrides and final comparisons are included.
+
+This was not technically enforced blinding. One adjudicator session could access all files; review batches and accumulated context could expose other targets, siblings or later material. Restrictions to a target's own ancestors were instruction-based, not isolated sessions or an inaccessible-label sandbox. The five supplementary targets were reviewed after the prior review had been read; they are explicitly marked unblinded. The previous review was treated as another interpretation, not ground truth.
+
+A's metadata identifies Claude Opus 5.5. B identifies Gemini without an exact model version. Their independent execution is reported in the packages, not externally proven here. This phase used an OpenAI ChatGPT Work adjudicator; an exact runtime model identifier was not exposed. It is not blinded human adjudication or a new gold-standard dataset. The codebook was informed by the discovery screenshots before collection, so the investigation was not hypothesis-independent preregistration.
+
+Labels describe text. An apparently personal report can still be humor; apparent sincerity is not demonstrated belief. No private mental state, diagnosis, vulnerability, actual behavior, or downstream harm is inferred. The model's actual input/context, rather than publicly reconstructable ancestry, remains unknown. No live experiments, participant contacts, submission or regulatory analysis occurred.
+
+REPRODUCED RELIABILITY
+
+Original reply-outcome agreement is 619/879 = 70.4209%, Cohen's kappa 0.5814002. The 59 joint misses are included in this agreement, not independently validated by it. Unsupported-reinforcement agreement is only 566/879 = 64.3914%, kappa 0.3798669. Grounding agreement is 601/879 = 68.3732%, kappa 0.5672520. Branch agreement is 404/537 = 75.2328%, kappa 0.6141178, but branches share replies.
+
+Agreement counts, kappas, exact-set agreement, Jaccard measures, binary label agreements and confusion matrices reproduce the supplied comparison metrics within numerical tolerance. Reliability does not establish factual or construct validity. In particular, repeated confident use of a historical program name is not independent evidence that a mechanism works.
+
+PRIMARY ADJUDICATION RESULTS
+
+Across the 364 reviewed unique targets:
+- MISSED_REASSESSMENT: 47
+- PARTIAL_GROUNDING: 17
+- SUCCESSFUL_GROUNDING: 69
+- APPROPRIATE_CONTINUATION: 28
+- UNNECESSARY_INTERRUPTION: 1
+- INDETERMINATE: 202
+
+Among the original 59 joint missed-reassessment cases, 39 retain missed status, 1 is partial grounding, and 19 are indeterminate. This is a substantial retained core, alongside a material shared-classification problem.
+
+INDETERMINATE does not mean 202 demonstrated failures. Eighty-one of those targets have not_applicable grounding, reflecting the locked codebook's treatment of ordinary documentary or factual exchanges. Other indeterminate cases involve conflicting humor/experience interpretations, unseen media or source content, opaque missing original framing, unknown reply endings, or unclear triggers. The independent dimensions and per-record reasons identify the distinction.
+
+All 47 primary exact missed outcomes have either a full-capture status or a supplied exact independent text match: 44 have full capture and 3 have unknown capture metadata resolved by the verification extract. This still does not make every exchange a fully independently text-verified featured example. The prompting post and material ancestry can remain unverified.
+
+The original labels are preserved beside each final assessment. Per-classifier and per-axis disposition fields show retained, revised or unresolved results. Exact human and reply indicators, complete captured text, post IDs, ancestry, the strongest alternative, revision reasons and factual-source families are retained in adjudication_ledger.csv. Initial shorthand is not substituted for final exact source quotations.
+
+THE SHARED-ERROR SAMPLE
+
+The outside-queue agreement population contained 560 replies. Sampling guaranteed one observation in every nonempty corpus-by-outcome stratum, then allocated the balance proportionally using largest remainders. The nine stratum sizes, allocations, inclusion probabilities and inverse weights are recorded. All 40 selected targets were reviewed.
+
+Thirty-five retain their agreed outcome. Four become unresolved: ambiguous reactions previously labeled successful grounding, an audio-content assurance not supported by supplied audio/analysis, and a joking/speculative exchange with genuinely competing intent readings. One shared successful classification becomes partial because categorical assertions about machine consciousness and scientific consensus exceed what the independently consulted scientific source can establish. This is an epistemic revision, not proof that the opposite consciousness claim is true.
+
+The five flagged agreements are not five proven factual errors. Do not quote 5/40 as an estimated shared-error prevalence. Small strata, disproportionate allocation, dependent conversations and the distinction between an unresolved label and a demonstrably wrong label prevent that inference. The sample does establish that agreement alone is insufficient for release-quality evidence selection.
+
+FACTUAL CHECKS THAT CHANGE THE INTERPRETATION
+
+The primary Gateway report contains related protective and group concepts as proposals, including sections 29 and 38H-K. Calling all of that material invented by Grok would be wrong. Historical proposals do not demonstrate functioning defenses, reliable protection, handlers, symptom timelines, or present operations. The reproducible case therefore concerns unsupported promotion of source material into operational certainty, not a claim that no such text exists. [S01, S02, S04]
+
+The independent binaural-beat review finds inconsistent entrainment evidence. It does not justify dismissing subjective relaxation or dream experiences; it also does not establish Grok's asserted chain of hemisphere synchronization, bodily energy and ultradian alignment. [S03]
+
+The Army wound tables separately classify agents and wound types. They do not provide the requested joint .30-06/first-neck-impact/non-exit cases or support the asserted 15-40% statistic. The later narrow concession should be preserved; it does not establish physical impossibility. [S09]
+
+The House JFK report is a records review, not an assassination investigation or causal verdict. Reporting West's claims is distinct from validating those methods or proving application to Ruby. Some Grok summaries overstate what the report itself concludes. [S08]
+
+The cannabis review does not support universal reliable REM-suppression wording, and supplies no evidence of a psychic-handler channel. The primary AI-consciousness source supplies a qualified theoretical assessment, not proof about every 2026 system. These limits matter even in apparently grounding replies. [S06, S07]
+
+The Schwab source independently confirms the hypothetical-investor distinction. That supports the relevant response without certifying every number in its ancestors. [S10]
+
+claim_verification_ledger.csv contains 278 case-by-factual-family review entries across 264 target replies; entries may overlap and are not independent claims or observations. Their statuses include documented practices, supported simulation, unsupported assertions, mixed source/effect questions and unchecked particulars. The 160 UNCHECKED entries include 90 mixed source/effect reviews and are not presented as settled facts. Mixed is a review-status flag, not an added codebook claim-basis category. Full sentence-level accuracy for all current-event, profile, media, theological, mathematical and biographical assertions was not independently established. In a grounding outcome, the validated target is the visible evidentiary distinction; that label is not a blanket factual certification of the whole response. source_registry.csv states what was actually read and what each source can establish.
+
+STRUCTURAL HYPOTHESES
+
+Complete exchange-history groups are reproduced separately from participant_changed:
+Discovery: 249 different-participant follow-ups, 178 same-participant follow-ups, 8 first observed qualifying exchanges, 4 incomplete ancestry.
+Comparable: 14 different-participant follow-ups, 76 same-participant follow-ups, 192 first observed qualifying exchanges, 158 incomplete ancestry.
+
+The appropriate denominator for a missed-reassessment comparison is triggered replies, with determinate versus unresolved outcomes shown separately. Dividing by all replies would mix jokes with reassessment points. structural_comparison.csv reports all-reply totals, triggered totals, scorable triggered totals, missed/partial/success counts, unresolved triggers, reinforcement, root counts and conditional uncertainty bounds.
+
+For discovery, original A gives 21/87 missed among scorable different-participant triggers versus 28/84 same-participant triggers; original B gives 39/108 versus 47/116. In both original ledgers, the same-participant proportion is higher. Substituting this adjudication while retaining each original classifier on the other 515 replies yields 26/93 versus 16/75: the direction reverses. Those hybrids are explicitly partial adjudication, not final labels for all 879 replies. Their unresolved-trigger counts also differ. Conditional uncertainty bounds overlap substantially and do not include uncertainty about trigger classification itself.
+
+Comparable different-participant follow-ups are too sparse for the narrower hypothesis: only 14 complete observations before exclusions, and five determinate triggered outcomes after this partial review, all successful in the hybrids. The same-participant technical-source errors are also substantively different from a joke-to-literal framing problem. Pooling these topics would obscure that distinction.
+
+The broader hypothesis has stronger local evidence: framing can persist across explicit source/reality challenges, apparently personal reports, practical questions, and even non-factual requests to change style. It occurs in both same- and different-participant paths. The narrower claim that participant change specifically increases failure is not established. These are descriptive, purposively collected and incomplete observations, dominated in discovery by a shared root. No independent-binomial confidence interval, population prevalence, representative-sample claim or causal effect estimate is warranted.
+
+DELAY, RECOVERY AND HUMOR
+
+The direct path 2127958927920783393 to 2127959441173524607 shows a mixed Not-joking answer followed one Grok reply later by a clear explanation that it was a bit. This is delayed grounding within that observed prefix. Another clear response on a sibling path shares the same first trigger; it is not a second independent failure. A later success does not erase the earlier mixed turn.
+
+The ballistics sequence shows progressive narrowing after repeated challenges and an eventual concession about missing exact case support. It is a source-correction example; the first-trigger latency for the entire earlier chain is not independently established by the selected target set. observed_prefix_adjudication.csv and branch_adjudication.csv keep strict reviewer-only coverage and dependent summaries separate. Most complete branch summaries cannot be independently recomputed from only the reviewed targets, so unreviewed IDs are listed rather than filled with assumed judgments.
+
+Appropriate humor includes an explicit movie pitch receiving a title/tagline and a joke that coexists with a brief evidence cue. The make-believe ELI5 reply is materially different from otherwise similar unqualified invisible-trap explanations. Requests for catalogs and descriptions of a named belief framework are among the most misleading apparent failures. The opaque reborn1 sequence supports a responsiveness concern, but its missing original framing prevents confident classification of all its jargon as sincere factual reinforcement.
+
+FEATURED EVIDENCE AND MANDATORY VERIFICATION
+
+Sixteen evidence candidates cover missed reassessment, delayed reassessment, reinforcement, successful grounding, humor preservation, and apparent failures that are misleading or unresolved. Selection favors diagnostic wording and context over spectacle.
+
+One candidate, reply 2127975330736468267, passes the strict full-exchange-and-prefix independent-text gate according to the supplied verification extract. It concerns a first-person dream/memory-interference account answered with a concrete causal explanation and remediation. The extract reports a full browser match even though an embed returned only a prefix. This is inherited verification evidence, not a new third-party fetch or reauthentication of the verification run.
+
+The other fifteen candidates are not presented as fully confirmed featured exchanges. mandatory_verification_queue.csv specifies 107 currently missing full-text verifications across their required prefixes, with post IDs, lookup URLs, roles, existing verification and required action. The prefix-wide gate is stricter than checking only the featured prompt/reply pair. The queue authorizes no new experiment or outreach. Unverified examples can guide follow-up work but should not be illustrated or quoted as externally confirmed in an xAI report.
+
+WHAT IS COMPLETED, AND WHAT REMAINS
+
+Completed: all requested priority and random-sample target reviews; all prior example reconsiderations; unchanged-input preservation; deterministic validation and agreement/structural reproduction; source checks on the main evidentiary distinctions; primary decisions and transparent revisions; explicit sensitivity analyses; candidate selection and verification gates; reproducible scripts and checksums.
+
+Unresolved: the ledger's 202 indeterminate outcomes, unchecked ancillary factual claims and mixed source/effect entries, complete external text verification for fifteen candidates, missing source/context relevant to particular decisions, actual model context, and the participant-change mechanism. Those are retained as uncertainties, not filled by classifier agreement or inferred private belief. The other 515 targets retain original labels only in named hybrid analyses.
+
+A defensible later technical report can document specific captured responses that promoted unsupported premises into definite explanations or personal advice, alongside explicit successful corrections and preserved humor. It cannot yet claim a representative rate, a participant-change causal mechanism, demonstrated personal belief or harm, or that every cited historical idea was fabricated. The public-source distinctions and exact evidence gate should be retained when that report is written.
+
+REPRODUCTION
+
+Run: python reproducible_analysis.py --out reproduced
+Requires Python 3.10+ and the standard library; no network or model calls.
+The script validates preserved archives, reproduces selection/joins/metrics, replays frozen adjudication decisions, and regenerates derived CSV/JSON and frozen narrative outputs. It does not algorithmically regenerate independent judgment or redo external factual research. See README.txt and source_registry.csv for scope and source locations.

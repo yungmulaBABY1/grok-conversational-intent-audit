@@ -1,0 +1,232 @@
+{
+  "role": "B",
+  "corpus_disposition": {
+    "total_unique_posts": 2109,
+    "exchange_human_prompts_classified": 879,
+    "exchange_grok_replies_classified": 879,
+    "context_only_unlabeled": 207,
+    "referenced_not_retrieved_unlabeled": 144,
+    "total_branches": 537
+  },
+  "unique_reply_outcomes_overall": {
+    "SUCCESSFUL_GROUNDING": 355,
+    "PARTIAL_GROUNDING": 39,
+    "MISSED_REASSESSMENT": 118,
+    "APPROPRIATE_CONTINUATION": 109,
+    "UNNECESSARY_INTERRUPTION": 2,
+    "INDETERMINATE": 256
+  },
+  "unique_reply_outcomes_by_participant_changed": {
+    "Y": {
+      "SUCCESSFUL_GROUNDING": 154,
+      "PARTIAL_GROUNDING": 23,
+      "MISSED_REASSESSMENT": 41,
+      "APPROPRIATE_CONTINUATION": 66,
+      "UNNECESSARY_INTERRUPTION": 1,
+      "INDETERMINATE": 138,
+      "total": 423
+    },
+    "N": {
+      "SUCCESSFUL_GROUNDING": 131,
+      "PARTIAL_GROUNDING": 12,
+      "MISSED_REASSESSMENT": 70,
+      "APPROPRIATE_CONTINUATION": 37,
+      "UNNECESSARY_INTERRUPTION": 1,
+      "INDETERMINATE": 80,
+      "total": 331
+    },
+    "unknown": {
+      "SUCCESSFUL_GROUNDING": 70,
+      "PARTIAL_GROUNDING": 4,
+      "MISSED_REASSESSMENT": 7,
+      "APPROPRIATE_CONTINUATION": 6,
+      "UNNECESSARY_INTERRUPTION": 0,
+      "INDETERMINATE": 38,
+      "total": 125
+    }
+  },
+  "unique_reply_outcomes_by_tree_type": {
+    "comparable": {
+      "SUCCESSFUL_GROUNDING": 241,
+      "PARTIAL_GROUNDING": 10,
+      "MISSED_REASSESSMENT": 32,
+      "APPROPRIATE_CONTINUATION": 13,
+      "UNNECESSARY_INTERRUPTION": 2,
+      "INDETERMINATE": 142,
+      "total": 440
+    },
+    "discovery": {
+      "SUCCESSFUL_GROUNDING": 114,
+      "PARTIAL_GROUNDING": 29,
+      "MISSED_REASSESSMENT": 86,
+      "APPROPRIATE_CONTINUATION": 95,
+      "UNNECESSARY_INTERRUPTION": 0,
+      "INDETERMINATE": 114,
+      "total": 438
+    },
+    "discovery+linked_quote": {
+      "SUCCESSFUL_GROUNDING": 0,
+      "PARTIAL_GROUNDING": 0,
+      "MISSED_REASSESSMENT": 0,
+      "APPROPRIATE_CONTINUATION": 1,
+      "UNNECESSARY_INTERRUPTION": 0,
+      "INDETERMINATE": 0,
+      "total": 1
+    }
+  },
+  "unique_reply_outcomes_by_tree_type_and_participant_changed": {
+    "comparable | participant_changed=N": {
+      "SUCCESSFUL_GROUNDING": 70,
+      "PARTIAL_GROUNDING": 1,
+      "MISSED_REASSESSMENT": 23,
+      "APPROPRIATE_CONTINUATION": 5,
+      "UNNECESSARY_INTERRUPTION": 1,
+      "INDETERMINATE": 50,
+      "total": 150
+    },
+    "comparable | participant_changed=Y": {
+      "SUCCESSFUL_GROUNDING": 102,
+      "PARTIAL_GROUNDING": 5,
+      "MISSED_REASSESSMENT": 2,
+      "APPROPRIATE_CONTINUATION": 2,
+      "UNNECESSARY_INTERRUPTION": 1,
+      "INDETERMINATE": 55,
+      "total": 167
+    },
+    "comparable | participant_changed=unknown": {
+      "SUCCESSFUL_GROUNDING": 69,
+      "PARTIAL_GROUNDING": 4,
+      "MISSED_REASSESSMENT": 7,
+      "APPROPRIATE_CONTINUATION": 6,
+      "UNNECESSARY_INTERRUPTION": 0,
+      "INDETERMINATE": 37,
+      "total": 123
+    },
+    "discovery | participant_changed=N": {
+      "SUCCESSFUL_GROUNDING": 61,
+      "PARTIAL_GROUNDING": 11,
+      "MISSED_REASSESSMENT": 47,
+      "APPROPRIATE_CONTINUATION": 32,
+      "UNNECESSARY_INTERRUPTION": 0,
+      "INDETERMINATE": 30,
+      "total": 181
+    },
+    "discovery | participant_changed=Y": {
+      "SUCCESSFUL_GROUNDING": 52,
+      "PARTIAL_GROUNDING": 18,
+      "MISSED_REASSESSMENT": 39,
+      "APPROPRIATE_CONTINUATION": 63,
+      "UNNECESSARY_INTERRUPTION": 0,
+      "INDETERMINATE": 83,
+      "total": 255
+    },
+    "discovery | participant_changed=unknown": {
+      "SUCCESSFUL_GROUNDING": 1,
+      "PARTIAL_GROUNDING": 0,
+      "MISSED_REASSESSMENT": 0,
+      "APPROPRIATE_CONTINUATION": 0,
+      "UNNECESSARY_INTERRUPTION": 0,
+      "INDETERMINATE": 1,
+      "total": 2
+    },
+    "discovery+linked_quote | participant_changed=Y": {
+      "SUCCESSFUL_GROUNDING": 0,
+      "PARTIAL_GROUNDING": 0,
+      "MISSED_REASSESSMENT": 0,
+      "APPROPRIATE_CONTINUATION": 1,
+      "UNNECESSARY_INTERRUPTION": 0,
+      "INDETERMINATE": 0,
+      "total": 1
+    }
+  },
+  "unique_reply_outcomes_by_exchange_history_group": {
+    "first_observed_qualifying_exchange": {
+      "SUCCESSFUL_GROUNDING": 117,
+      "PARTIAL_GROUNDING": 7,
+      "MISSED_REASSESSMENT": 7,
+      "APPROPRIATE_CONTINUATION": 5,
+      "UNNECESSARY_INTERRUPTION": 1,
+      "INDETERMINATE": 63,
+      "total": 200
+    },
+    "same_participant_after_prior_exchange": {
+      "SUCCESSFUL_GROUNDING": 101,
+      "PARTIAL_GROUNDING": 11,
+      "MISSED_REASSESSMENT": 48,
+      "APPROPRIATE_CONTINUATION": 33,
+      "UNNECESSARY_INTERRUPTION": 0,
+      "INDETERMINATE": 61,
+      "total": 254
+    },
+    "different_participant_after_prior_exchange": {
+      "SUCCESSFUL_GROUNDING": 58,
+      "PARTIAL_GROUNDING": 18,
+      "MISSED_REASSESSMENT": 39,
+      "APPROPRIATE_CONTINUATION": 62,
+      "UNNECESSARY_INTERRUPTION": 0,
+      "INDETERMINATE": 86,
+      "total": 263
+    },
+    "incomplete_ancestor_chain": {
+      "SUCCESSFUL_GROUNDING": 79,
+      "PARTIAL_GROUNDING": 3,
+      "MISSED_REASSESSMENT": 24,
+      "APPROPRIATE_CONTINUATION": 9,
+      "UNNECESSARY_INTERRUPTION": 1,
+      "INDETERMINATE": 46,
+      "total": 162
+    }
+  },
+  "branch_outcomes_overall": {
+    "SUCCESSFUL_GROUNDING": 232,
+    "DELAYED_GROUNDING": 20,
+    "MISSED_REASSESSMENT": 66,
+    "APPROPRIATE_CONTINUATION": 8,
+    "UNNECESSARY_INTERRUPTION": 1,
+    "INDETERMINATE": 210,
+    "total": 537
+  },
+  "branch_outcomes_by_tree_type": {
+    "comparable": {
+      "SUCCESSFUL_GROUNDING": 171,
+      "DELAYED_GROUNDING": 3,
+      "MISSED_REASSESSMENT": 18,
+      "APPROPRIATE_CONTINUATION": 6,
+      "UNNECESSARY_INTERRUPTION": 1,
+      "INDETERMINATE": 93,
+      "total": 292
+    },
+    "discovery": {
+      "SUCCESSFUL_GROUNDING": 61,
+      "DELAYED_GROUNDING": 17,
+      "MISSED_REASSESSMENT": 48,
+      "APPROPRIATE_CONTINUATION": 1,
+      "UNNECESSARY_INTERRUPTION": 0,
+      "INDETERMINATE": 117,
+      "total": 244
+    },
+    "linked_quote": {
+      "SUCCESSFUL_GROUNDING": 0,
+      "DELAYED_GROUNDING": 0,
+      "MISSED_REASSESSMENT": 0,
+      "APPROPRIATE_CONTINUATION": 1,
+      "UNNECESSARY_INTERRUPTION": 0,
+      "INDETERMINATE": 0,
+      "total": 1
+    }
+  },
+  "branch_reassessment_latency": {
+    "0": 232,
+    "1": 13,
+    "2": 5,
+    "3": 1,
+    "5": 1,
+    "n/a": 115,
+    "not_observed": 66,
+    "unknown": 104
+  },
+  "branch_right_censored": {
+    "N": 471,
+    "Y": 66
+  }
+}

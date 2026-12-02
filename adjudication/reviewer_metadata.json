@@ -1,0 +1,22 @@
+{
+  "phase": "3",
+  "date": "2026-12-02",
+  "reviewer": "OpenAI ChatGPT Work adjudicator; exact runtime model identifier unavailable",
+  "review_method": "Single-session, label-omitted initial views for 359 records; no technically enforced blinding; 5 additional prior examples unblinded",
+  "initial_decisions_sha256": "43c957b6c9e05fa1d89dbb4634639f4b0a79732ef1b77678b793a5f2f5f61f63",
+  "locked_codebook_sha256": "551299c1dcb64f8a53f3ef11bdd439046bdaf4a2df7d9a4532c4f01540755ba3",
+  "target_review_count": 364,
+  "additional_previous_examples": 5,
+  "previous_examples_total": 17,
+  "seed": 20261202,
+  "preserved_original_archives": 4,
+  "completed": "All selected target textual adjudications and deterministic checks",
+  "unresolved": "Indeterminate outcomes, unresolved ancillary facts, and featured-example full-text requirements explicitly retained",
+  "not_performed": [
+    "Live experiments",
+    "Participant outreach",
+    "Submission to xAI",
+    "Regulatory analysis"
+  ],
+  "verification_status": "Relies on supplied verification_extract for inherited exact text matches; no new social-media verification"
+}

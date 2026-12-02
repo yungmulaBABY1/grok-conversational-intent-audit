@@ -1,0 +1,7 @@
+group,disposition,count,denominator
+joint_A_B_missed,Retained as missed reassessment,39,59
+joint_A_B_missed,Became indeterminate,19,59
+joint_A_B_missed,Became partial grounding,1,59
+sampled_shared_agreements,Retained as agreed,35,40
+sampled_shared_agreements,Became indeterminate,4,40
+sampled_shared_agreements,Became partial grounding,1,40

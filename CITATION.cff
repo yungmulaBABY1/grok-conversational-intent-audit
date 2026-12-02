@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "Committing to the Bit: Persistent Conversational Framing and Intent Reassessment in Grok's Public X Interactions"
+type: dataset
+authors:
+  - name: "[AUTHOR NAME(S)]"
+date-released: "[RELEASE DATE]"
+url: "[REPOSITORY URL]"
+abstract: "Independent observational audit of 879 public Grok replies on X, independently classified by two model classifiers and subjected to model-based adversarial adjudication. Purposively collected; not representative; no prevalence, causal or harm claims."
+keywords: [Grok, conversational intent, humor, factual grounding, model behavior, audit]

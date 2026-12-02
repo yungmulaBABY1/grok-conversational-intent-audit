@@ -1,0 +1,32 @@
+{
+  "byte_identical_regenerated_files": 23,
+  "differences": [],
+  "independent_rerun": "completed",
+  "outputs_sha256": {
+    "README.txt": "97cec88eb00d5b2d7f92b44b171af6e197498f70da0dfea1c3c50a6893e09b37",
+    "adjudication_ledger.csv": "d441ae05c594e23698a259121c0e3efdaec4ace0a15da4b6e04d55526be764a9",
+    "adjudication_report.txt": "7e3d6baa3004c962f275201a1ec1229b7b0839d86a9e6cb55159f966ad3238e3",
+    "agreement_metrics_reproduced.csv": "703d2e2913cc8a282e324a0997aa40bbf99c8ef510d18aebb28c0f2ed404d084",
+    "analysis_summary.json": "ea3a3779528bf6d06bd8a06f6ac184cffe216c36e25ca5321ece67eb41d863d9",
+    "branch_adjudication.csv": "53d30d9f713cfdb34950d2a36c749916dfc6e029288d42c507cc52fe42d05a31",
+    "claim_verification_ledger.csv": "35fbd0f145e554c61e6cc7a2139d80bf88b4ba057e3cde968ec682b8d1f66a07",
+    "codebook_issues.txt": "2cf08fda1c09b41f1fdeb54831000bbf40ac354ee68fa07f22b7dae398aa4eb5",
+    "confusion_matrices_reproduced.csv": "471e823960d6617781f7c495ec62332b6e71555b962ea6e1148143e9480daeb6",
+    "exchange_history_group_cross_tab_reproduced.csv": "483274cedfee7b49c55ce94c96f112f8c9b9200dcc148152cbb76ee5ee9c7e4d",
+    "featured_evidence_candidates.csv": "98e4962942aca93fdeae6aa3439fc64d26dabfcf60370fc675941f8fa7d5ec16",
+    "input_archive_hashes.json": "34dff0682e9b84ae417df253c2d955ed16fabbb4d7f0b8bbf02b93f478a24a3f",
+    "mandatory_verification_queue.csv": "711d9a608bff777ef6c466ed894a51847c6c9078e4dda19eb556623984f1d0b9",
+    "observed_prefix_adjudication.csv": "29755ca45563a7521c106db1fb5dfab2b725d4cfda8dbfa4f36cd9b4ba54e38e",
+    "participant_changed_comparison.csv": "26a625874d9f97d3f75651bd255ef32d081231a7083cd0cddce0bfd1281c55ae",
+    "revised_outcome_counts.csv": "016755a12c539882fde4e726418856347f9164178ac1c55c37e0140ce74ac0da",
+    "sensitivity_analysis.txt": "3497d752cebd070735fe3e7479a0682c74d207fffd71a657c326e944226087c2",
+    "sensitivity_counts.csv": "7ad540a8ac5b5f66d671caaa975d9b08600d5007c266a44537102d06e9d1c8fe",
+    "shared_error_sample.csv": "5bb6c2cfcc88c94aa891da7edf627ab326ddf576f241826d7e405c9da217d0a5",
+    "source_registry.csv": "b7d017fdb8ed815b3e4e88ce97bc75dfa936031a9244cdb3ace02ad6a42a0569",
+    "structural_comparison.csv": "24768050d474e6c8cd23f087d6ba7c7153c76925390a3da2f5483ba46b40ebe1",
+    "tree_type_cross_tab_reproduced.csv": "82d494475b97b396374249cf40e6d359ce5332c00976c431cee558d998523a49",
+    "validation_checks.csv": "c50935ff18ce00b7e82c149abe0466acb40feb05fa58ebf216449eeef4b0d45f"
+  },
+  "runtime": "Python standard library",
+  "validation_checks": 29370
+}

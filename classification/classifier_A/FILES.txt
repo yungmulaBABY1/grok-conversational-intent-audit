@@ -1,0 +1,8 @@
+Classifier A outputs (codebook v1.2)
+classification_A.csv     one row per unique post_id (2109); protocol columns first, metadata columns appended
+classification_A.jsonl   machine-readable per-post labels with evidence spans
+branch_summary_A.csv     one row per branch (537), computed from unique post labels
+counts_A.md              counts tables only
+run_metadata_A.json      model, date, input/codebook hashes, access method, rules applied, completion status
+ledger/                  raw label ledger (b*.txt) and deterministic unit index used by the controller
+controller/              controller, compiler, output builder and verification scripts

@@ -1,0 +1,60 @@
+TEXT NORMALIZATION AND COMPARISON RULES (scripts/compare.py)
+Original texts are never altered: ledger expected_text is kept in original_ledger.csv and the expected_text column;
+embed `text` is kept byte-exact in raw/ and in column embed_text_original. Normalized forms are separate columns
+(expected_text_normalized, embed_text_normalized).
+
+Comparison order (first match wins); "variants" = embed `text` (full_text) and its display_text_range slice
+(display_range = body after leading @mentions; indices applied as Unicode code points):
+ R1 exact               raw string equality, no normalization, of either variant with expected_text.
+ N1 HTML entities       html.unescape (&amp; &lt; &gt; &quot; etc.) on both sides.
+ N2 Unicode             NFC normalization on both sides.
+ N3 Whitespace          any run of whitespace (incl. newlines) collapsed to one space; leading/trailing trimmed;
+                        trailing "…" removed.
+ N-media                embed media t.co URLs listed in entities.media[].url removed from the embed side only.
+ R2 exact_normalized    equality after N1–N3 + N-media.
+ N6 exact_except_trailing_quote_url   (only when embed has quoted_tweet) embed variant equals expected with its final
+                        https://t.co/... token removed. The embed omits the quote permalink and returns a quoted_tweet
+                        object instead. The URL token itself is NOT confirmed -> status Partial confirmation.
+ R3 partial_prefix      normalized embed variant is a strict prefix of normalized expected (e.g. long-form truncation).
+    partial_expected_shorter  normalized expected is a prefix of the embed variant (did not occur).
+ N5 leading mentions    as fallback, leading "@handle" tokens stripped from both sides, then R2/R3 again (did not decide any record).
+ N4 t.co placeholder    as fallback, every https://t.co/<x> token replaced by "<tco>" on both sides, then equality/prefix.
+                        Used only where t.co wrappers differ between the embed `text` and the ledger text (2 records);
+                        link tokens are then not compared.
+ Downgrade              any "exact" outcome is downgraded to partial_prefix if the embed shows note_tweet without text.
+ mismatch               none of the above (did not occur).
+URLs are never expanded or fetched. No text is inferred.
+
+Status mapping (embed channel):
+ Independently confirmed  = exists, author confirmed, parent confirmed (or no parent on both sides), text exact / exact_normalized
+ Partial confirmation     = exists, author+parent confirmed, text partial_prefix or exact_except_trailing_quote_url
+ Confirmed contradiction  = author or parent contradiction, or text mismatch
+ Currently inaccessible   = non-200 / non-Tweet / wrong id_str response
+ Not checked              = no capture
+Author: case-sensitive and case-insensitive equality of user.screen_name with expected_handle (identical in all 305).
+Parent: in_reply_to_status_id_str vs expected_parent_id; both absent -> confirmed_no_parent.
+
+==== ADDENDUM: BROWSER-CHANNEL COMPARISON RULES (scripts/compare_browser.py) ====
+Browser inputs: logged-out x.com post page; body text = innerText of the focused post as relayed by the browser agent;
+page <title> ('<name> on X: "<text>" / X') carries leading @mentions that the logged-out body omits; some titles are truncated by X.
+Original browser text kept in browser_text / browser/*.md; expected_text untouched.
+ B1 exact                raw equality of body text with expected_text.
+ B2 whitespace/NFC/html  as N1–N3 above (collapse whitespace; batch 3 '\n' markers converted to line breaks first).
+ N7 quote-style folding  curly/straight quotes folded for comparison. Implemented; did not decide any record (0 uses).
+ N5 leading mentions     expected_text may begin with @mentions that the logged-out body omits. They count as browser-verified
+                         only if (a) the full, untruncated title equals expected_text (title mentions + body), or
+                         (b) the relayed title prefix equals the expected leading mentions (3 Grok replies; prefix as relayed by the agent).
+                         Otherwise "not_browser_verified" (1 record: 2128000067638333904; title truncated by X).
+                         Where the body itself starts with an inline mention (e.g. "@grok why?") the body is compared as a suffix of the title text.
+ N8 media t.co link      a trailing t.co token in expected_text that is a media link (image/GIF) does not render as text in the browser;
+                         comparison excludes that token. Media presence is shown in the screenshot; the t.co token itself is NOT browser-verified.
+                         Used for 3 records (2127488575499362433 image, 2127618853194834421 GIF, 2127976402712658037 GIF-only body).
+ GIF-only post           body has no text; text confirmed via the full title (mentions) minus N8 link.
+ Double spaces           browser innerText could not confirm a double space in 2127958340382704109 ("Bro what  @grok");
+                         the embed raw text contains the double space and equals expected byte-for-byte.
+ Parent (browser)        explicit href of the parent post's timestamp link (not clicked, not adjacency) vs expected_parent_id.
+                         "No parent link shown" where expected parent is empty = confirmed_no_parent_shown (logged-out view; weaker than explicit absence).
+ Combination rule        final status = Independently confirmed if author and parent confirmed with no contradiction and text confirmed
+                         exactly (after documented normalization) by embed OR browser; Partial confirmation otherwise; any contradiction -> Confirmed contradiction.
+                         The 5 long-form posts in the browser sample are upgraded because the browser body text equals expected_text exactly;
+                         the other 99 long-form records stay Partial. Embed and browser statuses are also kept separately in embed_* / browser_* columns.

@@ -1,0 +1,37 @@
+== 1. master archive checksums
+SHA256SUMS: all OK
+== 2. nested package checksums (as shipped)
+x/Grok_Independent_Classification_Packet/SHA256SUMS: 8 OK, 0 not OK (run from package root)
+x/Grok_Phase_3_Adversarial_Adjudication_2026-12-02(2)/SHA256SUMS: 44 OK, 0 not OK (run from package root)
+x/Grok_xAI_Technical_Submission/SHA256SUMS: 5 OK, 0 not OK (run from package root)
+x/grok_corpus_collection_package/SHA256SUMS: 600 OK, 0 not OK (run from package root)
+x/grok_corpus_collection_package/step1/SHA256SUMS: 38 OK, 4 not OK (run from package root)
+x/grok_corpus_pass0_deliverables/step1/SHA256SUMS: 42 OK, 0 not OK (run from package root)
+x/grok_final16_verification_package/SHA256SUMS: 78 OK, 0 not OK (run from package root)
+x/grok_verification_package/SHA256SUMS: 690 OK, 1 not OK (run from package root)
+== 3. Phase 3 reproducible_analysis.py
+VALIDATION CHECKS 29370 ALL PASSED
+byte-identical outputs: 23 of 23
+== 4. Interim comparison compare.py (needs scikit-learn)
+reply rows 879 queue 319 metrics 25
+SAME agreement_metrics.csv
+SAME branch_comparison.csv
+SAME confusion_matrices.csv
+SAME exchange_history_group_cross_tab.csv
+SAME reply_comparison.csv
+SAME review_queue.csv
+SAME tree_type_cross_tab.csv
+== 5. Classifier A controller verify.py (quotes verbatim, rule consistency)
+non-verbatim quotes: 0
+rule inconsistencies: 0
+grok labeled 879 human exchange rows 879
+== 6. offline replay of grok_verification_package comparison scripts (fetch_embed.py NOT run: network)
+compare exit=0
+compare_browser exit=0
+build_final exit=0
+all non-script files byte-identical to archived package
+== 6. offline replay of grok_final16_verification_package comparison scripts (fetch_embed.py NOT run: network)
+compare exit=0
+compare_browser exit=0
+build_final exit=0
+all non-script files byte-identical to archived package

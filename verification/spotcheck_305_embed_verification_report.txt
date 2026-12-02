@@ -1,0 +1,56 @@
+EMBED-CHANNEL VERIFICATION REPORT (interim; browser checks pending)
+Ledger: original_ledger.csv sha256 22ffb97c3835ad716a5fc78a57f66e82941b766bd15d8da28802918e60577fa6 (305 rows, unchanged)
+Method: X public syndication endpoint (cdn.syndication.twimg.com/tweet-result, token=a), unauthenticated curl, ~1 req/s.
+        x MCP tools / X API used for collection were NOT used.
+Order of work (UTC; PT = UTC-8):
+  methodology_amendment.txt recorded 2026-12-02T08:07:52Z (00:07 PT), sha256 1804acd4...d9f809
+  capability test V0000–V0010   08:08:20Z–08:08:47Z (00:08 PT)
+  bulk V0011–V0315 (305 calls)  08:09:13Z–08:17:03Z (00:09–00:17 PT)
+  316 calls total; 0 HTTP 429; 0 retries; every bulk call HTTP 200 with __typename "Tweet" and matching id_str.
+Erratum (amendment file left unchanged after hashing): its header line labels "08:07 UTC" as America/Los_Angeles;
+  the correct Pacific time is 2026-12-02 00:07 PST.
+
+EMBED RESULTS (305 records)
+  Independently confirmed  194  (author + parent + exact raw text equality)
+  Partial confirmation     111  (author + parent confirmed; text not fully confirmable)
+     104  partial_prefix: long-form posts (all 104 ledger text_completeness=full). Embed returns note_tweet {id} with
+          no text; embed `text` is a truncated prefix (141–~280 visible chars) that matched the start of expected_text.
+          2 of these (2127065634563403810, 2127541788961599957) matched only after t.co tokens were replaced by a
+          placeholder (rule N4): the embed `text` and the ledger text carry different t.co wrapper URLs for the same
+          link position. Link targets were not compared.
+       7  exact_except_trailing_quote_url: quote posts; embed text equals ledger text except the ledger text's final
+          t.co URL, which the embed omits (it returns a quoted_tweet object). quoted_tweet.id_str equalled the
+          collection corpus quoted_post_id in all 7 (supplementary; not a ledger column). IDs: 2125448101179855102,
+          2127360763685679211, 2127434132167053797, 2127465645776535656, 2127476899886596098,
+          2127573046794109404, 2127963649386119335
+  Confirmed contradiction    0
+  Currently inaccessible     0
+  Not checked                0
+  Component results: exists yes 305 | author confirmed 305 (exact case) | parent confirmed 283 + confirmed_no_parent 22,
+    contradiction 0 | text exact 194, partial_prefix 104, exact_except_trailing_quote_url 7, mismatch 0.
+  By sample basis: random 180 confirmed / 108 partial; mandatory 9 / 1; random+mandatory 5 / 2.
+  Edit metadata: all 305 report a single version (edit_tweet_ids = own id, isEdited false).
+
+SUBSTANTIVE DISCREPANCIES (contradiction / inaccessible / author or parent mismatch): NONE.
+  Non-substantive differences recorded: long-form truncation (104), t.co wrapper differences (2, within the 104),
+  trailing quote URL not returned (7).
+
+BROWSER WORKLIST: browser_worklist.csv — 27 rows = 17 mandatory + 10 random non-mandatory
+  (seed 20261202; random.Random(seed).sample(sorted 288 non-mandatory post_ids, 10); random10_selection.json)
+  + 0 discrepancy rows. 5 of the 27 are long-form partials, where a browser view could check full text.
+  Browser columns in the ledger are "pending" for these 27 and "not_selected" for the other 278.
+
+LIMITATIONS
+  L1 The embed endpoint is independent of the collection channel (X API via MCP), not of the platform: both are served by X.
+  L2 Undocumented endpoint; field set and behaviour may change. Unauthenticated view: visibility could differ from
+     logged-in or browser views.
+  L3 Long-form text (104 records) could not be fully verified: neither syndication nor oEmbed returned full note text.
+     These are Partial confirmation, never full.
+  L4 t.co URLs were not expanded or followed; link targets are unverified. In 2 records t.co tokens differ between sources.
+  L5 For the 7 quote posts the final t.co token in the ledger text is not confirmed by the embed.
+  L6 Parent = in_reply_to_status_id_str as returned by the embed. For the 22 no-parent records, "confirmed_no_parent"
+     means only that the embed returned no reply field.
+  L7 No conversation_id from the embed; tree membership (tree_ids) was not verified.
+  L8 Single capture per record (no repeat timing); captures reflect state at 2026-12-02 ~08:09–08:17 UTC.
+  L9 Browser verification (items 3, 4 and 9) has not been performed. Embed–browser agreement is not yet reportable.
+Scope: no classification of conversational intent, no evaluation of model behaviour, no conclusions.

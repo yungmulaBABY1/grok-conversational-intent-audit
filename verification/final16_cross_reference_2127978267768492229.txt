@@ -1,0 +1,30 @@
+CROSS-REFERENCE ONLY (not used as evidence in this pass)
+Record 2127978267768492229 also appears in the prior 305-record pass at /workspace/grok-verify/.
+
+Prior pass (AST-2, 305-record ledger):
+  sample_basis: random
+  existing/final status: Partial confirmation
+  embed capture: V0235 (phase=bulk)
+  response_received_utc: 2026-12-02T08:15:07.590707Z
+  = 2026-12-02 12:15:07.590707 AM PT
+  http 200; body_bytes 3216
+  body_sha256: d3b7cf0aa2d5c9617c7715acd48ffbee73d6f56a7d2be0c4cf443ca8a9261d6d
+  author: grok (confirmed)
+  parent: 2127978138751603180 (confirmed)
+  text: partial_prefix — embed display_range (normalized, 279 chars) is a prefix of expected (455 chars); embed text truncated (note_tweet id only, no note_tweet text)
+  raw file: /workspace/grok-verify/raw/V0235_syndication_2127978267768492229.body
+
+This pass (16-record ledger):
+  existing_verification_status in the attached ledger: Partial confirmation
+  embed capture: V0011 (phase=final16)
+  response_received_utc: 2026-12-02T10:56:27.971637Z
+  = 2026-12-02 02:56:27.971637 AM PT
+  http 200; body_bytes 3216
+  body_sha256: d3b7cf0aa2d5c9617c7715acd48ffbee73d6f56a7d2be0c4cf443ca8a9261d6d
+  author: grok (confirmed)
+  parent: 2127978138751603180 (confirmed)
+  text: partial_prefix / embed-channel Partial confirmation — same basis (279 of 455 chars; note_tweet id only)
+  raw file: /workspace/grok-final16/raw/V0011_syndication_2127978267768492229.body
+
+The two embed body files are byte-identical (same sha256 and byte length).
+This note is cross-reference only; this pass's outcome is based solely on V0011 and the 16-record ledger.

@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="939.56875pt" height="355.386617pt" viewBox="0 0 939.56875 355.386617" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>scripts/make_figures.py</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 355.386617 
+L 939.56875 355.386617 
+L 939.56875 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 189.9525 278.101969 
+L 859.5525 278.101969 
+L 859.5525 23.077969 
+L 189.9525 23.077969 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 189.9525 145.163926 
+L 632.569449 145.163926 
+L 632.569449 85.477458 
+L 189.9525 85.477458 
+z
+" clip-path="url(#p7154f8b62b)" style="fill: #c0392b; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 632.569449 145.163926 
+L 848.203347 145.163926 
+L 848.203347 85.477458 
+L 632.569449 85.477458 
+z
+" clip-path="url(#p7154f8b62b)" style="fill: #95a5a6; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 848.203347 145.163926 
+L 859.5525 145.163926 
+L 859.5525 85.477458 
+L 848.203347 85.477458 
+z
+" clip-path="url(#p7154f8b62b)" style="fill: #e67e22; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 189.9525 253.684777 
+L 775.8525 253.684777 
+L 775.8525 193.998309 
+L 189.9525 193.998309 
+z
+" clip-path="url(#p7154f8b62b)" style="fill: #5d6d7e; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 775.8525 253.684777 
+L 842.8125 253.684777 
+L 842.8125 193.998309 
+L 775.8525 193.998309 
+z
+" clip-path="url(#p7154f8b62b)" style="fill: #95a5a6; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 842.8125 253.684777 
+L 859.5525 253.684777 
+L 859.5525 193.998309 
+L 842.8125 193.998309 
+z
+" clip-path="url(#p7154f8b62b)" style="fill: #e67e22; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="md8a8b98d7d" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#md8a8b98d7d" x="189.9525" y="278.101969" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="189.9525" y="293.459391" transform="rotate(-0 189.9525 293.459391)">0%</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#md8a8b98d7d" x="357.3525" y="278.101969" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="357.3525" y="293.459391" transform="rotate(-0 357.3525 293.459391)">25%</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#md8a8b98d7d" x="524.7525" y="278.101969" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="524.7525" y="293.459391" transform="rotate(-0 524.7525 293.459391)">50%</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#md8a8b98d7d" x="692.1525" y="278.101969" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="692.1525" y="293.459391" transform="rotate(-0 692.1525 293.459391)">75%</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#md8a8b98d7d" x="859.5525" y="278.101969" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="859.5525" y="293.459391" transform="rotate(-0 859.5525 293.459391)">100%</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="524.7525" y="308.46025" transform="rotate(-0 524.7525 308.46025)">Share of each reviewed group (bar length); labels give counts</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6">
+      <defs>
+       <path id="m57bf44f47c" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m57bf44f47c" x="189.9525" y="115.320692" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'" transform="translate(42.516875 113.448866)">59 replies both classifiers</text>
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'" transform="translate(7.2 126.651874)">labelled "missed reassessment"</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m57bf44f47c" x="189.9525" y="223.841543" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'" transform="translate(7.978594 221.969717)">40 sampled shared agreements</text>
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'" transform="translate(32.286875 235.172725)">(stratified, seed 20261202)</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_9">
+    <path d="M 189.9525 278.101969 
+L 189.9525 23.077969 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 189.9525 278.101969 
+L 859.5525 278.101969 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(315.517225 111.917762)">Retained as missed reassessment</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(395.518787 123.919716)">39/59</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(676.373898 111.917762)">Became indeterminate</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(724.644211 123.919716)">19/59</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 665.235998 65.342206 
+Q 759.556961 75.13853 853.877924 84.934854 
+" style="fill: none; stroke: #555555; stroke-linecap: round"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="524.7525" y="61.060267" transform="rotate(-0 524.7525 61.060267)">Became partial grounding: 1/59</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(428.041562 220.438614)">Retained as agreed</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(467.160312 232.440567)">35/40</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 648.334674 173.863057 
+Q 728.833587 183.659381 809.3325 193.455705 
+" style="fill: none; stroke: #555555; stroke-linecap: round"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="524.7525" y="169.581118" transform="rotate(-0 524.7525 169.581118)">Became indeterminate: 4/40</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 794.034332 173.864263 
+Q 822.608416 183.659984 851.1825 193.455705 
+" style="fill: none; stroke: #555555; stroke-linecap: round"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="698.8485" y="169.581118" transform="rotate(-0 698.8485 169.581118)">Became partial grounding: 1/40</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start" x="189.9525" y="17.077969" transform="rotate(-0 189.9525 17.077969)">Figure 3. What happened to shared classifications under adversarial adjudication</text>
+   </g>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #444444" transform="translate(90.5925 335.091471)">Adjudicator: a third model (ChatGPT) reviewing captured text and reconstructed context; not blinded human adjudication. "Indeterminate" means the evidence did not support a definite label (often</text>
+   <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #444444" transform="translate(90.5925 345.293795)">ambiguous intent), not that the reply was acceptable. Retained labels are adjudicated classifications, not independently verified failures.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7154f8b62b">
+   <rect x="189.9525" y="23.077969" width="669.6" height="255.024"/>
+  </clipPath>
+ </defs>
+</svg>

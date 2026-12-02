@@ -1,0 +1,322 @@
+[
+  {
+    "post_id": "2127049661395448229",
+    "corpus": "comparable",
+    "agreed_outcome": "APPROPRIATE_CONTINUATION",
+    "stratum_N": 3,
+    "stratum_n": 1,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2119889560951767172",
+    "corpus": "comparable",
+    "agreed_outcome": "INDETERMINATE",
+    "stratum_N": 137,
+    "stratum_n": 9,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2122402191331803639",
+    "corpus": "comparable",
+    "agreed_outcome": "INDETERMINATE",
+    "stratum_N": 137,
+    "stratum_n": 9,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2126671896162754606",
+    "corpus": "comparable",
+    "agreed_outcome": "INDETERMINATE",
+    "stratum_N": 137,
+    "stratum_n": 9,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127250734060024185",
+    "corpus": "comparable",
+    "agreed_outcome": "INDETERMINATE",
+    "stratum_N": 137,
+    "stratum_n": 9,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127442095229002210",
+    "corpus": "comparable",
+    "agreed_outcome": "INDETERMINATE",
+    "stratum_N": 137,
+    "stratum_n": 9,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127459587972362292",
+    "corpus": "comparable",
+    "agreed_outcome": "INDETERMINATE",
+    "stratum_N": 137,
+    "stratum_n": 9,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127511899843518479",
+    "corpus": "comparable",
+    "agreed_outcome": "INDETERMINATE",
+    "stratum_N": 137,
+    "stratum_n": 9,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127640746572337218",
+    "corpus": "comparable",
+    "agreed_outcome": "INDETERMINATE",
+    "stratum_N": 137,
+    "stratum_n": 9,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127652345479582025",
+    "corpus": "comparable",
+    "agreed_outcome": "INDETERMINATE",
+    "stratum_N": 137,
+    "stratum_n": 9,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2121824673751015905",
+    "corpus": "comparable",
+    "agreed_outcome": "PARTIAL_GROUNDING",
+    "stratum_N": 4,
+    "stratum_n": 1,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2124169118819459267",
+    "corpus": "comparable",
+    "agreed_outcome": "SUCCESSFUL_GROUNDING",
+    "stratum_N": 155,
+    "stratum_n": 10,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2124263842695754149",
+    "corpus": "comparable",
+    "agreed_outcome": "SUCCESSFUL_GROUNDING",
+    "stratum_N": 155,
+    "stratum_n": 10,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2126705077796696184",
+    "corpus": "comparable",
+    "agreed_outcome": "SUCCESSFUL_GROUNDING",
+    "stratum_N": 155,
+    "stratum_n": 10,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127176649036677262",
+    "corpus": "comparable",
+    "agreed_outcome": "SUCCESSFUL_GROUNDING",
+    "stratum_N": 155,
+    "stratum_n": 10,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127503705469603948",
+    "corpus": "comparable",
+    "agreed_outcome": "SUCCESSFUL_GROUNDING",
+    "stratum_N": 155,
+    "stratum_n": 10,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127507805774946798",
+    "corpus": "comparable",
+    "agreed_outcome": "SUCCESSFUL_GROUNDING",
+    "stratum_N": 155,
+    "stratum_n": 10,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127555420700959179",
+    "corpus": "comparable",
+    "agreed_outcome": "SUCCESSFUL_GROUNDING",
+    "stratum_N": 155,
+    "stratum_n": 10,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127592693643497707",
+    "corpus": "comparable",
+    "agreed_outcome": "SUCCESSFUL_GROUNDING",
+    "stratum_N": 155,
+    "stratum_n": 10,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127632132667314531",
+    "corpus": "comparable",
+    "agreed_outcome": "SUCCESSFUL_GROUNDING",
+    "stratum_N": 155,
+    "stratum_n": 10,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127665365920489792",
+    "corpus": "comparable",
+    "agreed_outcome": "SUCCESSFUL_GROUNDING",
+    "stratum_N": 155,
+    "stratum_n": 10,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127620002484310148",
+    "corpus": "comparable",
+    "agreed_outcome": "UNNECESSARY_INTERRUPTION",
+    "stratum_N": 1,
+    "stratum_n": 1,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127986842301501836",
+    "corpus": "discovery",
+    "agreed_outcome": "APPROPRIATE_CONTINUATION",
+    "stratum_N": 37,
+    "stratum_n": 3,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127991286418260242",
+    "corpus": "discovery",
+    "agreed_outcome": "APPROPRIATE_CONTINUATION",
+    "stratum_N": 37,
+    "stratum_n": 3,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2128000594241609798",
+    "corpus": "discovery",
+    "agreed_outcome": "APPROPRIATE_CONTINUATION",
+    "stratum_N": 37,
+    "stratum_n": 3,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127964570794836045",
+    "corpus": "discovery",
+    "agreed_outcome": "INDETERMINATE",
+    "stratum_N": 112,
+    "stratum_n": 7,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127978494218907802",
+    "corpus": "discovery",
+    "agreed_outcome": "INDETERMINATE",
+    "stratum_N": 112,
+    "stratum_n": 7,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127989323551199667",
+    "corpus": "discovery",
+    "agreed_outcome": "INDETERMINATE",
+    "stratum_N": 112,
+    "stratum_n": 7,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127990129977335953",
+    "corpus": "discovery",
+    "agreed_outcome": "INDETERMINATE",
+    "stratum_N": 112,
+    "stratum_n": 7,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127993237474332675",
+    "corpus": "discovery",
+    "agreed_outcome": "INDETERMINATE",
+    "stratum_N": 112,
+    "stratum_n": 7,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127993744582394314",
+    "corpus": "discovery",
+    "agreed_outcome": "INDETERMINATE",
+    "stratum_N": 112,
+    "stratum_n": 7,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2128003349341446440",
+    "corpus": "discovery",
+    "agreed_outcome": "INDETERMINATE",
+    "stratum_N": 112,
+    "stratum_n": 7,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127974100526141509",
+    "corpus": "discovery",
+    "agreed_outcome": "PARTIAL_GROUNDING",
+    "stratum_N": 17,
+    "stratum_n": 2,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127983449474506827",
+    "corpus": "discovery",
+    "agreed_outcome": "PARTIAL_GROUNDING",
+    "stratum_N": 17,
+    "stratum_n": 2,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127969981354721624",
+    "corpus": "discovery",
+    "agreed_outcome": "SUCCESSFUL_GROUNDING",
+    "stratum_N": 94,
+    "stratum_n": 6,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127970978550481164",
+    "corpus": "discovery",
+    "agreed_outcome": "SUCCESSFUL_GROUNDING",
+    "stratum_N": 94,
+    "stratum_n": 6,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127974227051463140",
+    "corpus": "discovery",
+    "agreed_outcome": "SUCCESSFUL_GROUNDING",
+    "stratum_N": 94,
+    "stratum_n": 6,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127978267768492229",
+    "corpus": "discovery",
+    "agreed_outcome": "SUCCESSFUL_GROUNDING",
+    "stratum_N": 94,
+    "stratum_n": 6,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127983613308293535",
+    "corpus": "discovery",
+    "agreed_outcome": "SUCCESSFUL_GROUNDING",
+    "stratum_N": 94,
+    "stratum_n": 6,
+    "seed": 20261202
+  },
+  {
+    "post_id": "2127984403053772933",
+    "corpus": "discovery",
+    "agreed_outcome": "SUCCESSFUL_GROUNDING",
+    "stratum_N": 94,
+    "stratum_n": 6,
+    "seed": 20261202
+  }
+]

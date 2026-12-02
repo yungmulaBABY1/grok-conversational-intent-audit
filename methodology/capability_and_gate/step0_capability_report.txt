@@ -1,0 +1,161 @@
+STEP 0 — CAPABILITY REPORT
+Status: complete. Stopped as required. No Step 1 or bulk retrieval was performed. Read-only: no posting, replying, liking, drafting, DMs, or contact.
+
+────────────────────────────────────────
+1. Tools available for this job
+────────────────────────────────────────
+
+A. x MCP namespace (Grok Bot built-in public X reads). namespaceStatus: ready.
+   Public post lookup and full-archive search live here. Prefer this namespace for corpus work.
+
+   Tool                         Role                                      Status this run
+   get_posts_by_id              Single-post lookup                        CONFIRMED WORKING (exercised)
+   get_posts_by_ids             Batch lookup, up to 100 ids               documented, not tested
+   search_posts_all             Full-archive post search                  documented, not tested
+   get_posts_counts_recent      Match counts, last 7 days only            documented, not tested
+   get_posts_quoted_posts       Posts that quote a given post id          documented, not tested
+   get_posts_reposted_by        Users who reposted a given post           documented, not tested
+   get_users_by_id              User lookup by numeric id                 documented, not tested
+   get_users_by_username        User lookup by handle                     documented, not tested
+   get_users_by_usernames       Batch handle lookup                       documented, not tested
+   get_users_posts              A user's authored posts                   documented, not tested
+   get_users_mentions           Posts mentioning a user id                documented, not tested
+   search_news / get_trends_by_woeid   Not primary for this corpus        documented, not tested
+
+   There is no dedicated "get thread" or "list replies to this post" tool in this namespace.
+   Thread collection, if later approved, would use conversation_id search, quoted-posts, user posts/mentions, and per-id refetch.
+
+B. user-X--account-2 (user's connected X plugin). namespaceStatus: ready. 88 tools.
+   Does NOT expose get_posts_by_id, get_posts_by_ids, or search_posts_all.
+   Public-read-adjacent tools present include get_posts_liking_users, get_users_timeline, get_users_liked_posts, get_users_me, search_users, search_communities, search_spaces, plus lists/Spaces/communities/bookmarks and many write tools (create_posts, Chat/DMs, lists, blocks, broadcasts).
+   None of these tools were exercised this run. Write tools will not be used for this collection.
+
+C. Web search / fetch
+   WebSearch and WebFetch are available as first-party tools. Not exercised this run.
+   No interactive browser or desktop is available in this executor session, so an explicit_browser_parent_link capture is not possible here unless a later session has a browser.
+
+D. Shell / code execution
+   CONFIRMED WORKING (used this run for directory creation, exact-byte copy, hashing, and JSON parse for the field inventory).
+
+E. File writing on the box
+   CONFIRMED WORKING. Files written under /workspace/grok-corpus/step0/.
+
+F. File delivery
+   Files are on the box at the paths in section 6. They can be attached as downloads or zipped.
+
+────────────────────────────────────────
+2. One-fetch capability test (anchor post)
+────────────────────────────────────────
+
+Capture ID: local:S0-C001 (LOCAL — no platform call ID was exposed)
+Timestamp (UTC): 2026-12-02T05:22:20Z
+  Equivalent: Monday, Dec 1, 2026, 9:22:20 PM America/Los_Angeles
+  Call issued after 2026-12-02T05:22:09Z; result file existed when first listed at 2026-12-02T05:22:20Z.
+
+Tool: x.get_posts_by_id
+Arguments: id=2127937058551337235, plus expansions and post/user/media/poll/place fields as recorded in capture_log.json.
+  Requested expansions included author_id, username, referenced_posts, in_reply_to_user_id, attachments.media_keys, attachments.media_source_tweet, attachments.poll_ids, entities.mentions.username, edit_history_post_ids, article and geo expansions.
+  Requested post.fields included id, text, created_at, conversation_id, attachments, entities, note_post, display_text_range, edit_controls, and other public fields listed in the capture log.
+  Schema name is note_post / referenced_posts; the response used note_tweet / referenced_tweets. A host footer stated that expansions referenced_tweets.id, referenced_tweets.id.attachments.media_keys, and post.fields note_tweet were added automatically.
+
+Raw output: preserved verbatim (exact bytes, no reformatting) at:
+  /workspace/grok-corpus/step0/anchor_raw_response.json
+  9011 bytes, sha256 073193743e596e0f5dce66d6b8aeeba638d7d609f89e39b84a0fd277880fd44c
+  The file is the complete write_to_file payload, including host wrapper tags and a trailing host footer (field-addition notes and rate-limit remaining counts). The JSON body was not pretty-printed or edited.
+
+No second X fetch was made. The parent post object appeared only as an expansion inside this same response (includes.tweets). The conversation root post itself was not fetched.
+
+────────────────────────────────────────
+3. Field inventory (anchor only, from this output)
+────────────────────────────────────────
+
+Field                    Status      Source in this response
+post_id                  returned    data.id = "2127937058551337235"
+url                      returned    data.url = "https://x.com/grok/status/2127937058551337235"
+author_handle            returned    includes.users[].username for data.author_id "1720665183188922368" → "grok" (handle is not a top-level field on the post object; it arrived via author expansion)
+created_at               returned    data.created_at = "2026-12-02T01:25:04.000Z"
+                                     (= Monday, Dec 1, 2026, 5:25:04 PM America/Los_Angeles)
+in_reply_to_post_id      returned    data.referenced_tweets[] where type="replied_to", id="2127936985859805659"
+                                     (no field literally named in_reply_to_post_id; the reply target is this explicit referenced_tweets entry. data.in_reply_to_user_id = "1884774817297219584" was also returned.)
+conversation_id          returned    data.conversation_id = "2127705002428735877"
+quoted_post_id           not returned  No referenced_tweets entry with type="quoted". No quoted_post_id field.
+full untruncated text    returned    data.note_tweet.text (349 characters, complete body).
+                                     data.text is truncated (300 characters, ends at "waking up with a new"). Host footer: read note_tweet.text, not text, for posts longer than 280 characters. note_tweet.text does not include the leading @mentions that appear in data.text.
+media                    not returned  No data.attachments and no includes.media. This is absence of media objects in the response, not an explicit empty attachments array.
+
+Other returned fields (not in the required checklist): public_metrics, entities.mentions, display_text_range [20, 300], edit_controls (is_edit_eligible=false, edits_remaining=5), edit_history_tweet_ids, lang=en, reply_settings, possibly_sensitive, context_annotations.
+
+────────────────────────────────────────
+4. Parent post and conversation root (no further fetch)
+────────────────────────────────────────
+
+Anchor parent post id: 2127936985859805659
+  Source: explicit tool field (data.referenced_tweets, type="replied_to"). Not inferred.
+  The same call's includes.tweets also contained this post object (referenced_posts / referenced_tweets.id expansion). That is still the one allowed fetch, not a second lookup. The root post object was not included.
+
+Conversation root id: 2127705002428735877
+  Source: explicit tool field (data.conversation_id). Not inferred.
+  The conversation_id differs from both the anchor id and the parent id, so the root is a third post. It was not fetched.
+  Additional same-call observation only: the expanded parent object also has referenced_tweets type="replied_to" with id="2127705002428735877", which equals the conversation_id. That is an explicit field on the expanded parent, still from this one response. It is not a fetch of the root.
+
+No blocker on parent IDs or raw-output preservation. Both were obtained and the raw bytes were saved.
+
+────────────────────────────────────────
+5. Search operators, caps, rate limits, pagination
+────────────────────────────────────────
+
+All items below are documented, not tested, unless marked otherwise.
+
+Operators (from x-api-mcp-guide skill and/or tool schema descriptions):
+  from:                 documented, not tested
+  to:                   documented, not tested
+  conversation_id:      documented, not tested
+  since:                documented, not tested (schema: since:YYYY-MM-DD or since:YYYY-MM-DD_HH:MM:SS_UTC, UTC only)
+  until: as query op    not explicitly listed in the schema description (only since: is named as a date operator). end_time exists as a tool parameter. Untested.
+  quoted posts          get_posts_quoted_posts endpoint is documented (quotes of a given post id). No quoted_tweet_id: / quotes: search operator appears in the skill or schemas. Untested.
+  OR                    not listed in the skill or schemas. Untested.
+  - exclusion           -is:retweet and -is:reply are documented in the skill. General term exclusion with - is not separately listed. Untested.
+
+Other operators listed in the skill (documented, not tested): @, #, "phrase", url:, lang:, is:verified, has:images, has:links, min_likes:, min_reposts:. Spaces mean AND. Query length up to 1,024 characters.
+
+Time filters as tool parameters on search_posts_all (documented, not tested): start_time, end_time, since_id, until_id (at most one of start_time/since_id; at most one of end_time/until_id). sort_order: recency | relevancy.
+
+search_posts_all vs recent search:
+  search_posts_all exists and is documented as full-archive search. The skill says to pass start_time for a recent window.
+  No search_posts_recent (or equivalent recent-only search) tool exists in the x namespace.
+  get_posts_counts_recent exists for counts only, last 7 days, not post retrieval.
+
+Per-call result caps (schema; documented, not tested):
+  search_posts_all:        max_results minimum 10, maximum 500, default 10
+  get_posts_quoted_posts:  max_results minimum 10, maximum 100, default 10
+  get_users_posts:         max_results minimum 5, maximum 100
+  get_users_mentions:      max_results minimum 5, maximum 100
+  get_posts_by_ids:        1–100 ids
+  A 25-results-per-call cap was not found in this session's tool schemas, the x-api-mcp-guide skill, or the tool footer.
+
+Pagination (documented, not tested):
+  search_posts_all, get_posts_counts_recent, get_posts_quoted_posts, get_users_posts, and get_users_mentions accept pagination_token (and search/counts also document next_token; at most one of the two). The skill says to page with meta.next_token as pagination_token until it is absent.
+
+Rate limits:
+  CONFIRMED from this run's tool footer, after the one get_posts_by_id call:
+    "X reads left for this user: 29 of 30 this minute (resets at 2026-12-02T05:23:00.000Z), 999 of 1000 today (resets at 2026-12-03T00:00:00.000Z)."
+  That is 30 reads/minute and 1000 reads/day. Minute reset 2026-12-02T05:23:00.000Z (9:23:00 PM America/Los_Angeles, Dec 1, 2026). Day reset 2026-12-03T00:00:00.000Z (4:00:00 PM America/Los_Angeles, Dec 2, 2026).
+  These limits were not stated in the tool input schemas; they appeared on the response footer. Whether they apply equally to search and lookup, and whether they are per-user or per-app, was not further tested.
+  The skill also documents HTTP 429 handling via x-rate-limit-reset (documented, not encountered).
+
+────────────────────────────────────────
+6. Delivery
+────────────────────────────────────────
+
+Files written on the box (attach as downloads, or zip /workspace/grok-corpus/):
+
+  /workspace/grok-corpus/step0/anchor_raw_response.json
+    Exact tool return bytes (9011 bytes). Includes host wrapper and footer; JSON body not reformatted.
+
+  /workspace/grok-corpus/step0/capture_log.json
+    Local capture ID, UTC timestamp, namespace/tool/arguments, sha256, and observed rate-limit footer.
+
+  /workspace/grok-corpus/step0/capability_report.txt
+    This report.
+
+Stopped here, awaiting "proceed to plan" before Step 1.

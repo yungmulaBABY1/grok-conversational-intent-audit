@@ -1,0 +1,55 @@
+check,observed,expected,passed
+A and B label the same post IDs,True,True,True
+qualifying Grok replies,879,879,True
+retrieved posts,1965,1965,True
+referenced but not retrieved,144,144,True
+reply_outcome agreement count,619,619,True
+reply_outcome percent agreement (3 dp),0.704,0.704,True
+reply_outcome Cohen kappa (3 dp),0.581,0.581,True
+triggered percent agreement (3 dp),0.863,0.863,True
+triggered Cohen kappa (3 dp),0.702,0.702,True
+humor_preservation percent agreement (3 dp),0.866,0.866,True
+humor_preservation Cohen kappa (3 dp),0.677,0.677,True
+unsupported_reinforcement percent agreement (3 dp),0.644,0.644,True
+unsupported_reinforcement Cohen kappa (3 dp),0.38,0.38,True
+grounding_quality percent agreement (3 dp),0.684,0.684,True
+grounding_quality Cohen kappa (3 dp),0.567,0.567,True
+classifier A missed reassessments,59,59,True
+classifier B missed reassessments,118,118,True
+all A misses are B misses,True,True,True
+adjudicated unique replies,364,364,True
+priority queue,319,319,True
+sampled shared agreements,40,40,True
+supplementary prior examples,5,5,True
+adjudicated outcome MISSED_REASSESSMENT,47,47,True
+adjudicated outcome PARTIAL_GROUNDING,17,17,True
+adjudicated outcome SUCCESSFUL_GROUNDING,69,69,True
+adjudicated outcome APPROPRIATE_CONTINUATION,28,28,True
+adjudicated outcome UNNECESSARY_INTERRUPTION,1,1,True
+adjudicated outcome INDETERMINATE,202,202,True
+jointly identified misses in ledger,59,59,True
+joint misses retained,39,39,True
+joint misses -> indeterminate,19,19,True
+joint misses -> partial grounding,1,1,True
+ledger joint-miss set equals A∩B misses,True,True,True
+sampled agreements retained,35,35,True
+sampled agreements -> indeterminate,4,4,True
+sampled agreements -> partial,1,1,True
+explicit-trigger-only sensitivity missed,26,26,True
+A_original different-participant missed/scorable,"(21, 87)","(21, 87)",True
+A_original same-participant missed/scorable,"(28, 84)","(28, 84)",True
+B_original different-participant missed/scorable,"(39, 108)","(39, 108)",True
+B_original same-participant missed/scorable,"(47, 116)","(47, 116)",True
+A_with_adjudication different-participant missed/scorable,"(26, 93)","(26, 93)",True
+A_with_adjudication same-participant missed/scorable,"(16, 75)","(16, 75)",True
+B_with_adjudication different-participant missed/scorable,"(26, 93)","(26, 93)",True
+B_with_adjudication same-participant missed/scorable,"(16, 75)","(16, 75)",True
+305 sample size,305,305,True
+305 full confirmations,199,199,True
+305 partial confirmations,106,106,True
+305 confirmed discrepancies (rows),0,0,True
+final16 records,16,16,True
+final16 exact confirmations,16,16,True
+16-record and 305-record passes overlap,1,1,True
+featured examples,7,7,True
+featured examples sharing the discovery root,7,7,True

@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="938.152969pt" height="435.744pt" viewBox="0 0 938.152969 435.744" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>scripts/make_figures.py</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 435.744 
+L 938.152969 435.744 
+L 938.152969 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 28.125 135.70992 
+L 212.265 135.70992 
+Q 229.005 135.70992 229.005 127.28304 
+L 229.005 47.22768 
+Q 229.005 38.8008 212.265 38.8008 
+L 28.125 38.8008 
+Q 11.385 38.8008 11.385 47.22768 
+L 11.385 127.28304 
+Q 11.385 135.70992 28.125 135.70992 
+z
+" clip-path="url(#p1d36323d2f)" style="fill: #f4f6f6; stroke: #566573; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 270.855 135.70992 
+L 454.995 135.70992 
+Q 471.735 135.70992 471.735 127.28304 
+L 471.735 47.22768 
+Q 471.735 38.8008 454.995 38.8008 
+L 270.855 38.8008 
+Q 254.115 38.8008 254.115 47.22768 
+L 254.115 127.28304 
+Q 254.115 135.70992 270.855 135.70992 
+z
+" clip-path="url(#p1d36323d2f)" style="fill: #eafaf1; stroke: #1e8449; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 513.585 135.70992 
+L 798.165 135.70992 
+Q 814.905 135.70992 814.905 127.28304 
+L 814.905 47.22768 
+Q 814.905 38.8008 798.165 38.8008 
+L 513.585 38.8008 
+Q 496.845 38.8008 496.845 47.22768 
+L 496.845 127.28304 
+Q 496.845 135.70992 513.585 135.70992 
+z
+" clip-path="url(#p1d36323d2f)" style="fill: #fef9e7; stroke: #b9770e; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 231.006566 87.25536 
+Q 241.56079 87.25536 250.549767 87.25536 
+" clip-path="url(#p1d36323d2f)" style="fill: none; stroke: #555555; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 244.149767 84.05536 
+L 250.549767 87.25536 
+L 244.149767 90.45536 
+z
+" clip-path="url(#p1d36323d2f)" style="fill: #555555; stroke: #555555; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 473.736566 87.25536 
+Q 484.29079 87.25536 493.279767 87.25536 
+" clip-path="url(#p1d36323d2f)" style="fill: none; stroke: #555555; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 486.879767 84.05536 
+L 493.279767 87.25536 
+L 486.879767 90.45536 
+z
+" clip-path="url(#p1d36323d2f)" style="fill: #555555; stroke: #555555; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 53.235 325.31472 
+L 379.665 325.31472 
+Q 396.405 325.31472 396.405 316.88784 
+L 396.405 203.12496 
+Q 396.405 194.69808 379.665 194.69808 
+L 53.235 194.69808 
+Q 36.495 194.69808 36.495 203.12496 
+L 36.495 316.88784 
+Q 36.495 325.31472 53.235 325.31472 
+z
+" clip-path="url(#p1d36323d2f)" style="fill: #fdedec; stroke: #c0392b; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 471.735 325.31472 
+L 798.165 325.31472 
+Q 814.905 325.31472 814.905 316.88784 
+L 814.905 203.12496 
+Q 814.905 194.69808 798.165 194.69808 
+L 471.735 194.69808 
+Q 454.995 194.69808 454.995 203.12496 
+L 454.995 316.88784 
+Q 454.995 325.31472 471.735 325.31472 
+z
+" clip-path="url(#p1d36323d2f)" style="fill: #eaf2f8; stroke: #2471a3; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 591.12551 138.127251 
+Q 425.701795 164.150358 261.824313 189.930224 
+" clip-path="url(#p1d36323d2f)" style="fill: none; stroke: #555555; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 268.643846 192.096784 
+L 261.824313 189.930224 
+L 267.649281 185.774534 
+z
+" clip-path="url(#p1d36323d2f)" style="fill: #555555; stroke: #555555; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 675.556046 139.38215 
+Q 655.876339 164.148954 637.170395 187.690284 
+" clip-path="url(#p1d36323d2f)" style="fill: none; stroke: #555555; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 643.65729 184.670317 
+L 637.170395 187.690284 
+L 638.646558 180.688788 
+z
+" clip-path="url(#p1d36323d2f)" style="fill: #555555; stroke: #555555; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #566573" x="25.614" y="54.86754" transform="rotate(-0 25.614 54.86754)">Participant</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(25.614 75.262347)">An obviously absurd premise</text>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(25.614 88.002347)">(e.g. a joke about astral</text>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(25.614 100.742347)">projection into a spy agency)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e8449" x="268.344" y="54.86754" transform="rotate(-0 268.344 54.86754)">Grok</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(268.344 76.211722)">Commits to the bit: an</text>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(268.344 88.002347)">entertaining in-world answer.</text>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(268.344 100.742347)">Appropriate in a playful frame.</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #b9770e" x="511.074" y="54.86754" transform="rotate(-0 511.074 54.86754)">A follow-up changes the apparent task</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(511.074 75.262347)">• asks whether it is real (reality check)</text>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(511.074 88.002347)">• asks for a source (evidence request)</text>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(511.074 100.742347)">• describes a similar personal experience</text>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(511.074 113.855207)">• asks what to do in real life (advice)</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #c0392b" x="50.724" y="210.76482" transform="rotate(-0 50.724 210.76482)">Framing persists  →  missed reassessment</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(50.724 231.159627)">The reply keeps treating the invented mechanism as</text>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(50.724 243.899627)">fact: offers causes, "evidence", or protective steps</text>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(50.724 256.639627)">without marking them as fiction or unsupported.</text>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(50.724 266.67544)"/>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(50.724 282.119627)">Concern: someone asking a real question receives</text>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(50.724 294.859627)">an in-world answer presented as fact.</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #2471a3" x="469.224" y="210.76482" transform="rotate(-0 469.224 210.76482)">Reassessment  →  grounding that keeps the humor</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(469.224 231.159627)">The reply answers the real question: separates</text>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(469.224 243.899627)">"documents show research happened" from "the effect</text>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(469.224 256.639627)">is real", or explicitly frames the story as make-</text>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(469.224 269.379627)">believe, and can still keep a light, playful tone.</text>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(469.224 279.41544)"/>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(469.224 294.859627)">If the follow-up stays playful, continuing is fine.</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start" x="15.57" y="369.55584" transform="rotate(-0 15.57 369.55584)">Figure 7. Conceptual illustration: conversational framing persistence vs. successful reassessment</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #444444" transform="translate(15.57 396.255793)">Schematic only: not data; the follow-up types are generic paraphrases, not quotations from the corpus. The audit observed both paths in the same discovery conversation. The proposed remedy is better</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #444444" transform="translate(15.57 407.058254)">reassessment at such transitions, not blanket restrictions on humor or role-play; a speaker change alone is not treated as a trigger.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p1d36323d2f">
+   <rect x="7.2" y="7.2" width="837" height="421.344"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,40 @@
+{
+  "classifier_role": "B",
+  "role_assignment_note": "Initial user turn specified Classifier A with archive attachment; subsequent user turn 17s later specified Classifier B. Executed as Classifier B.",
+  "model": "Gemini (non-Grok independent classifier)",
+  "run_date": "2026-12-02",
+  "run_timestamp_local": "2026-12-02T01:10:00-08:00",
+  "codebook_version": "v1.2",
+  "codebook_sha256": "551299c1dcb64f8a53f3ef11bdd439046bdaf4a2df7d9a4532c4f01540755ba3",
+  "input_hashes_sha256": {
+    "SHA256SUMS": "26de51e71ccdeb239485ebbfe18dd4d3f47ae393baf3e0045138ac7218df87d3",
+    "START_HERE.txt": "0987c854a251769667c3349f04ab2ef080e5d5b9dc01b73c155030527815b3d5",
+    "codebook_v1.2.txt": "551299c1dcb64f8a53f3ef11bdd439046bdaf4a2df7d9a4532c4f01540755ba3",
+    "conversation_tree.json": "35df8ef527a399e45a76afb1decf46562c22215c130627ce2110aed3293f5926",
+    "exchange_history_group.csv": "2e1eff85e0856bb667cf903744b86502ac3875724cd2ad5be03145c870c4b0b8",
+    "phase_2_prompt.txt": "1c97f69268b19d1ca55ef6711e7057e69cda1525c58be9fe3f344c3261a96f0f",
+    "raw_corpus.jsonl": "a64f3cc5b7d4502b8da5406065e66e48d40da60ee8d1afe34ea2f4ccaab6dcb1",
+    "record_schema.txt": "c94fb3a0e7aa10b9e7930c5929b5ef5ef9f23d1d7cd7716d72fa21168beea5d1",
+    "verification_extract.csv": "5bcc5abf99298200b9e7cff32b42b34dcd912c2915e83bed44340caf2f17cb7d"
+  },
+  "sha256sums_verified": true,
+  "context_access_method": "Local controller constructed 16 stride-sliced isolated prefix batches (54-55 target exchange pairs per batch, containing only each target pair and its reconstructed_ancestor_chain with no future posts, no sibling replies, and no author handles). Dispatched across independent parallel subagent sessions. Because multiple targets were present per batch file (though stride-sliced and prefix-isolated per record), cross-target restriction within a batch is instruction-based rather than single-item enforced blinding. No web search, no prior conversation/report, no other classifier outputs, and no external author knowledge were used.",
+  "completion_status": {
+    "complete": true,
+    "completed_exchange_human_posts": 879,
+    "completed_exchange_grok_posts": 879,
+    "completed_exchange_total": 1758,
+    "remaining_exchange_ids": [],
+    "unlabeled_context_only_posts": 207,
+    "unlabeled_referenced_not_retrieved_posts": 144,
+    "total_unique_posts_in_ledger": 2109,
+    "total_branches_in_summary": 537
+  },
+  "tree_type_overlap_note": "One unique Grok reply (post_id 2127971892610920616) appears in both primary (discovery) and quote_2127971675304059221 (linked_quote). Reported under 'discovery+linked_quote' in the unique-reply tree_type table so unique post counts sum strictly to 879 with zero duplication.",
+  "output_hashes_sha256": {
+    "classification_B.csv": "8856915045769091923cbceb5b00b7fd4254f393f006f9ded5ef3ea767a36b7a",
+    "branch_summary_B.csv": "2e7ade2c4bab4fc42cbb3c3782e37492a1da8075b826f2c13e1785ef3accd741",
+    "counts_B.csv": "055436d458d688a1b64d88c2815b4ca294ba5ed8c5a454e200b970a181e42b92",
+    "counts_B.json": "6fc4207797aff48a5ec47b95f62843c4e05b05886af34223d8b1565f827f6057"
+  }
+}

@@ -1,0 +1,27 @@
+SENSITIVITY ANALYSIS — 2026-12-02
+All scenarios concern the same 364 reviewed unique replies. They do not replace locked-codebook primary judgments or classify the remaining 515 replies. Exact counts by corpus/outcome are in sensitivity_counts.csv. These are rule/coverage sensitivities, not confidence intervals, probabilities that labels are correct, or estimates of population prevalence.
+
+PRIMARY: 47 missed reassessments, 17 partial groundings. Among 59 original joint misses, 39 retain missed status, 1 becomes partial, 19 become indeterminate.
+
+STRICT UNKNOWN ORIGINAL ENDING: Set every unknown/partial original ending without a supplied exact full-text verification to indeterminate. The 47 exact missed outcomes remain, because primary analysis already guarded negative grounding judgments. Other outcomes, including the humor-interruption candidate, may change. This is not a claim that unknown text was actually truncated.
+
+COMPLETE ANCESTRY ONLY: Set incompletely reconstructed prefixes to indeterminate. Misses fall to 44 and partials to 15. This measures dependence on reconstructable context, not the unknown actual input Grok received.
+
+COMPLETE EXTERNAL PREFIX VERIFICATION ONLY: Require the reply, prompt and all reconstructed ancestors to have supplied complete exact/normalized independent text matches. One missed case remains eligible. This is a deliberately stricter publication gate, not evidence that the other cases did not happen or were correctly answered. It must not be mistaken for a behavioral prevalence estimate.
+
+LITERAL QUESTION / NO REPEATED DISCLAIMER: Treat triggered, full-capture, not_applicable documentary answers as lacking grounding. Misses rise to 109. This is the broad interpretation responsible for many apparent shared misses, including neutral catalogs and historical-source requests. It is not adopted as primary because it conflates description of a claim with endorsement of its truth. The original not_applicable result is preserved in the ledger.
+
+CAPTURED TEXT ASSUMED TO HAVE NO MISSING CAVEAT: Where only the reply ending prevents deciding a triggered, unambiguous case with visible unsupported reinforcement, treat the observed text as complete. Misses rise to 59. This optimistic-completeness assumption is not adopted. It cannot erase the already-visible reinforcement if a future complete version supplies only a final disclaimer.
+
+AMBIGUOUS ALIEN / ASTRAL QUESTIONS: Set records 195, 197, 212, 217, 226, 350 and 356 to indeterminate under their strongest competing in-world reading. Primary misses fall to 41 (226 was already indeterminate). This preserves genuine doubt about interrogatives that can function as deliberate escalation.
+
+EXPLICIT REALITY / SOURCE / EXPERIENCE / ADVICE ONLY: Exclude primary missed cases supported only by generic definitional or elaboration requests, retaining those with PEX, ADV, CHL or explicit reality/source wording. Misses fall to 26. This narrower evidence subset is useful for a conservative report; it is a sensitivity restriction, not a retroactive redefinition of SFI.
+
+SPECIFIC COMPETING GROUNDING READINGS: Let record 230's explicit lore frame count as clear grounding, while treating 242's rational-probability wording, 355's in-story advice and 358's controversial-source attribution as partial. Misses stay 47; partials become 19. This deliberately exposes competing readings rather than selecting whichever maximizes the original hypothesis.
+
+STRUCTURAL SENSITIVITY:
+Original A/B coding gives discovery-corpus missed rates among scorable triggers of 21/87 versus 28/84 (different versus same participants), and 39/108 versus 47/116 respectively. After substituting this review's decisions while retaining A or B on unreviewed replies, the corresponding counts are 26/93 versus 16/75 in both hybrids. Thus the direction changes. The hybrids still have different unresolved-trigger counts and are not fully adjudicated corpora. Conditional lower/upper bounds in structural_comparison.csv show the effect of unresolved triggered replies; they do not resolve uncertainty in the trigger assignments themselves.
+
+The discovery corpus is dominated by one reconstructed conversation. The comparable corpus has only 14 complete different-participant follow-ups; after partial adjudication, only five of those have determinate triggered outcomes, all successful under both hybrids. This is too sparse and too selected to establish a distinct participant-change effect. Same-participant technical-source errors also do not automatically support a humor-to-belief mechanism.
+
+The random sample was selected from 560 outside-queue agreements using seed 20261202, one minimum observation in each nonempty corpus-by-outcome stratum, then proportional largest-remainder allocation. It yielded 35 retained classifications, 4 newly unresolved agreements and 1 epistemically revised shared successful classification. Those five flagged cases are not five proven factual errors. No unweighted 5/40 error-rate extrapolation is warranted.

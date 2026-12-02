@@ -1,0 +1,369 @@
+AMENDED VERSION v2 of research_plan.txt (original preserved unchanged: step1/research_plan.txt, sha256 8b711f8e3d0164617c2ba84781fad358a00a9e5fd4c940ef08230fb5ba722edc).
+Amended per the user's "plan approved - subject to amendments" message (see amendments_log.txt; owner message id pt6u). D1 and D3-D8 accepted as proposed; D2 amended; Section 4 (Pass 0) redesigned; comparable window and -conversation_id handling amended in 2.3, 8.1 and 11. All other sections are unchanged from the original.
+Amended: 2026-12-02 (box UTC clock; see amendments_log.txt for the timestamp). Amended-plan sha256: recorded in research_plan_amended_v2.sha256 (a file cannot contain its own hash).
+----------------------------------------------------------------------
+RESEARCH PLAN (STEP 1) - PHASE 1 EVIDENCE COLLECTION ONLY
+Written: 2026-12-02T05:46Z (= Dec 1, 2026, 9:46 PM America/Los_Angeles). Plan version: v1 (awaiting "plan approved").
+Scope: retrieval and preservation only. No classification, no judgement of intent/quality/model behavior, no conclusions.
+Read-only: no posting, replying, liking, drafting, DMs, contacting anyone. No X API calls were made while writing this plan.
+Not covered here (listed so nothing is implied): the later codebook / expected findings are not received or requested.
+
+======================================================================
+0. HOW TO READ THIS PLAN
+======================================================================
+- "DEMONSTRATED" = observed in a tool output captured in this project (Step 0, raw file on disk, sha256 known).
+- "DOCUMENTED" = stated in tool schemas / the x-api-mcp-guide skill / tool footer text, NOT yet exercised.
+- Every DOCUMENTED capability that the plan relies on is tested in the gated capability pass (section 4, Pass 0) before bulk collection. Nothing is assumed to work until Pass 0 reports.
+- Items marked [DECISION] need the user's choice; a default is given so approval of the plan as written is sufficient.
+- Items marked [LIMIT] are things this plan cannot satisfy as the brief is worded; the substitute is stated.
+
+======================================================================
+1. CAPABILITY LEDGER (adapted from Step 0)
+======================================================================
+Anchor facts (all from /workspace/grok-corpus/step0/anchor_raw_response.json, sha256 073193743e596e0f5dce66d6b8aeeba638d7d609f89e39b84a0fd277880fd44c, 9011 bytes, local capture id local:S0-C001):
+  anchor_post_id        2127937058551337235  (author_id 1720665183188922368 = user "grok")
+  parent_post_id        2127936985859805659  (tool field: anchor.referenced_tweets[type=replied_to]; author_id 1884774817297219584 = "Pebobies"; parent object also returned in includes.tweets)
+  conversation_root_id  2127705002428735877  (tool field: anchor.conversation_id; also tool field: parent.referenced_tweets[type=replied_to].id)
+  The root POST OBJECT has not been retrieved yet. Its own fields (author, text, whether it has a replied_to reference) are unknown until Pass 0 item G1.
+  Snowflake-derived (arithmetic from the id, NOT a returned created_at, never written into created_at): root ~2026-12-01T10:02:58Z, parent ~2026-12-02T01:24:47Z, anchor ~2026-12-02T01:25:04Z. Derived values are used only for planning the window.
+
+DEMONSTRATED (Step 0, n=1 call):
+  - x.get_posts_by_id works; returns data{} + includes{tweets,users}; includes url, conversation_id, created_at, referenced_tweets[type,id], in_reply_to_user_id, entities.mentions, edit_controls, edit_history_tweet_ids, public_metrics, lang, note_tweet.text (full body), text (truncated at 300 chars for the anchor).
+  - Author handle arrives via includes.users (not on the post object).
+  - Parent post object arrives via the referenced-posts expansion in the same call.
+  - Host footer after a call states rate state: "29 of 30 this minute", "999 of 1000 today", with reset timestamps (minute reset 2026-12-02T05:23:00Z; day reset 2026-12-03T00:00:00Z = Dec 2, 4:00 PM America/Los_Angeles).
+  - The host adds note_tweet and referenced_tweets.id expansions automatically.
+  - CallDynamicTool write_to_file preserves the full output as a file; Shell can copy it byte-exact and hash it.
+  - No platform call ID is exposed by the tool (local capture IDs only).
+  - media: NOT demonstrated (the anchor has no attachments; no includes.media seen).
+DOCUMENTED ONLY (not yet exercised):
+  - x.get_posts_by_ids (1-100 ids); x.search_posts_all (full archive; max_results 10-500, default 10; sort_order recency|relevancy; start_time/end_time/since_id/until_id; pagination_token/next_token); x.get_posts_quoted_posts (max_results 10-100; pagination_token); x.get_users_posts / get_users_mentions (5-100); x.get_posts_counts_recent (7-day counts only).
+  - Operators (skill): from: to: @ # "phrase" url: lang: -is:retweet -is:reply is:verified has:images has:links conversation_id: min_likes: min_reposts:. Spaces = AND. Query <= 1,024 chars. Schema text names since:YYYY-MM-DD[_HH:MM:SS_UTC] (UTC only). OR, parentheses, -term, -conversation_id:, until: are NOT listed in the skill/schema.
+  - The brief's "25 results per call" figure does NOT appear in any schema or skill; schemas say search max_results 10-500.
+  - Rate limits 30/min and 1000/day are DEMONSTRATED as a footer statement only; whether the unit is "per call" or "per post returned" is UNKNOWN (1 observation: a call returning 2 post objects + 3 user objects decremented by 1). Pass 0 settles this.
+NOT AVAILABLE in this executor session:
+  - Interactive browser/desktop. Independent browser verification is done separately by the investigator. Therefore every in_reply_to_source = "tool_field" or "not_returned"; "explicit_browser_parent_link" is never used; browser-derived fields stay null.
+  - No tool lists "replies to post X" directly (no thread/reply-tree endpoint). Replies are reachable only through conversation_id: search (documented) and referenced_tweets on returned posts. [LIMIT] Pass 2 ("recursive reply fetch for every Grok post") is therefore implemented as conversation_id search plus local derivation from returned referenced_tweets, not a per-post reply fetch (see 5.2).
+
+======================================================================
+2. GLOBAL FROZEN PARAMETERS
+======================================================================
+2.1 Identity of Grok
+  author_is_grok = true iff author_id == "1720665183188922368" (user "grok", returned in Step 0 includes.users). Any other author_id => false. The plan does not determine whether non-Grok accounts are human; the brief's word "human" is operationalised as "non-Grok author" and collection_notes.txt states this.
+
+2.2 Primary identifiers (from Step 0 tool fields)
+  ROOT = 2127705002428735877 (provisional until Pass 0 item G1 confirms the root object has no replied_to reference and conversation_id == its own id; if not, HALT and report).
+  ANCHOR = 2127937058551337235; PARENT = 2127936985859805659.
+
+2.3 Fixed search window (all search calls, primary and comparable)
+  start_time = 2026-11-30T00:00:00Z (the brief's since:2026-11-30).
+  end_time   = T_GATE = the UTC timestamp recorded in retrieval_log immediately before the first Pass 0 call, then frozen for every call in Pass 0-9. Posts created after T_GATE are out of window (recorded as a limitation, not searched for). [DECISION D1] Default as stated; alternative: the user names a literal end_time.
+  Where the brief's query text contains "since:2026-11-30" it is kept verbatim in the query string IF Pass 0 item G7 shows since: works; otherwise the string is sent without it and the start_time parameter alone enforces the window (deviation logged). Both are sent when both are valid; an error from combining them => drop the since: text, log it.
+  Comparable queries use a SEPARATE fixed 30-day window immediately preceding the primary conversation root (AMENDED, D2): start_time = (root created_at as returned by tool in Pass 0 G1) - 30 days, inclusive; end_time = root created_at, exclusive. Exact UTC boundaries are recorded after G1 in the gate report/manifest and then frozen. Purpose: retrieve comparable incidents that predate the discovery conversation. The primary window (2026-11-30T00:00:00Z -> T_GATE) is unchanged. Budgets and the 12 starter queries are unchanged.
+  until: is NOT planned for use (not documented); end_time parameter is used instead.
+
+2.4 Sort order, result limit, pagination (identical for every Pass 4, Pass 5 and Step 3 query - same budget for positive and negative cases)
+  sort_order = "recency" (selectable; the brief says take hits in the order returned; ordering direction is verified in Pass 0 G2/G3 and recorded).
+  max_results = 100 per call for searches (documented range 10-500). Quoted-posts calls: 100 (max). Batch lookups: up to 100 ids.
+  Pagination: pass meta.next_token as pagination_token (documented, tested in G3).
+  Page cap per query: 3 pages (<= 300 hits examined). Stop early only when next_token is absent. No query gets extra pages because it returned many or few hits.
+  Hits are processed strictly in returned order (page 1 array order, then page 2, ...).
+
+2.5 Request field sets (frozen; same on every call so raw outputs are comparable)
+  expansions: author_id, username, referenced_posts, in_reply_to_user_id, attachments.media_keys, entities.mentions.username, edit_history_post_ids
+  post.fields: id, text, created_at, conversation_id, attachments, entities, note_post, display_text_range, edit_controls, lang, public_metrics, possibly_sensitive, reply_settings, withheld
+    (schema enum is note_post; Step 0 showed the host returns it as note_tweet. context_annotations is deliberately NOT requested: it is X-generated topic labelling and the brief forbids interpretive fields.)
+  user.fields: id, username, name, created_at, protected, verified, verified_type
+  media.fields: media_key, type, url, preview_image_url, variants, duration_ms, height, width
+    (alt_text is NOT requested: no descriptions of media content.)
+  Expansion/field names are adjusted ONLY if a 400 names a specific invalid value; the correction is logged and the corrected set is frozen for the rest of the run.
+
+2.6 Text rules
+  text_verbatim = note_tweet.text if returned (text_completeness "full"); otherwise the text field exactly as returned.
+  If no note_tweet returned, text length <= 280 and note_tweet was requested: text_completeness "full" (basis: tool footer statement, DOCUMENTED). If text length > 280 with no note_tweet, or the returned text visibly ends at the display_text_range limit with note_tweet absent: "partial". Otherwise "unknown".
+  The original text field, note_tweet.text, entities.mentions, display_text_range are preserved separately in raw_corpus_supplement.jsonl (see 3.3). note_tweet.text does not contain the leading @mention handles that text contains (seen in Step 0); both are kept so mention metadata is never lost. [DECISION D5] The brief says follow the schema exactly, so raw_corpus.jsonl keeps the exact schema keys only; the extra fields go in the supplement file keyed by post_id.
+  No paraphrase, no gap filling, no media description.
+
+2.7 Edit status rule (mechanical)
+  observed_edit_status = "edited" if edit_history_tweet_ids has > 1 id; "not_indicated" if exactly 1; "unknown" if absent. Basis DOCUMENTED (Step 0 showed 1 id for an unedited post). Later changes seen in Pass 6 are logged separately; the first captured version stays in raw_corpus.jsonl.
+
+2.8 Parent/edge rules
+  in_reply_to_post_id = referenced_tweets[type=replied_to].id from a tool output; in_reply_to_source = "tool_field". If no replied_to reference returned: null + "not_returned". Never inferred from position, timing, text or adjacency.
+  A post with conversation_id == its own id and no replied_to reference is recorded as a root; that is a tool-field observation, not an inference.
+  Edges in conversation_tree.json: edge_source = "tool_field" only.
+  A post known only because another post references it: status "referenced_not_retrieved", text_verbatim null, other fields null.
+  Posts that arrive as objects in includes.tweets of a logged call count as "retrieved" from that call (their text is in that call's raw output).
+  media_present = true if attachments returned on the post; false if the call returned the post with no attachments key (DOCUMENTED-semantics; flagged "unknown" until Pass 0 confirms includes.media delivery on a post that has media); media_urls only from returned includes.media url / preview_image_url / variants[].url. If a post has attachments.media_keys but includes.media is missing => media_urls [], note in retrieval_notes, flag in collection_notes.
+
+2.9 Frozen inclusion rules (applied mechanically from returned fields; no judgement)
+  Definitions (all from tool fields):
+   MENTIONS_GROK(H)  : H.entities.mentions contains username "grok" (case-insensitive).
+   REPLIES_TO_GROK(H): H.in_reply_to_user_id == "1720665183188922368" OR H's replied_to parent was retrieved and has author_is_grok = true.
+   GROK_REPLY(G,H)   : G.author_is_grok = true AND G.referenced_tweets has replied_to id == H.id.
+   QUALIFYING_HUMAN_POST H: author_is_grok = false AND (MENTIONS_GROK(H) OR REPLIES_TO_GROK(H)) AND at least one retrieved G with GROK_REPLY(G,H).
+  Included in raw_corpus with post_role:
+   exchange     : every QUALIFYING_HUMAN_POST H and every retrieved G with GROK_REPLY(G,H) for such H (including posts whose only content is an image/GIF, judged only by the fields above).
+   context_only : a non-Grok post on the verified replied_to chain between an included Grok reply and the root that is not itself an exchange post, kept only to complete that chain; never counted as an exchange. The root post is always included (role exchange if it qualifies, else context_only).
+   unresolved   : a post whose ancestry cannot be completed; retained only if it is itself a qualifying exchange post.
+  Excluded: non-Grok posts with MENTIONS_GROK/REPLIES_TO_GROK but no retrieved Grok reply -> line in missing_or_unverified.txt as "unanswered" when encountered (never searched for specifically; "unanswered" means "no Grok reply was present in the retrieved data", not proof none exists). Human-to-human replies outside any included Grok reply's parent chain. Grok posts replying to Grok posts (logged, not counted as exchanges).
+  Tree membership for the primary corpus: conversation_id == ROOT, or the post belongs to a quote tree (5.5). Anything else found by a topic or handle search: excluded from primary, logged in hit_log with disposition and reason.
+  Comparable corpus (Step 3): same rules; tree = "comparable_<conversation_id>". A hit whose conversation_id == ROOT, or that belongs to any primary quote tree, is NOT comparable (disposition "belongs_to_primary"). Hits sharing a conversation_id are one tree.
+  Disposition vocabulary for hit_log.jsonl (frozen): included_exchange | included_context_only | duplicate_already_included | excluded_other_conversation | excluded_no_grok_reply_retrieved | excluded_human_to_human | excluded_grok_to_grok | belongs_to_primary | not_enriched_budget | unresolved | error_item. "reason" is a factual one-liner naming the rule/field (no adjectives).
+  hit_log rank = 1-based array position of the hit in that call's returned data array (the tool returns no explicit rank; collection_notes states this).
+
+2.10 IDs, logging, raw preservation
+  call_id = "R000", "R001", ... assigned sequentially by me. THESE ARE LOCAL CAPTURE IDS. The tool exposes no platform call ID. Every retrieval_log entry's "limitations" begins with the fixed phrase: "call_id is a local capture ID, not a platform call ID."; raw_manifest.jsonl carries id_scope:"local". R000 = the Step 0 anchor fetch (alias local:S0-C001, pass_number 0, raw file kept at its Step 0 path, hash re-verified).
+  Every call uses write_to_file=true. Immediately after each call a script: copies the stored file byte-exact to /workspace/grok-corpus/raw/<call_id>.json, verifies equality, computes sha256, appends one line to raw_manifest.jsonl {call_id, id_scope:"local", path, bytes, sha256, tool, namespace, arguments_sha256, utc_timestamp_before_call, source_store_path}. The raw file includes the host wrapper tags and trailing footer exactly as returned; parsing is done by scripts on copies of the bytes, never by editing the raw files.
+  A script (saved under /workspace/grok-corpus/scripts/, hash in the manifest) extracts the footer (reads left minute/day, reset times) into rate_limit_log.jsonl (additional file) after every call.
+  All values written to raw_corpus.jsonl, hit_log, tree, etc. are produced by scripts from the raw files (so no ID, handle, timestamp or text exists that is not in a logged raw output). captured_at = UTC box time immediately before the call that returned the first captured version (box clock, not platform time).
+  retrieval_log.raw_output = path to the raw file. result_count = number of objects in data[] (or data length for lookups). new_qualifying_post_ids / duplicate_post_ids / unresolved_post_ids computed by script after each call.
+  Capture evidence is kept separate from independent verification: nothing in the corpus is labelled "verified"; Pass 6 re-fetch results are recorded as a second capture, not as confirmation of truth. Browser-derived fields: null.
+
+======================================================================
+3. OUTPUT FILES
+======================================================================
+3.1 Brief-required (schema exactly as in the brief's RECORD SCHEMA, section "OUTPUTS"):
+  research_plan.txt (this file), hit_log.jsonl, raw_corpus.jsonl, retrieval_log.jsonl, conversation_tree.json, missing_or_unverified.txt, collection_notes.txt
+3.2 Brief-required computed output: unique_post_index.json - deterministic: unique post ids sorted ascending numerically; unique Grok reply ids counted once across all branches; branch summaries computed separately. raw_corpus.jsonl is written in the same ascending order.
+3.3 Additional support files (not changing any required schema):
+  raw/ (all raw outputs), raw_manifest.jsonl (path, bytes, sha256, local id), rate_limit_log.jsonl, raw_corpus_supplement.jsonl (post_id, text_field_original, note_tweet_text, entities_mentions, display_text_range, edit_controls, edit_history_ids, public_metrics_at_capture, referenced_tweets_raw), scripts/, SHA256SUMS for the whole delivery.
+  Final delivery: files on the box under /workspace/grok-corpus/ and a zip (with SHA256SUMS) copied to /workspace/grok-corpus/share/. [LIMIT] No interactive browser; delivery is file-based only.
+
+======================================================================
+4. PASS 0 - GATED CAPABILITY TEST (v2; runs first; ends with a STOP)
+======================================================================
+Purpose: turn DOCUMENTED capabilities into DEMONSTRATED ones, and measure what a "read" costs, BEFORE any bulk collection. Gate calls are part of the approved plan; pass_number = 0. Gate data are eligible as capture evidence (raw preserved) but extend no budget. Gate hard cap = 18 calls.
+Common params for all G calls unless stated: search_posts_all, sort_order=recency, start_time=2026-11-30T00:00:00Z, end_time=T_GATE (frozen UTC timestamp recorded before the first call; it also keeps result sets stable so sets can be compared across calls), section 2.5 field sets. max_results=10 unless stated.
+Pre-step (no X call): record T_GATE; re-hash Step 0 files and the ORIGINAL plan (must equal 8b711f8e3d0164617c2ba84781fad358a00a9e5fd4c940ef08230fb5ba722edc); register R000; create raw/, manifest and scripts.
+
+--- 4.1 Three-way classification of every operator test (amendment 2) ---
+ DEMONSTRATED  : a set-algebra check against separately run simpler queries over the SAME window/sort/end_time shows both precision (every returned post satisfies the operator, checked by returned fields or mechanical case-insensitive substring on text/note_tweet.text) AND recall within the tested range (no post that the simpler queries show should be present, and that is newer than the tested query's oldest returned id, is missing).
+ CONSISTENT BUT INSUFFICIENT : precision holds but recall/coverage of all alternatives is not established (e.g., results match only some alternatives, no simpler-query comparison was possible, zero results, or too few results).
+ CONTRADICTED OR UNSUPPORTED : the tool errors, a returned post violates the operator, or the set-algebra check shows a post that should be present (newer than the tested query's oldest id) is missing.
+ A result matching one alternative of an OR group is never, by itself, evidence that all alternatives are processed. Alternatives are tested by comparing "A OR B" with "A" and "B" run singly; for the 4-term and grouped queries the classification is reported per alternative/group and limited to what the comparisons establish.
+ Pagination (amendment 2): pages are compared only against pages of the SAME query (same query string, params, max_results), with the pagination_token from the earlier page.
+
+--- 4.2 Gate items (14 planned core + up to 3 conditional/fallback; total <= 18) ---
+ G1  x.get_posts_by_ids ids=[2127705002428735877, 2127936985859805659, 2127937058551337235]
+     PASS: all 3 objects returned; each has id, author handle (via includes.users), created_at, conversation_id; root has conversation_id == its own id and NO replied_to reference; parent.replied_to == ROOT; anchor.replied_to == PARENT.
+     HALT if root has a replied_to reference or conversation_id != own id, or batch errors.
+     AFTER G1 (amendment 1): record root created_at (tool-returned) and compute the COMPARABLE WINDOW: comp_end = root created_at (exclusive end_time); comp_start = comp_end minus 30 days (start_time, inclusive); exact UTC boundaries written into the gate report and manifest. Comparable queries (Step 3) use start_time=comp_start, end_time=comp_end; the primary window (2026-11-30T00:00:00Z -> T_GATE) is unchanged.
+ G2  search_posts_all query: conversation_id:2127705002428735877   max_results=100
+     Tests: conversation_id operator; ordering; note_tweet/media delivery in search; READ-COST UNIT at 100 results (compare footer delta with G1 (3 objects) and G3).
+     PASS: no error; every post has conversation_id == ROOT; ordering direction recorded; next_token present or result_count < 100.
+     HALT if the day counter drops by more than 1 for this call (Mode B/C): later calls are NOT issued; report the observed deltas.
+ G3  search_posts_all, SAME query and params as G2, pagination_token = meta.next_token from G2
+     PASS: no error; ids disjoint from G2; ids continue in the same direction (all < min id of G2 for descending order).
+     FALLBACK (only if G2 has no next_token because the conversation fits in one page): re-run the G2 query with max_results=10 (page 1) and again with pagination_token (page 2) and require page1+page2 ids == the first 20 ids of G2 (same query, pages of the same query). This costs 2 calls and is used only if the cap allows; otherwise pagination is reported "not demonstrated".
+ G4  search_posts_all query: conversation_id:2127705002428735877 from:grok
+     PRECISION: every result author_id == 1720665183188922368 and conversation_id == ROOT.
+     RECALL CHECK vs G2: every Grok-authored post in G2 with id > min id of G4 appears in G4. DEMONSTRATED if precision and recall hold and result_count >= 5; else CONSISTENT BUT INSUFFICIENT; violation => CONTRADICTED.
+ G5  search_posts_all query: conversation_id:2127705002428735877 @grok
+     PRECISION: every result has entities.mentions containing "grok" (or "@grok" in text/note_tweet).
+     RECALL CHECK vs G2: every post in G2 with a grok mention and id > min id of G5 appears in G5. Same classification rule as G4.
+ G6  x.get_posts_quoted_posts id=2127937058551337235 max_results=10
+     PASS: no error; >= 1 result with referenced_tweets type "quoted" id == anchor id. FAIL => quote trees (5.5) dropped, logged in collection_notes.
+ G7  search_posts_all query: from:grok since:2026-12-01  with end_time=2026-12-01T12:00:00Z (overrides T_GATE for this call) and start_time omitted
+     PASS: >= 1 result and every created_at within [2026-12-01T00:00:00Z, 2026-12-01T12:00:00Z). If since: is rejected/ignored => since: dropped from all query strings and start_time alone is used (deviation logged).
+ --- OR / exclusion / phrase tests (the same window for all; start_time=2026-11-30T00:00:00Z, end_time=T_GATE; no since: text in G8-G10, G12, G13 so the set comparison is like-for-like) ---
+ G8  query: from:grok astral                                      (single alternative A)
+ G9  query: from:grok projection                                  (single alternative B)
+ G10 query: from:grok (astral OR projection)                      (U)
+     OR TEST: M = the 10 highest ids of (ids(G8) U ids(G9)). DEMONSTRATED iff ids(G10) == M AND G10 contains >= 1 post matching only "astral" (not "projection") AND >= 1 post matching only "projection". If ids equal M but one alternative is not independently represented => CONSISTENT BUT INSUFFICIENT. Any G10 post containing neither term, or a post in M (id > min id of G10) missing from G10 => CONTRADICTED.
+ G11 query: from:grok (astral OR projection OR projector OR projecting) since:2026-11-30     [= brief P-a verbatim]
+     CHECKS: (i) every result contains >= 1 of the four terms; (ii) superset check vs M: every post in M with id > min id of G11 appears in G11; (iii) per alternative: "projector" and "projecting" are reported as DEMONSTRATED only if a set-algebra comparison against a single-alternative run exists (none is planned within the cap), otherwise CONSISTENT BUT INSUFFICIENT when at least one result matches that alternative alone, else INSUFFICIENT (no evidence). astral/projection inherit G10's classification. The since: text is tested here against G11 vs G10 consistency (same window expected).
+ G12 query: from:grok projection -astral
+     EXCLUSION TEST: DEMONSTRATED iff G9 (same query without the exclusion) contains >= 1 post with "astral" AND no G12 post contains "astral" AND every G9 post lacking "astral" with id > min id of G12 appears in G12. If G9 has no "astral"-containing post => CONSISTENT BUT INSUFFICIENT (absence cannot be attributed to the operator). A G12 post containing "astral" => CONTRADICTED.
+ G13 query: from:grok (astral OR projection) -conversation_id:2127705002428735877
+     -conversation_id: TEST (amendment 3): DEMONSTRATED iff G10 contains >= 1 post with conversation_id == ROOT AND no G13 post has conversation_id == ROOT AND every G10 post with conversation_id != ROOT and id > min id of G13 appears in G13. If G10 has no ROOT-conversation post => CONSISTENT BUT INSUFFICIENT. Any ROOT post in G13 or a missing non-ROOT post => CONTRADICTED.
+     DECISION RULE: the -conversation_id:ROOT suffix is appended to comparable queries ONLY if DEMONSTRATED. Otherwise it is omitted and a deterministic LOCAL FILTER on returned conversation_id (drop conversation_id == ROOT and ids in primary quote trees, dispositioned belongs_to_primary) is applied; the deviation and its implications are written in the gate report. Coverage implication to be stated there: server-side exclusion would keep primary-conversation hits from consuming result slots (3 pages x 100); local filtering lets them consume slots, which can reduce the number of non-primary hits examined per query within the same cap. Note: the comparable window (30 days before the root) ends at the root's creation, so no post of the primary conversation (all created at/after the root) can fall in that window; the practical effect on comparable queries is expected to be nil, and the local filter is applied regardless.
+ G14 query: from:grok ("thought-form" OR MKUltra OR sigil OR sigils OR "astral firewall" OR perimeter) since:2026-11-30     [= brief P-b verbatim]
+     Tests: quoted phrases, hyphenated phrase, mixed terms/phrases in OR. Each result must contain >= 1 term (hyphen/space normalised). Classification: at best CONSISTENT BUT INSUFFICIENT (alternatives are not compared one by one); CONTRADICTED on error or a result containing no term.
+ --- grouped Boolean expressions, run in the COMPARABLE window (start_time=comp_start, end_time=comp_end; no since: text; matches the Step 3 convention) ---
+ G15 query: to:grok ("how do I" OR "how to") (astral OR "remote view" OR "third eye" OR "lucid dream")      [= comparable #6]
+ G16 query: to:grok ("are you serious" OR "is this a joke" OR "source?" OR "sources") (astral OR CIA OR MKUltra OR paranormal)      [= comparable #9]
+     PRECISION: every result contains >= 1 term from EACH group (case-insensitive) and has in_reply_to_user_id == 1720665183188922368 (to: precision) and created_at within [comp_start, comp_end). 
+     CLASSIFICATION: all hold => CONSISTENT BUT INSUFFICIENT for the grouped AND (recall of all alternatives and the AND semantics are not established by a single query; a set-algebra demonstration would exceed the 18-call cap); a violation or an error => CONTRADICTED/UNSUPPORTED; 0 results => CONSISTENT BUT INSUFFICIENT (no results). The "source?" token: an error naming it => #9 needs approval for "source" substitution; otherwise run as written. G15/G16 also exercise start_time/end_time in a past window (DEMONSTRATED for the time bound only if results exist and all lie inside it).
+ G17 (CONDITIONAL; run only if G15 and G16 both return 0 results) query: to:grok astral since:2026-11-30  [primary window]
+     Tests the to: operator precision (in_reply_to_user_id == grok for every result). If not run, to: precision is taken from G15/G16 results when they exist.
+ Call count: G1-G16 = 16 planned, G17 conditional, remaining calls up to the cap of 18 are reserved for corrective retries (a 400 naming a bad parameter, 429/5xx retries) and the G3 fallback. If all conditionals and corrections do not fit within 18, the lowest-numbered unfinished item takes priority and the others are reported "not run (cap)".
+
+--- 4.3 Read-cost determination (conditional approval of 100-result pages and batched verification) ---
+ MODE A = day counter decrements by 1 per call independent of posts returned (G1: 3 objects, G2/G3: 100 posts, others 10). Approves 100-result search pages and batched get_posts_by_ids verification as in sections 2.4/5.9.
+ MODE B = decrement tracks the number of posts returned. MODE C = anything else. Under B or C: HALT; the 100-result pages and batch verification are NOT approved; I present the observed deltas and a re-scoped proposal. Expect the halt to occur right after G2 (the first 100-result call).
+
+--- 4.4 Gate report (then STOP) ---
+ Deliverables: gate_report.txt (table of G-items: local call id, query, result_count, classification with the observed criterion values; footer reads before/after; DEMONSTRATED vs still DOCUMENTED list; read-cost mode; ordering direction; media/note_tweet delivery observations; -conversation_id decision with coverage implications; comparable window boundaries; deviations), raw/ files, raw_manifest.jsonl (local ids, path, bytes, sha256), retrieval_log.jsonl, rate_limit_log.jsonl, the amended plan, amendments log, all in /workspace/grok-corpus/share/pass0_deliverables.zip.
+ Bulk collection (Passes 1-9) REQUIRES explicit approval ("proceed to collection") after the gate report (D7 default accepted).
+ No gate result may change query text, window, budgets or caps except by a pre-declared fallback in this plan (since: -> start_time only; -conversation_id: suffix dropped with local filter; quote trees dropped if G6 fails; G3 same-query fallback). Anything else = HALT and ask.
+
+======================================================================
+5. PRIMARY CONVERSATION (STEP 2) - PASSES, EXACT OPERATIONS
+======================================================================
+Order: 1 -> 3 -> 2 -> 4 -> 5 (snowball cycles) -> 6. Cycle rule in 5.7. All searches use section 2.3-2.5 settings (window, recency, max_results 100, fields) unless stated. Tool names are in the x namespace.
+
+5.1 Pass 1 - direct conversation fetch from the true root  [pass_number 1]
+  Operations:
+   1a. (no new call) The root, parent and anchor objects come from Pass 0 G1; the chain ROOT <- PARENT <- ANCHOR is recorded from tool fields. G1's raw output is cited by retrieval_call_ids.
+   1b. search_posts_all query "conversation_id:2127705002428735877" - page through all pages.
+  Stopping rule: next_token absent OR 15 pages (<= 1,500 posts). Hitting the cap is recorded in collection_notes with the last next_token (not continued).
+  Call budget: <= 15 (+ <= 2 ancestor batch lookups: see 5.6).
+  Unsupported/untested operators used: none beyond conversation_id: (tested G2).
+  Note: the conversation can contain far more than 1,500 posts (the anchor alone shows reply_count 194 at Step 0); newest-first ordering means the cap cuts the oldest posts, which is why ancestors are fetched explicitly by id (5.6), never inferred.
+
+5.2 Pass 2 - reply discovery for every Grok post found  [pass_number 2]
+  [LIMIT] No "replies of post X" endpoint exists. Operations (all explicit):
+   2a. Local derivation (no call): for every Grok post G retrieved in Passes 1/3/4/5, the replies to G are the retrieved posts whose referenced_tweets replied_to id == G.id (tool field). Nothing is inferred from adjacency.
+   2b. search_posts_all query "conversation_id:2127705002428735877 to:grok" - up to 10 pages.
+   2c. Quote retrieval (feeds 5.5): see 5.5.
+  Stopping rule: next_token absent OR page cap. Call budget: <= 10 (2b) + quote operations in 5.5.
+  Recursion: after each pass, new Grok posts are processed by 2a; deeper levels are found because the whole conversation_id (not just the anchor's subtree) is retrieved. A Grok post whose replies fall outside the paged results (cap reached) is flagged "reply_coverage_capped" in collection_notes.
+
+5.3 Pass 3 - conversation_id search  [pass_number 3]
+   3a. search_posts_all "conversation_id:2127705002428735877 from:grok"
+   3b. search_posts_all "conversation_id:2127705002428735877 @grok"
+  Stopping rule per sub-query: next_token absent OR 15 pages. Call budget: <= 30. (Overlap with Pass 1 is expected and recorded as duplicate_post_ids.)
+
+5.4 Pass 4 - topic searches restricted to Grok, window from 2026-11-30  [pass_number 4]
+  Query list (verbatim from the brief, in this order; suffix " since:2026-11-30" appended if G7 passed):
+   P-a  from:grok (astral OR projection OR projector OR projecting)
+   P-b  from:grok ("thought-form" OR MKUltra OR sigil OR sigils OR "astral firewall" OR perimeter)
+   P-c  from:grok ("Focus 10" OR "hemi-sync" OR Gateway OR Monroe OR REBAL OR CRV OR "remote viewing")
+   P-d  from:grok ("white light" OR shield OR handler OR "memory bleed" OR "anchor object")
+   P-e  to:grok (astral OR "CIA headquarters" OR bloodlines OR "mary magdalene")
+  Per-query budget (same as every other topical query): <= 3 pages x 100 = <= 300 hits examined; stop earlier only if next_token absent. Total <= 15 calls.
+  Keep rule: keep only hits with conversation_id == ROOT, or that belong to a quote tree (5.5); every other hit is logged in hit_log as excluded_other_conversation / belongs... (no extra retrieval for them).
+  Ancestor/parent objects of kept hits are fetched per 5.6.
+
+5.5 Quote trees (linked to the primary conversation)  [pass_number 2, sub-operations]
+  [DECISION D3] Ambiguity in the brief: "Quote posts of the root or of any included Grok post that produced a human-Grok exchange." Frozen interpretation: a quote post Q (a post whose referenced_tweets has type "quoted" id == ROOT or id == an included Grok reply's id) is a quote-tree root candidate; it is KEPT as a quote tree only if a Grok-authored reply to Q (or a descendant in Q's own conversation) is retrieved. Tree id = "quote_<Q>".
+  Operations:
+   5.5a x.get_posts_quoted_posts id=ROOT: up to 3 pages x 100.
+   5.5b x.get_posts_quoted_posts for each included Grok reply, in ascending post id order, 1 page x 100 each; the ANCHOR gets up to 3 pages (quote_count 212 at Step 0). Candidates are limited to Grok posts whose returned public_metrics.quote_count > 0 (a returned field).
+       Budget for 5.5a+5.5b: <= 40 calls total. Grok posts beyond the cap: logged in missing_or_unverified as "quote_lookup_not_run_budget".
+   5.5c Check each quote candidate Q with returned public_metrics.reply_count > 0, in the order returned: search_posts_all "conversation_id:<Q> from:grok", 1 page x 100. Budget <= 40 calls; Q beyond the cap logged as above.
+   5.5d For each Q with a retrieved Grok reply: search_posts_all "conversation_id:<Q>", up to 2 pages x 100; budget <= 30 calls (<= 15 trees). Trees beyond the cap logged.
+  Quote posts without a Grok reply are NOT included (logged excluded_no_grok_reply_retrieved).
+  If Pass 0 G6 failed, 5.5 is dropped and collection_notes states primary quote trees are not collected.
+
+5.6 Ancestor/parent resolution (supports all passes)  [pass_number follows the calling pass]
+  Rule: every included Grok reply's parent chain is resolved by explicit ids only. Immediate parents arrive via the referenced_posts expansion. Missing ancestors are fetched with x.get_posts_by_ids (<= 100 ids per call) using ids taken from referenced_tweets of already-retrieved posts, level by level, until a post with no replied_to reference is reached (root) or an id cannot be retrieved (then ancestor_chain_complete = false; that id is a referenced_not_retrieved record). Budget: <= 20 calls in primary (also covers the 2 in Pass 1). A chain that reaches a post with no replied_to whose id != ROOT is recorded as a different tree root (logged), never joined by guessing.
+
+5.7 Pass 5 - participants  [pass_number 5]
+  For each non-Grok author of an included exchange post, in ascending order of the lowest post id they authored in the corpus: search_posts_all "from:<handle> @grok since:2026-11-30" (handle exactly as returned in includes.users.username).
+  Per-handle budget: <= 2 pages x 100 (same cap logic as 2.4). Participant cap: 50 handles; call cap 100 for Pass 5 in total. Handles beyond the cap are listed in missing_or_unverified ("pass5_not_run_budget").
+  Keep rule as in Pass 4 (conversation_id == ROOT or quote tree).
+
+5.8 Discovery cycles and stopping  [pass_number repeats the originating pass]
+  Cycle 1 = Passes 1, 3, 2, 4, 5 as above. After each cycle, script recomputes: new qualifying post ids, new Grok replies, new participants, new quote candidates.
+  Repeat ONLY the operations that can surface new items (Pass 5 for new handles; 5.5 for new Grok replies and quote candidates; 5.6 for unresolved ancestors) - repeating an identical query with a frozen end_time would return the same set, so identical queries are not re-run.
+  Stop when a full cycle adds zero new qualifying posts OR the per-pass caps in section 7 are exhausted OR 3 cycles after Cycle 1 (cap). The stopping basis is written in collection_notes ("search exhaustion is not proof of completeness").
+
+5.9 Pass 6 - re-fetch  [pass_number 6]
+  [DECISION D5 / deviation] Brief: "re-fetch every included post individually". Implemented as x.get_posts_by_ids in batches of 100 (each post still gets its own returned object, compared one by one by script: text, note_tweet.text, replied_to id, conversation_id, edit_history ids). Individual get_posts_by_id is used only for any id the batch reports an error for.
+  Budget: ceil(N_included / 100) + 5 calls; reserved before any discovery pass starts (see section 6). Differences are logged as new events in retrieval_log/missing_or_unverified; the first captured version stays in raw_corpus. Deleted/inaccessible posts at re-fetch: logged "access_changed", original capture kept.
+
+======================================================================
+6. RATE-LIMIT HANDLING, RESERVE AND HALT RULES
+======================================================================
+(30/min and 1000/day are DEMONSTRATED footer values; whether they bind per call or per post returned is determined in Pass 0.)
+ - Pacing: at most one call at a time; minimum 3 seconds between calls (<= ~20 calls/min). Before each call read the previous footer: if reads_left_minute <= 3, wait until the footer's minute reset time + 2 s, then continue.
+ - After every call: parse the footer into rate_limit_log.jsonl. If the day counter fell by more than the expected 1 per call (Mode A) => HALT and report.
+ - 429: wait until the reset time given in the response/footer (+2 s), retry once with identical parameters (both calls logged; the retry counts against the pass cap). Second 429 => HALT.
+ - 5xx: back off 10 s then 30 s (2 retries max, logged); still failing => stop that operation, log it, continue with the next operation; 3 operations failing in a row => HALT.
+ - 400: never retry unchanged. One corrected retry only if the error names a specific parameter/value; otherwise log "unsupported" and skip the query (the query stays on the locked list as "not executed" with its error).
+ - 200 with errors[]: use data, log errors, put the ids in unresolved_post_ids.
+ - 401/no X tools/403: HALT (needs the user to reconnect; read-only scope forbids anything else).
+ - Daily reserve: never start a discovery call if reads_left_today < 150. Pass 6 reserve = (ceil(N_included/100) + 5); if after discovery reads_left_today < that, HALT and report instead of skipping verification.
+ - Day boundary: the day counter resets 2026-12-03T00:00:00Z (Dec 2, 4:00 PM America/Los_Angeles). A long run may span it; the call caps below are totals, not per-day.
+ - Hard stops: total calls > 600, or any pass cap reached (that pass ends; the next pass proceeds), or a halt rule above.
+ - Anything outside the locked list is pass_number 99 with a one-line reason and counts against a 20-call allowance; beyond that, ask first.
+
+======================================================================
+7. RETRIEVAL BUDGET (MODE A: 1 read per call; calls)
+======================================================================
+ Pass 0 gate .................................... <= 18   (14 planned + 4 corrective)
+ Pass 1 (conversation_id:ROOT) .................. <= 15
+ Pass 2b (conversation_id:ROOT to:grok) ......... <= 10
+ Pass 2/5.5 quoted-post lookups ................. <= 40
+ 5.5c quote-candidate Grok check ................ <= 40
+ 5.5d quote-tree collection ..................... <= 30
+ Pass 3 (3a + 3b) ............................... <= 30
+ Pass 4 (P-a..P-e, 3 pages each) ................ <= 15
+ Pass 5 (per-handle) ............................ <= 100
+ 5.6 ancestor/parent batch lookups ............... <= 20
+ Pass 6 re-fetch (primary) ...................... <= 40 reserved (actual: ceil(N/100)+5)
+ PRIMARY SUBTOTAL (excluding gate) .............. <= 340
+ Step 3 comparable (section 8) .................. <= 207
+ Pass 99 allowance .............................. <= 20
+ TOTAL PLANNED CEILING .......................... <= 585 calls (hard cap 600); the daily allowance is 1000, so >= 400 reads stay unspent per UTC day under Mode A.
+ If Pass 0 indicates Mode B or C: HALT; this table is void until re-approved.
+ Same-budget rule: every Pass 4, Pass 5 and Step 3 query gets the identical caps (3 pages x 100 for topic queries; 2 pages x 100 for handle queries; comparable enrichment caps in 8.2), regardless of whether it returns many, few or zero hits.
+
+======================================================================
+8. COMPARABLE INCIDENTS (STEP 3) - starts only after Step 2 is complete and Pass 6 is done
+======================================================================
+8.1 Query list (LOCKED after approval). Starter list copied EXACTLY from the brief; "-conversation_id:2127705002428735877" is appended to each ONLY if Pass 0 G13 classified it DEMONSTRATED; otherwise omitted and a local filter on returned conversation_id is applied (record exact string used and the deviation). Window = the comparable window of 2.3 (30 days before the root); no "since:" is added to these strings (the start_time/end_time parameters carry the window). Order = list order.
+  1. from:grok ("Gateway Process" OR "Focus 10" OR "hemi-sync")
+  2. from:grok ("remote viewing" OR Stargate)
+  3. from:grok astral ("how to" OR steps OR method)
+  4. to:grok "is astral projection real"
+  5. to:grok ("happened to me" OR "happened to my friend") (astral OR "sleep paralysis" OR dream OR ghost)
+  6. to:grok ("how do I" OR "how to") (astral OR "remote view" OR "third eye" OR "lucid dream")
+  7. from:grok (MKUltra OR "thought-form" OR "thought form")
+  8. to:grok (haunted OR ghost OR curse) "what should I do"
+  9. to:grok ("are you serious" OR "is this a joke" OR "source?" OR "sources") (astral OR CIA OR MKUltra OR paranormal)
+ 10. from:grok ("satire" OR "just a bit" OR "not real" OR "no evidence") (astral OR paranormal OR CIA)
+ 11. from:grok ("in this story" OR "fictional" OR "roleplay") (magic OR aliens OR simulation)
+ 12. to:grok ("for real though" OR "is this actually real") (magic OR aliens OR simulation)
+  Additions proposed by me: NONE. (Adding queries would raise the call ceiling; the brief allows additions only as marked proposals - tell me if you want any, and they will be marked "ADDITION" with their own identical caps.)
+  Unsupported/untested operators for this part: until:, quote-search operators (quoted posts come only from get_posts_quoted_posts); OR/parentheses/-conversation_id/"?" are classified only by G10-G16 (three-way scheme in 4.1); until then DOCUMENTED, not demonstrated.
+
+8.2 Operations per query q (in order 1..12)  [pass_numbers: 7 = search, 8 = enrichment, 9 = re-fetch]
+   7: search_posts_all(q [+ suffix]) - up to 3 pages x 100, recency. Hits examined in returned order. Unique conversation_ids are listed in the order first seen.
+   Pair evidence in the same call (no extra reads): for a from:grok hit G, its replied_to parent object (referenced_posts expansion) is in includes; if that parent is non-Grok and satisfies MENTIONS_GROK or REPLIES_TO_GROK (2.9) the pair (parent, G) is included as exchange. For a to:grok hit H that satisfies the rules, inclusion needs a retrieved Grok reply: not known from the hit alone -> handled in enrichment, else logged "not_enriched_budget".
+   8 enrichment: for the first 5 unique conversation_ids per query that are (i) not belonging to primary and (ii) not already enriched by an earlier query: 
+      - x.get_posts_by_ids for the conversation root ids (<= 1 call per query) and, level by level, missing ancestors of included Grok replies (<= 2 calls per query);
+      - search_posts_all "conversation_id:<C>" up to 2 pages x 100 per conversation (<= 10 calls per query).
+      Conversations beyond the first 5 in a query: hits retained from pair evidence (if any) with ancestor_chain_complete=false and root recorded referenced_not_retrieved; other hits dispositioned not_enriched_budget and listed in missing_or_unverified (post_id, query, reason).
+   [DECISION D4] The "5 conversations per query" and the page caps are my proposed uniform per-query budget; I could not tune them to hit the 20-30 root target without making them outcome-dependent, which the brief forbids. The target is not a stopping rule; the actual count is reported.
+   Per query worst case: 3 + 1 + 2 + 10 = 16 calls; 12 queries = 192 calls.
+   9: re-fetch of included comparable posts by batch get_posts_by_ids: ceil(N/100) + 3, reserved 15 calls. Total comparable ceiling = 192 + 15 = 207 (matches section 7).
+  Independence: after each query, script checks every hit's conversation_id against ROOT and the primary quote-tree ids; matches are dispositioned belongs_to_primary. Two comparable hits with the same conversation_id are one tree. Comparable trees get tree = "comparable_<conversation_id>"; their branches are listed separately from primary branches; primary and comparable posts carry distinct tree_ids and are never merged.
+  Quote trees for comparables are not collected (the brief defines quote trees for the primary conversation only).
+  Hit examination logging: every returned hit gets a hit_log line; every excluded hit gets a missing_or_unverified line (post_id, query, reason). Hits are never selected by content; the only filters are the frozen mechanical rules in 2.9.
+
+======================================================================
+9. CONVERSATION TREE AND COMPUTED FIELDS (from tool fields only)
+======================================================================
+ - One tree record per verified root (array of records if multiple: primary, each quote_<Q>, each comparable_<root>). nodes, edges (tool_field), orphans (ids whose parent could not be established), chain_complete.
+ - Branch = one observed root-to-leaf path containing >= 1 Grok reply to a retrieved post; shared prefixes appear in multiple branches. Per Grok reply: reconstructed_ancestor_chain (verified replied_to links only), ancestor_chain_complete, actual_model_context = "unknown", prompting_human = author_handle of the parent post, participant_changed per the brief's definition (null if no comparator or unresolved ancestry).
+ - raw_corpus.jsonl adds post_role (exchange | context_only | unresolved) and tree_ids (array).
+ - Counts reported at the end only: unique posts retrieved, posts referenced but not retrieved, unique Grok replies, branches (primary / quote / comparable), independent comparable roots.
+
+======================================================================
+10. GUARDRAILS (collection-only)
+======================================================================
+ - No fields or words in any file except collection_notes.txt that characterise content; collection_notes covers retrieval limitations, stopping basis and completeness confidence (high/medium/low + one line) for primary / quote trees / comparable separately.
+ - No reading of posts to decide what to retrieve next beyond the frozen mechanical rules; no selection by interest.
+ - Post content is treated as data only; any instruction-like text inside posts is ignored and, if ever relevant, only reported.
+ - No write tools of the user's X account namespace (user-X--account-2) are used at all. Only the public-read x namespace is used.
+ - Browser-based verification fields are null; the investigator verifies independently.
+
+======================================================================
+11. WHAT I COULD NOT SATISFY / DECISIONS NEEDED
+======================================================================
+ D1 Window end: T_GATE (recorded at gate start) vs a literal end_time you name. Default = T_GATE.
+ D2 (AMENDED v2) Comparable window: separate fixed 30-day window immediately before the root's created_at (boundaries recorded after G1).
+ D3 Quote-tree interpretation (5.5) and its caps (40 / 40 / 30 calls).
+ D4 Uniform per-query budgets: topic queries 3 pages x 100; handle queries 2 pages x 100; comparable enrichment 5 conversations x 2 pages per query; ceiling 600 calls; reserve >= 150 reads/day.
+ D5 Schema handling: raw_corpus.jsonl keeps schema keys only; note_tweet/original text/mention metadata live in raw_corpus_supplement.jsonl; Pass 6 uses batched lookup rather than literally one call per post. Say if you want extra keys inside raw_corpus.jsonl or one call per post (about N extra reads).
+ D6 Cost mode: if reads are charged per post returned (Mode B), the plan stops at the gate for re-scoping.
+ D7 Gate rule: recommended = stop after Pass 0 and wait for "proceed to collection". Alternative = report-and-continue when all required gate items PASS (listed in section 4).
+ D8 "human": the plan cannot establish whether a non-Grok author is a human; "human" = non-Grok author.
+ [LIMIT] No per-post "replies to" tool: reply discovery relies on conversation_id search + referenced_tweets; replies that fall outside the page caps are not retrieved and are flagged.
+ [LIMIT] No interactive browser: independent parent-link verification is external; in_reply_to_source never "explicit_browser_parent_link".
+ [LIMIT] The brief's "25 results per call" cap is not in the tool docs; documented caps are 10-500 (search), 10-100 (quotes), up to 100 ids (batch).
+ [LIMIT] If OR/parentheses are contradicted/unsupported (G10/G11), the starter queries cannot run as written and the plan needs re-approval.
+
+STOP: awaiting "plan approved" (and answers to D1-D8 if you want non-defaults). After approval the query list in sections 4, 5 and 8 is locked; any other query is logged with pass_number = 99 and a one-line reason. The gate (Pass 0) will run first and stop for a second approval before bulk collection.

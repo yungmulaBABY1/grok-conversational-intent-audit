@@ -1,0 +1,33 @@
+AMENDMENTS LOG - research plan v1 -> v2
+Written: 2026-12-02T05:55:57Z (box clock, UTC) = Dec 2, 2026 5:55 AM America/Los_Angeles
+Source: user's verbatim "plan approved" message with amendments (owner message id pt6u), relayed in the parent task.
+Original: step1/research_plan.txt, sha256 8b711f8e3d0164617c2ba84781fad358a00a9e5fd4c940ef08230fb5ba722edc - verified unchanged immediately before writing v2 and again after.
+Amended:  step1/research_plan_amended_v2.txt, sha256 cf16f285b90604dd90f7b73709587135e2caa42ed6fe88d2d62c4bebfacb42e5
+Written BEFORE any Pass 0 call (no X call had been made since the plan was approved).
+
+ACCEPTED AS PROPOSED: D1, D3, D4, D5, D6, D7, D8.
+
+AMENDMENTS
+1. D2 - comparable window. Was: same window as primary. Now: separate fixed 30-day window immediately preceding the verified created_at of the primary root: start_time = root created_at - 30 days (inclusive), end_time = root created_at (exclusive). Boundaries recorded after G1 confirms root metadata. Primary window unchanged. Budgets and the 12 starter queries unchanged. Changed in: section 2.3, section 8.1, section 11 (D2), section 4 (G1 records boundaries; G15/G16 run in the comparable window).
+2. Search operator validation. Was: PASS/FAIL/INCONCLUSIVE with per-result term matching. Now: three-way classification (Demonstrated / Consistent but insufficient / Contradicted or unsupported); OR tested by comparing "A OR B" with A and B run singly over the same window and sort (set algebra); a hit matching one alternative is never sufficient; P-a/P-b/grouped queries classified per alternative/group; pagination compared only between pages of the SAME query (fallback also same-query). Gate redesigned within the 18-call cap: G1-G16 planned (was G1-G14), G17 conditional. Changed in: section 4 (rewritten).
+3. Exclusion operators. Was: append -conversation_id:ROOT to comparable queries if G10 PASS. Now: append only if G13 is DEMONSTRATED (set algebra vs the same query without it); otherwise omit and filter locally on returned conversation_id; deviation and coverage implications recorded in the gate report. Note recorded in plan: the comparable window ends at root creation, so primary-conversation posts cannot fall inside it.
+4. Budget/verification. 100-result search pages and batched get_posts_by_ids verification approved CONDITIONAL on the read-cost test (Mode A required; Mode B/C = HALT). 600-call hard ceiling, existing per-pass budgets, rate-limit safeguards, raw preservation unchanged. Changed in: section 4.3.
+5. Version preservation. Original untouched; this amended version, its sha256 file (research_plan_amended_v2.sha256) and this log written.
+
+SCOPE REMINDER (from the same message): proceed with Pass 0 only; collection-only; no classification of conversational intent or evaluation of model behavior; STOP and await explicit approval before bulk collection.
+
+ADDENDUM (post-gate, 2026-12-02T06:05:10Z): the plan text was NOT changed after the gate (research_plan_amended_v2.txt hash unchanged). Gate-time deviations and findings are in step1/gate_report.txt (sections 4 and 6). Bulk collection not started; awaiting explicit approval.
+
+======================================================================
+VERSION v3 - 2026-12-02T06:13:03Z (box clock UTC) = Dec 2, 2026 6:13 AM America/Los_Angeles
+Source: owner message pt7u "proceed to collection" (Pass 0 approved; independent verification of zip, manifest and raw hashes reported by the user).
+v1 sha256 8b711f8e3d0164617c2ba84781fad358a00a9e5fd4c940ef08230fb5ba722edc (unchanged) ; v2 sha256 cf16f285b90604dd90f7b73709587135e2caa42ed6fe88d2d62c4bebfacb42e5 (unchanged)
+v3: step1/research_plan_amended_v3.txt sha256 be814771178170e5c541a72c9ef70919ff1cea61606e418eea1684304d505511 (written before any bulk collection call)
+Amendments applied (PART A of v3):
+ 1 Pass 1 raised to 40 pages x 25; pagination continues on short pages with next_token; primary retrieval/ancestors/evidence prioritised over quote-tree and participant searches.
+ 2 Mandatory batch enrichment (<=75 ids, deduplicated) of every search-returned post before inclusion; all versions preserved; discrepancies recorded; no synthetic merged records; failures kept as unresolved/incomplete.
+ 3 Character-count truncation rule removed; note_tweet.text preferred; completeness "full" only when note_tweet returned, else "unknown".
+ 4 25-result ceiling; explicit start_time/end_time, no since: text; comparable #9 as written; quoted-post local filtering by reference type and target id (reposts excluded); local time bound on endpoints without window params; parser field-name normalisation with raw fields preserved.
+ 5 Budget: 600 total incl. 18 used; primary <= 350, comparable <= 212 (16 per query, R reduced 5 -> 4 uniformly), contingency <= 20; reserves for enrichment/ancestors/verification set before discovery; QT reduced 110 -> 28, P5 reduced 100 -> 50 calls, P2b 10 -> 5.
+ 6 v1/v2 preserved; v3 + this entry written before collection; Pass 0 raw/logs preserved; no repeated capability tests (R002/R003 reused as Pass 1 pages 1-2).
+ 7 Autonomous execution through primary then comparable collection; collection-only.

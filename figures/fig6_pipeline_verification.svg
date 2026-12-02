@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="926.940703pt" height="469.008pt" viewBox="0 0 926.940703 469.008" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>scripts/make_figures.py</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 469.008 
+L 926.940703 469.008 
+L 926.940703 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 18.081 209.045952 
+L 151.164 209.045952 
+Q 161.208 209.045952 161.208 203.590656 
+L 161.208 74.481984 
+Q 161.208 69.026688 151.164 69.026688 
+L 18.081 69.026688 
+Q 8.037 69.026688 8.037 74.481984 
+L 8.037 203.590656 
+Q 8.037 209.045952 18.081 209.045952 
+z
+" clip-path="url(#p172c773d33)" style="fill: #eaf2f8; stroke: #2471a3; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 185.481 209.045952 
+L 318.564 209.045952 
+Q 328.608 209.045952 328.608 203.590656 
+L 328.608 74.481984 
+Q 328.608 69.026688 318.564 69.026688 
+L 185.481 69.026688 
+Q 175.437 69.026688 175.437 74.481984 
+L 175.437 203.590656 
+Q 175.437 209.045952 185.481 209.045952 
+z
+" clip-path="url(#p172c773d33)" style="fill: #eaf2f8; stroke: #2471a3; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 352.881 209.045952 
+L 485.964 209.045952 
+Q 496.008 209.045952 496.008 203.590656 
+L 496.008 74.481984 
+Q 496.008 69.026688 485.964 69.026688 
+L 352.881 69.026688 
+Q 342.837 69.026688 342.837 74.481984 
+L 342.837 203.590656 
+Q 342.837 209.045952 352.881 209.045952 
+z
+" clip-path="url(#p172c773d33)" style="fill: #eaf2f8; stroke: #2471a3; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 520.281 209.045952 
+L 653.364 209.045952 
+Q 663.408 209.045952 663.408 203.590656 
+L 663.408 74.481984 
+Q 663.408 69.026688 653.364 69.026688 
+L 520.281 69.026688 
+Q 510.237 69.026688 510.237 74.481984 
+L 510.237 203.590656 
+Q 510.237 209.045952 520.281 209.045952 
+z
+" clip-path="url(#p172c773d33)" style="fill: #eaf2f8; stroke: #2471a3; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 687.681 209.045952 
+L 820.764 209.045952 
+Q 830.808 209.045952 830.808 203.590656 
+L 830.808 74.481984 
+Q 830.808 69.026688 820.764 69.026688 
+L 687.681 69.026688 
+Q 677.637 69.026688 677.637 74.481984 
+L 677.637 203.590656 
+Q 677.637 209.045952 687.681 209.045952 
+z
+" clip-path="url(#p172c773d33)" style="fill: #fdedec; stroke: #c0392b; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 163.207523 139.03632 
+Q 169.159609 139.03632 173.546449 139.03632 
+" clip-path="url(#p172c773d33)" style="fill: none; stroke: #555555; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 167.146449 135.83632 
+L 173.546449 139.03632 
+L 167.146449 142.23632 
+z
+" clip-path="url(#p172c773d33)" style="fill: #555555; stroke: #555555; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 330.607523 139.03632 
+Q 336.559609 139.03632 340.946449 139.03632 
+" clip-path="url(#p172c773d33)" style="fill: none; stroke: #555555; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 334.546449 135.83632 
+L 340.946449 139.03632 
+L 334.546449 142.23632 
+z
+" clip-path="url(#p172c773d33)" style="fill: #555555; stroke: #555555; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 498.007523 139.03632 
+Q 503.959609 139.03632 508.346449 139.03632 
+" clip-path="url(#p172c773d33)" style="fill: none; stroke: #555555; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 501.946449 135.83632 
+L 508.346449 139.03632 
+L 501.946449 142.23632 
+z
+" clip-path="url(#p172c773d33)" style="fill: #555555; stroke: #555555; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 665.407523 139.03632 
+Q 671.359609 139.03632 675.746449 139.03632 
+" clip-path="url(#p172c773d33)" style="fill: none; stroke: #555555; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 669.346449 135.83632 
+L 675.746449 139.03632 
+L 669.346449 142.23632 
+z
+" clip-path="url(#p172c773d33)" style="fill: #555555; stroke: #555555; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 266.67 298.14912 
+L 605.257082 298.14912 
+L 605.257082 278.146368 
+L 266.67 278.146368 
+z
+" clip-path="url(#p172c773d33)" style="fill: #1e8449; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 605.257082 298.14912 
+L 785.61 298.14912 
+L 785.61 278.146368 
+L 605.257082 278.146368 
+z
+" clip-path="url(#p172c773d33)" style="fill: #52be80; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 266.67 343.60992 
+L 785.61 343.60992 
+L 785.61 323.607168 
+L 266.67 323.607168 
+z
+" clip-path="url(#p172c773d33)" style="fill: #1e8449; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start" x="15.57" y="32.235896" transform="rotate(-0 15.57 32.235896)">Figure 6. Research pipeline and evidence-verification coverage</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1b4f72" x="84.6225" y="89.584699" transform="rotate(-0 84.6225 89.584699)">1  Collection</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(19.91775 114.524328)">Grok Bot, read-only X tools</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(33.15825 127.484328)">1,965 retrieved posts</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(20.47125 141.374328)">144 unresolved references</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(21.80175 153.404328)">323 of 600 budgeted calls</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1b4f72" x="252.0225" y="89.584699" transform="rotate(-0 252.0225 89.584699)">2  Qualifying replies</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(194.53125 114.524328)">879 unique Grok replies</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(201.00975 127.484328)">439 discovery thread</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(184.76325 140.444328)">440 comparable (214 roots)</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(182.21775 153.404328)">537 dependent branch paths</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1b4f72" x="419.4225" y="89.584699" transform="rotate(-0 419.4225 89.584699)">3  Independent labels</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(356.49525 114.889578)">Claude (A) and Gemini (B)</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(367.10025 128.414328)">locked codebook v1.2</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(372.51 140.444328)">all 879 replies each</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(353.74125 153.319578)">outcome agreement 70.4%</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1b4f72" x="586.8225" y="89.584699" transform="rotate(-0 586.8225 89.584699)">4  Adversarial review</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(537.417 114.524328)">ChatGPT adjudicator</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(536.745 127.484328)">364 replies reviewed</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(521.736 140.444328)">(319 priority + 40 sampled</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(538.59 153.404328)">+ 5 supplementary)</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(526.77525 166.364328)">515 not fully adjudicated</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #922b21" x="754.2225" y="89.584699" transform="rotate(-0 754.2225 89.584699)">5  Reported evidence</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(706.3005 115.454328)">47 retained missed-</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(705.3165 128.414328)">reassessment labels</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(695.94375 140.444328)">(26 explicit-trigger only)</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(703.053 153.404328)">7 featured examples,</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(683.61 166.364328)">all from one discovery thread</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #333333" x="15.57" y="248.14224" transform="rotate(-0 15.57 248.14224)">External text verification of the collected records (both channels are served by X)</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(87.178125 284.744424)">Predetermined 305-record sample</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(113.4875 296.747158)">(embed endpoint + browser)</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="435.963541" y="290.615889" transform="rotate(-0 435.963541 290.615889)">Full confirmation: 199</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="695.433541" y="290.615889" transform="rotate(-0 695.433541 290.615889)">Partial: 106</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'" transform="translate(793.98 279.213291)">n = 305; 0 contradictions</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'" transform="translate(793.98 290.615889)">partials: mostly long posts</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'" transform="translate(793.98 302.018486)">truncated by the embed</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(120.401563 330.205224)">Targeted 16-record pass for</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(126.353125 342.207958)">featured-example prefixes</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="526.14" y="336.076689" transform="rotate(-0 526.14 336.076689)">Exact confirmation: 16</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="793.98" y="336.076689" transform="rotate(-0 793.98 336.076689)">n = 16; 0 contradictions</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'" transform="translate(266.67 372.494706)">Overlap between the two passes: 1 record. Unique posts externally checked: 320 of 1,965 retrieved (16.3%);</text>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'" transform="translate(266.67 384.257385)">the remaining records rely on internal traceability checks only.</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; text-anchor: start" x="266.67" y="395.88984" transform="rotate(-0 266.67 395.88984)">Featured-example gate: 7 of 7 cases have every post in their reply prefix confirmed with full text.</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans'; fill: #444444" transform="translate(15.57 428.460764)">Counts are unique posts or replies. Branch paths overlap (shared prefixes) and are not independent observations. Verification confirms that posts exist with the recorded author,</text>
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans'; fill: #444444" transform="translate(15.57 439.023171)">parent and text; it does not verify model input context, intent, or the truth of claims. Collection was purposive (one discovery thread + keyword-searched comparable roots), not a random sample.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p172c773d33">
+   <rect x="7.2" y="7.2" width="837" height="454.608"/>
+  </clipPath>
+ </defs>
+</svg>

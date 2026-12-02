@@ -1,0 +1,51 @@
+FINAL VERIFICATION REPORT — Grok collection spot-check ledger (305 records)
+Ledger: original_ledger.csv sha256 22ffb97c3835ad716a5fc78a57f66e82941b766bd15d8da28802918e60577fa6 (unchanged; expected columns and sample verified value-equal in verification_ledger.csv)
+Channels: (1) X syndication embed endpoint, all 305, captured 2026-12-02 00:09–00:17 PT (08:09–08:17 UTC) [local capture IDs V0011–V0315];
+          (2) browser, 27 records, logged out, read-only, by a separate browser agent, approx 00:20–00:40 PT 2026-12-02 (system clock not visible).
+Item 4: the embed check produced NO substantive discrepancies (0 contradictions, 0 inaccessible), so no browser rows were added beyond the 27 (17 mandatory + 10 seeded random non-mandatory, seed 20261202).
+
+FINAL COUNTS (combined result)
+  Independently confirmed  199
+  Partial confirmation     106
+  Confirmed contradiction    0
+  Currently inaccessible     0
+  Not checked                0
+ By sample basis:   random (288): 182 confirmed / 106 partial | mandatory (10): 10 / 0 | random+mandatory (7): 7 / 0
+ By method:         embed + browser (27): 27 confirmed | embed only (278): 172 confirmed / 106 partial
+ Component results (all 305): exists 305; author confirmed 305; parent confirmed 283 + 22 "no parent" (embed); text: 194 exact, 5 exact via browser full text, 7 exact except trailing quote t.co (partial), 99 long-form prefix only (partial).
+ Partial 106 = 99 long-form records whose full text neither channel could retrieve (embed truncated; not in browser sample) + 7 quote posts whose final t.co token is not returned by the embed.
+
+SEPARATE CHANNEL RESULTS
+ Embed (305):   194 confirmed / 111 partial / 0 contradiction / 0 inaccessible.
+ Browser (27):  26 confirmed / 1 partial / 0 contradiction / 0 inaccessible. The 1 partial is 2128000067638333904: body text equals expected (after removing leading mentions), but the page title was truncated by X so the leading @mention prefix is not browser-verified (the embed text, with mentions, equals expected exactly).
+   Browser author 27/27 confirmed. Browser parent: 24 explicit parent-link hrefs matched expected; 3 roots (2127705002428735877, 2127303550376255853, 2127488575499362433) showed no parent link, matching empty expected parent.
+   Browser text: 6 exact raw (5 long-form + root 2127705002428735877); 21 exact after documented normalization (N5 leading mentions via title; N8 media t.co for 3).
+   Mention-prefix check: 17 from full page title; 3 from title prefix as relayed; 6 not applicable (expected has no leading mentions); 1 not browser-verified.
+
+EMBED vs BROWSER AGREEMENT (27 records; embed_vs_browser_agreement.csv)
+  Author: 27 agree, 0 disagree
+  Parent: 27 agree (24 explicit matching IDs; 3 no-parent/no-parent-link), 0 disagree
+  Text:   22 agree (both channels exact); 5 consistent but not equal-strength (embed truncated prefix, browser full text exact; embed prefix is a prefix of the browser text); 0 disagree
+  Long-form upgrade: 2127937058551337235, 2127970962729533557, 2127975330736468267, 2127303550376255853, 2127676965985378566 — browser full text equals expected_text exactly (raw equality) -> confirmed. The other 99 long-form records remain Partial.
+  Sample-wide embed agreement with ledger also: author 305/305, parent 305/305.
+
+CONFIRMED DISCREPANCIES: none (confirmed_discrepancies.csv has a header only).
+ Non-substantive observations (not discrepancies): long-form truncation in embed (104); t.co wrapper differences in 2 long-form records (embed text vs ledger text); embed omits trailing quote t.co in 7 quote posts; logged-out body omits leading mentions (title carries them); media t.co links do not render as text in the browser (3 records); browser could not confirm a double space in 2127958340382704109 (embed raw text has it and equals expected).
+ Posts remained accessible on both channels at capture; no post was inaccessible.
+
+SCREENSHOTS: browser/screenshots/<post_id>.png (27), sha256 in browser_manifest.json; reports browser/batch{1,2,3}_report.md with sha256 in the same manifest. Spot-checked visually by this process: 2127976402712658037 (GIF post), 2127676965985378566 (Grok long reply, text matches), 2128000067638333904 (text matches); no contradictions seen.
+
+METHODOLOGICAL LIMITATIONS
+ 1. Embed endpoint and browser are both X-served; independent of the collection API, not of the platform.
+ 2. Embed endpoint is undocumented/unauthenticated; may differ from logged-in views.
+ 3. Embed long-form text is truncated (note_tweet carries only an ID). 99 long-form records remain partial; Partial means "prefix matched, remainder unverified", not mismatch.
+ 4. The browser transcription is a relay through a model; screenshots are the primary visual evidence and only 3 were visually spot-checked by this process. Batch 2 item 6 innerText was capped at 900 chars by the agent (final sentence confirmed by screenshot per the agent); batch 1/2 titles were partly relayed as prefixes; titles truncated by X for several records.
+ 5. Browser capture times are approximate (system clock not visible); logged-out view shows no "Replying to" line; parent comes from the explicit href of the parent post's timestamp link (not clicked). One record (2127676965985378566) was reported as the first status link on the page, href only.
+ 6. "No parent shown" is weaker than explicit absence; same for the embed "no reply field".
+ 7. t.co URL targets were never expanded/verified; media/quote link tokens are not text-verified.
+ 8. Leading-mention prefix is browser-verified only via page title (full or relayed prefix); 1 record not browser-verified.
+ 9. Conversation membership (tree_ids, conversation_id) not verified by either channel.
+ 10. Browser sample is 27/305 (17 mandatory + 10 seeded random); browser-embed agreement is therefore measured on 27 records only.
+ 11. Single capture per record; state at capture time. Inaccessibility would not have implied deletion or fabrication (none occurred).
+ 12. Methodology amendment header mislabels 08:07 UTC as Los Angeles time (correct: 00:07 PST); file left unchanged after hashing.
+Scope: no classification, no evaluation of model behavior, no research conclusions.
