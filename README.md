@@ -4,7 +4,7 @@
 
 *An independent, observational audit of public Grok replies on X — research repository (December 2026)*
 
-> **Status: pre-publication draft.** Placeholders in square brackets (for example `[REPOSITORY URL]`, `[AUTHOR NAME(S)]`) must be filled in before release. Nothing in this repository has been published yet.
+> **Status: pre-publication draft.** The repository URL (`[REPOSITORY URL]`) remains a placeholder until a public release. This repository has not been made public.
 
 ---
 
@@ -222,7 +222,8 @@ The full protocol is in [`reports/Proposed_Controlled_Evaluation.txt`](reports/P
 
 ```
 README.md                      this file
-CITATION.cff                   citation metadata (placeholders)
+LICENSE                        MIT license
+CITATION.cff                   citation metadata
 SHA256SUMS                     checksums for every file in this repository
 reports/                       technical report, evaluation protocol, adjudication report, interim notes, featured-evidence index, source registry
 methodology/                   phased prompts, protocol v1.2, codebook v1.2, collection prompt, research plans v1–v3,
@@ -277,14 +278,14 @@ Derived tables were produced by [`scripts/build_public_release.py`](scripts/buil
 
 Two public discovery-thread accounts are named in byte-identical methodology files and the technical report: the root post author (in the root URL) and the author of the prompt that anchored the investigation. See [`provenance/RELEASE_DECISIONS.md`](provenance/RELEASE_DECISIONS.md).
 
-**License:** `[TO BE CHOSEN BEFORE PUBLICATION]` — X content referenced by ID is not licensed by this repository.
+**License:** MIT (see [`LICENSE`](LICENSE)). The MIT license covers this repository's original code, figures, and documentation. Third-party material — including X post IDs and references, linked external sources, and model outputs from the respective providers — remains subject to its own terms.
 
 ## 15. Citation
 
 ```bibtex
 @misc{committing_to_the_bit_2026,
   title        = {Committing to the Bit: Persistent Conversational Framing and Intent Reassessment in Grok's Public X Interactions},
-  author       = {[AUTHOR NAME(S)]},
+  author       = {yungmulaBABY1},
   year         = {2026},
   month        = dec,
   howpublished = {[REPOSITORY URL]},
@@ -296,7 +297,7 @@ Two public discovery-thread accounts are named in byte-identical methodology fil
 
 | Contributor | Role |
 |---|---|
-| Human investigator `[AUTHOR NAME(S)]` | Noticed the discovery thread and captured the screenshots; commissioned and sequenced each phase in separate sessions; approved capability gates, plans and verification methods; decided what to publish. |
+| Human investigator yungmulaBABY1 | Noticed the discovery thread and captured the screenshots; commissioned and sequenced each phase in separate sessions; approved capability gates, plans and verification methods; decided what to publish. |
 | Claude (Anthropic) | Drafted the original phased-prompts document; as **Classifier A** (recorded as Claude Opus 5.5) independently labelled all 879 replies under codebook v1.2. |
 | Gemini (Google) | As **Classifier B** (exact version not recorded) independently labelled all 879 replies under codebook v1.2. |
 | ChatGPT (OpenAI) | **Phase 3 adversarial adjudicator** (exact runtime model not recorded): reviewed 364 replies, froze initial decisions, recorded overrides, checked historical sources. |
