@@ -4,7 +4,7 @@
 
 *An independent, observational audit of public Grok replies on X — research repository (December 2026)*
 
-> **Status: pre-publication draft.** The repository URL (`[REPOSITORY URL]`) remains a placeholder until a public release. This repository has not been made public.
+> **Status:** public research repository, made public on December 2, 2026. Repository: <https://github.com/yungmulaBABY1/grok-conversational-intent-audit>
 
 ---
 
@@ -288,7 +288,7 @@ Two public discovery-thread accounts are named in byte-identical methodology fil
   author       = {yungmulaBABY1},
   year         = {2026},
   month        = dec,
-  howpublished = {[REPOSITORY URL]},
+  howpublished = {\url{https://github.com/yungmulaBABY1/grok-conversational-intent-audit}},
   note         = {Independent observational audit; research repository}
 }
 ```
