@@ -34,3 +34,27 @@ Residual risk: fragments shorter than eight words may remain in analyst/classifi
 ## Repository-name decision
 
 The protocol proposes `grok-conversational-intent-audit`. A second, already-existing candidate destination was also supplied. The investigator should choose one destination before publication; no repository has been created or modified.
+
+## v1.1.0 supplementary release decisions (staged 2 December 2026)
+
+v1.1.0 adds material and changes nothing in v1.0.0. The technical report, the original featured-evidence index, every classification and adjudication table, and all v1.0.0 counts and figures are byte-identical. `sha256sum -c SHA256SUMS`, `scripts/recompute_public_metrics.py` (54/54) and `scripts/make_figures.py` were re-run on the staged tree. The v1.0.0 tag (commit 1f3ae7b) is untouched and remains the citable original release.
+
+**Sources.** The private comparable-corpus verification package (ZIP sha256 `8b38237a5e28ddc1ae95809203ed2f0104de4c8691eb89a004741e460692f09e`, 193 files) is preserved unchanged and not published. The precedent sources are public statements, recorded in `provenance/PRECEDENT_SOURCES.md`. Their raw captures are held privately.
+
+| Decision | Choice | Reason |
+|---|---|---|
+| Raw verification package | **Withheld** (all 193 files; listed by SHA-256 in `extensions/comparable_corpus_2026-12/private_package_manifest.csv`) | It contains apparent personal disclosures (A1), identifiable people in root-post media, hydrated post objects and response headers with anonymous X session cookies. The same withholding policy as v1.0.0 applies. |
+| Media, frames, automated transcripts, screenshots, browser reports | **Withheld** | They show identifiable people and third-party handles. Automated media readings are not human-verified and are not needed to reproduce any public number. Media is described by type, duration and hash only. |
+| Post text | **Not published**, except short excerpts of public Grok replies (A2, A3) in the README, Addendum B and the case summaries | X Developer Policy on hydrated objects. A1's personal-disclosure posts are described generically and **never quoted**. No Grok excerpt is quoted for A1, because quoting Grok there would indirectly reveal the disclosure. |
+| Account handles | **Not published** for any non-Grok account: the A1, A2 and A3 root authors, the A2 and A3 participants, and the account watermarked on the A2 video. Their posts link as `x.com/i/status/<id>`. | Consistent with v1.0.0, which publishes the handles of non-Grok participants only where already present in byte-identical originals. None of these accounts is a public figure in the sense of the discovery thread's widely viewed root. Grok posts link as `x.com/grok/status/<id>`. The person named in an A3 Grok reply is referred to as "a named proponent". |
+| User IDs | **Not published** (`author_is_grok` and `author_role` instead) | Same as v1.0.0 `corpus_index.csv`. The A1 handle-change observation is described without naming either handle. |
+| Hashes of private files | **Published** (hash only) | Lets anyone holding the private package, or a later re-capture, check integrity without publishing content. |
+| Extension collection and comparison code | **Published byte-identical** in `scripts/original/extension_comparable_2026_12/` (7 files; `__pycache__` omitted) | Code only. Scanned for credentials, handles and post text; none found. The `token=a` argument is the embed endpoint's dummy public parameter, not a credential. It cannot run without network access, and re-running it would be new retrieval. |
+| Original `reports/featured_evidence_index.csv` | **Kept byte-identical**. A1–A3 go in a separate `reports/featured_evidence_index_supplement_v1.1.csv`. | The file is a byte-identical copy of the original technical-submission file, so appending rows would break that provenance. `recompute_public_metrics.py` and `make_figures.py` also read it and expect exactly 7 discovery-thread examples, so rows appended there would change v1.0.0 figures and fail two v1.0.0 checks. |
+| `reports/source_registry.csv` | **Unchanged** | It is a byte-identical original. The precedent sources are in `provenance/PRECEDENT_SOURCES.md`. |
+| v1.0.0 adjudication ledger root for A1 | **Unchanged** (`root_id` 2123762185470185701, chain incomplete) | It records what v1.0.0 had. The recovered top post 2123753301305131155 is recorded only in the extension. |
+| Investigator interpretations of A1–A3 | **Published as interpretation**, with A1's alternative (metaphorical collaboration) alongside | These are not new classifications. The review was targeted and unblinded. |
+
+Residual risk: the extension's public post IDs let anyone with X access rehydrate the posts, including A1's disclosures, as they can for every v1.0.0 post ID. Quoting and naming are minimized; the IDs are needed for verification.
+
+Note on the manifest: `scripts/build_public_release.py` regenerates only the v1.0.0 rows of `PUBLIC_TO_ORIGINAL_MANIFEST.csv`. The 12 v1.1.0 rows were appended separately: 7 byte-identical extension scripts and 5 derived extension tables, each mapped to its source file in the private verification package. The addenda, precedent registry, extension Markdown documents, supplementary index and `check_extension.py` are original v1.1.0 documentation or code, not derived from a private file, so like `README.md` and `REGULATORY_SOURCES.md` they have no manifest row.

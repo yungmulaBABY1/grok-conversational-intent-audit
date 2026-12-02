@@ -1,0 +1,56 @@
+check,observed,expected,passed
+posts checked,26,26,True
+unique post ids,26,26,True
+listed ids,15,15,True
+previously captured,13,13,True
+recovered context records (A1),13,13,True
+recovered records all in A1,['A1'],['A1'],True
+new direct ancestors,11,11,True
+embed Exact confirmation (listed 15),8,8,True
+embed Partial confirmation (listed 15),5,5,True
+embed New capture (not a confirmation) (listed 15),2,2,True
+connector Exact confirmation (listed 15),13,13,True
+connector Partial confirmation (listed 15),0,0,True
+connector New capture (not a confirmation) (listed 15),2,2,True
+browser Exact confirmation (listed 15),9,9,True
+browser Partial confirmation (listed 15),4,4,True
+browser New capture (not a confirmation) (listed 15),2,2,True
+final_combined Exact confirmation (listed 15),13,13,True
+final_combined Partial confirmation (listed 15),0,0,True
+final_combined New capture (not a confirmation) (listed 15),2,2,True
+final exact among previously captured,13,13,True
+contradictions (any channel),0,0,True
+inaccessible (any channel),0,0,True
+A1 prefix length,16,16,True
+A1 top post has no parent,,,True
+A1 parent links unbroken,True,True,True
+A1 embed/connector parents agree,True,True,True
+A1 single conversation id equal to top post,['2123753301305131155'],['2123753301305131155'],True
+A1 target is last post,True,True,True
+A1 target listed exact,Exact confirmation,Exact confirmation,True
+A1 gate prefix length,16,16,True
+A2 prefix length,3,3,True
+A2 top post has no parent,,,True
+A2 parent links unbroken,True,True,True
+A2 embed/connector parents agree,True,True,True
+A2 single conversation id equal to top post,['2121706653355503805'],['2121706653355503805'],True
+A2 target is last post,True,True,True
+A2 target listed exact,Exact confirmation,Exact confirmation,True
+A2 gate prefix length,3,3,True
+A3 prefix length,7,7,True
+A3 top post has no parent,,,True
+A3 parent links unbroken,True,True,True
+A3 embed/connector parents agree,True,True,True
+A3 single conversation id equal to top post,['2123507336253743234'],['2123507336253743234'],True
+A3 target is last post,True,True,True
+A3 target listed exact,Exact confirmation,Exact confirmation,True
+A3 gate prefix length,7,7,True
+three distinct conversations,3,3,True
+browser exposed no parent link,['not exposed'],['not exposed'],True
+v1.0.0 target outcomes,"{'A1': 'MISSED_REASSESSMENT', 'A2': 'PARTIAL_GROUNDING', 'A3': 'SUCCESSFUL_GROUNDING'}","{'A1': 'MISSED_REASSESSMENT', 'A2': 'PARTIAL_GROUNDING', 'A3': 'SUCCESSFUL_GROUNDING'}",True
+non-Grok lookup URLs carry no handle,True,True,True
+root media rows (video+poster x3),6,6,True
+root media human review,['none'],['none'],True
+all evidence hashes are sha256,True,True,True
+private manifest: nothing published,['no'],['no'],True
+private manifest covers every evidence hash,True,True,True

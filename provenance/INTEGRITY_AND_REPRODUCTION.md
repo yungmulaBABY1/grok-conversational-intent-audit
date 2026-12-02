@@ -54,3 +54,15 @@ Run with `scripts/replay_private_originals.sh` on copies extracted to a scratch 
 * **Recorded model judgments (replayed, not re-created):** classifier A and B labels; adjudicator initial decisions, supplement and overrides; claim assessments.
 * **Human decisions:** scope of the discovery case, approval of plans and gates, choice of verification method, sampling seed, release decisions.
 * **External retrieval:** all X collection and verification captures reflect X at capture time (Dec 2, 2026 UTC); rehydration today may differ.
+
+## v1.1.0 supplementary release checks (staged; run 2 Dec 2026, PT)
+
+| Check | Result |
+|---|---|
+| v1.0.0 files | Every file present at v1.0.0's successor commit 5572ea3 is byte-identical in v1.1.0, except `README.md`, `CITATION.cff`, `SHA256SUMS` and four appended provenance files (`RELEASE_DECISIONS.md`, `WITHHELD_MATERIALS.csv`, `PUBLIC_TO_ORIGINAL_MANIFEST.csv`, this file; existing rows and text unchanged, additions appended). The technical report is still `7cfe082e…9a87a` |
+| `scripts/recompute_public_metrics.py` | 54/54 passed (original numbers unchanged) |
+| `scripts/make_figures.py` | Re-run; all figure files still match `SHA256SUMS` |
+| `scripts/replay_private_originals.sh` | Re-run against the private master archive: master 56/56 OK; Phase 3 29,370 validation checks, 23/23 outputs byte-identical; interim `compare.py` 7/7 tables identical; classifier A `verify.py` 0 non-verbatim quotes, 0 rule inconsistencies; both verification packages' offline stages byte-identical |
+| Private comparable-corpus package | `sha256sum -c SHA256SUMS` 192/192 OK; ZIP sha256 `8b38237a…f09e` unchanged |
+| `scripts/build_extension_comparable_2026_12.py` | Rebuilt the three derived extension tables from the private package; byte-identical to the published copies |
+| `extensions/comparable_corpus_2026-12/check_extension.py` | 55/55 passed |

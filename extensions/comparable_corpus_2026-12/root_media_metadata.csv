@@ -1,0 +1,7 @@
+case_id,post_id,kind,media_type,duration_ms,embed_availability,http_status,bytes,sha256,downloaded_utc,human_review,published
+A1,2123753301305131155,video,video,29907,Available,200,2403935,f2890b2b3d55fbb5f6a3ab3dc5d06a57d20eec40423cdcb9932bb21d7eb84110,2026-12-02T22:06:29.160181Z,none,no (withheld: identifiable people / third-party media)
+A1,2123753301305131155,poster,video,29907,Available,200,102463,9db27517f864c54ea5261f3218f771dacfe2cfd04edd8c65e6f48cd37ad770ff,2026-12-02T22:06:29.340965Z,none,no (withheld: identifiable people / third-party media)
+A2,2121706653355503805,video,video,59977,Available,200,1549749,4afdc3d4ce8434f9438ca573176fd0fdbe05242efae91f6fe55827ee364b55a0,2026-12-02T22:06:29.916562Z,none,no (withheld: identifiable people / third-party media)
+A2,2121706653355503805,poster,video,59977,Available,200,73530,88a05ed7e0ff1037bba024f5e3c7946bba170339409b55ede6c833bad955617e,2026-12-02T22:06:30.081865Z,none,no (withheld: identifiable people / third-party media)
+A3,2123507336253743234,video,video,57600,Available,200,6562820,a50d9de082fa8e756688dc3d6d72688401f5c035e4c1441af0298327964eb2d1,2026-12-02T22:06:30.802802Z,none,no (withheld: identifiable people / third-party media)
+A3,2123507336253743234,poster,video,57600,Available,200,46584,c9d9b2cb84c891eca9aca53135b0d6efc9041c974f4340aa6e1381757f81ea3b,2026-12-02T22:06:30.902257Z,none,no (withheld: identifiable people / third-party media)

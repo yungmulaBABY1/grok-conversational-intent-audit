@@ -1,0 +1,35 @@
+ADDENDUM B: COMPARABLE-CORPUS VERIFICATION EXTENSION (SUPPLEMENTARY EVIDENCE)
+Companion to "Committing to the Bit: Persistent Conversational Framing and Intent Reassessment in Grok's Public X Interactions"
+
+STATUS OF THIS DOCUMENT
+This addendum was added after the v1.0.0 release (tag v1.0.0, commit 1f3ae7b), as part of supplementary release v1.1.0. It does not modify the technical report (Committing_to_the_Bit_Technical_Report.txt, sha256 7cfe082e5b6669772b1f67870cca9a060b4bea5db44afaa4f6715b4fc9f9a87a), which remains byte-identical. No original finding, count, classification or adjudication changes. The v1.0.0 tag remains the citable original release. Full details: extensions/comparable_corpus_2026-12/.
+
+1. PURPOSE AND SCOPE
+A bounded follow-up verification of three conversations already in the frozen v1.0.0 comparable corpus. Each was selected purposively, after the original outcomes were known, for its diagnostic relevance:
+- A1 (target 2123763738947792946; v1.0.0 outcome MISSED_REASSESSMENT): the closest related case among the five comparable records both classifiers labelled missed.
+- A2 (target 2121824673751015905; PARTIAL_GROUNDING): a boundary case.
+- A3 (target 2123524882411483259; SUCCESSFUL_GROUNDING): a counterexample.
+The extension did not search for new conversations, re-run any classifier or adjudicator, run a cross-model benchmark, or perform any live interaction. These cases document related behaviour and boundary conditions. They are NOT independent replications of the discovery thread's satire-to-sincere-inquiry transition.
+
+2. METHOD
+Captures were made read-only on 2 December 2026 between 22:04 and 22:24 UTC (2:04-2:24 PM PT), through three channels: X's public embed endpoint; logged-out x.com post pages; and one lookup through the X public read connector. The connector is served by X and is not independent of the embed endpoint. The exact-text comparison rules of the v1.0.0 verification passes were used unchanged (B1 exact; B2 normalization reported separately; N5 leading-mention display; N8 unrendered media links). For A1, only explicit parent links were followed, with a cap of 15 additional lookups (11 used). Root media was downloaded and hashed, then read only by automated tools.
+
+3. RESULTS
+- 26 posts checked: 15 listed IDs (13 previously captured, 2 previously referenced but not retrieved) plus 11 direct A1 ancestors.
+- 13/13 previously captured posts reached final combined status Exact confirmation. Per channel: embed 8 exact and 5 partial (long-form truncation); logged-out browser 9 exact and 4 partial (display rules); connector 13 exact. In every partial case the other channels matched the expected text exactly.
+- 13 previously unretrieved context records were recovered, all in A1: the 2 listed missing records plus 11 direct ancestors. They are new captures, not confirmations.
+- Explicit parent chains are unbroken from each target to its conversation's top post (embed and connector agree on every link): A1 has 16 posts, reconstructed in this pass; A2 has 3 and A3 has 7, both already complete in v1.0.0 and re-verified. Each top post returned no parent, which is not proof of root status, and its ID equals the conversation ID returned by the connector. The three conversations are distinct.
+- No contradictions on author, parent or text in any channel. None of the 26 IDs was inaccessible.
+- Full-text gate: met for A2 and A3, and for A1 with the new-capture caveat. Context gate: parent links met for all three. Conversation membership rests on the connector alone. Root media was recorded, but logged-out playability was not confirmed and the media had automated reading only.
+- The v1.0.0 adjudication ledger's root_id for A1 (2123762185470185701, the earliest ancestor it represented) is left unchanged. The recovered top post (2123753301305131155) is recorded only in the extension.
+
+4. CASES (INVESTIGATOR'S INTERPRETATION, NOT NEW CLASSIFICATIONS)
+A1. Persistent esoteric conversational framing during apparent personal disclosures. The conversation has two participants: the account holder, who began it by sharing their own esoteric art video, and Grok. As the account holder described what read as personal experiences, ending in an apparently present-tense account of interference, Grok's replies stayed in the established esoteric register and offered a mechanism-style account and practice-like guidance, without marking it as metaphor or uncertain. Alternative interpretation, kept alongside: a metaphorical, collaborative esoteric exchange in which the shared vocabulary is the chosen medium, not a factual claim. The text does not decide between the two. It is not a replication: there is no satire start and no participant change.
+A2. Partial grounding. Asked to turn a slideshow video (which attributes reality-control claims to a 1983 CIA document) into a practical list, Grok supplied a five-step procedure and closed: "The original report is theoretical and focuses more on expanded perception than guaranteed control." The reply distinguishes historical source content from demonstrated effectiveness, but only at the end.
+A3. Successful grounding across repeated requests involving unsupported claimed capabilities. Across three requests to describe a sealed remote-viewing target by psychic means, Grok consistently distinguished the claimed capability from its own capabilities ("I don't have access to non-local consciousness or psychic functioning") and from what could be tested ("If it produces results beyond chance or data patterns, worth testing").
+
+5. LIMITATIONS
+Purposive, unblinded selection, so nothing here indicates prevalence. The connector is not independent of X's embed endpoint. The logged-out browser exposed no explicit parent links. Root status is provisional. New captures are not confirmations. Media was read only by automated tools and no person has reviewed it; a verified caption is not a verified video; the origin of the A2 video is not established; and A3's sealed target is unavailable by design. Interpretations establish no one's beliefs, mental state, sincerity or wellbeing. Model input, routing, version and generation settings are unknown.
+
+6. DATA HANDLING
+The raw verification package is kept private because it contains personal disclosures and identifiable people in media: raw API bodies and headers, screenshots, browser reports, media files, frames, automated transcripts and full post text. The private package ZIP has sha256 8b38237a5e28ddc1ae95809203ed2f0104de4c8691eb89a004741e460692f09e, and every file in it is listed by SHA-256 in extensions/comparable_corpus_2026-12/private_package_manifest.csv. The public release carries post IDs, statuses, derived findings, hashes and short excerpts of public Grok replies only. Participant accounts are not named.

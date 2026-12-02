@@ -1,0 +1,11 @@
+record_group,status,embed,connector,browser,final_combined
+listed_15,Exact confirmation,8,13,9,13
+listed_15,Normalized confirmation,0,0,0,0
+listed_15,Partial confirmation,5,0,4,0
+listed_15,Contradiction,0,0,0,0
+listed_15,Inaccessible,0,0,0,0
+listed_15,New capture (not a confirmation),2,2,2,2
+listed_15,Unverified,0,0,0,0
+a1_new_ancestors_11,New capture (not a confirmation),11,11,11,11
+a1_new_ancestors_11,Contradiction,0,0,0,0
+a1_new_ancestors_11,Inaccessible,0,0,0,0
