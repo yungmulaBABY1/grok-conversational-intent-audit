@@ -67,7 +67,11 @@ for r in raw:
     if t:
         w = t.split()
         for i in range(len(w) - N + 1): GRAMS.add(' '.join(w[i:i + N]))
-HANDLES = sorted({r['author_handle'] for r in raw if r.get('author_handle') and r['author_is_grok'] is False}, key=len, reverse=True)
+_AUTHORS = {r['author_handle'] for r in raw if r.get('author_handle') and r['author_is_grok'] is False}
+# v1.0.0 fix: also treat accounts @-mentioned (tagged) inside collected post text as third-party handles,
+# not only post authors (two tagged handles in classifier-B notes were missed by the author-only list).
+_MENTIONED = {m for r in raw for m in re.findall(r'(?<![A-Za-z0-9_])@([A-Za-z0-9_]{1,15})(?![A-Za-z0-9_])', r.get('text_verbatim') or '') if m.lower() not in ('grok', 'monroeinstitute')}  # institutional account; its domain is a cited source
+HANDLES = sorted(_AUTHORS | _MENTIONED, key=len, reverse=True)
 H_AT = re.compile(r'@(' + '|'.join(re.escape(h) for h in HANDLES) + r')(?![A-Za-z0-9_])', re.I) if HANDLES else None
 URL_RE = re.compile(r'https?://(?:www\.)?(?:x|twitter)\.com/([A-Za-z0-9_]{1,15})/status/(\d+)')
 

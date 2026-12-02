@@ -2,10 +2,10 @@ public_path,column,rule,cells
 adjudication/adjudication_ledger_public.csv,labeler_notes_B,R-CELL verbatim post text,4
 adjudication/mandatory_verification_queue.csv,lookup_url,R-URL rewritten,49
 classification/classifier_A/classification_A_labels.csv,grok_claim_basis,R-CELL verbatim post text,209
-classification/classifier_B/classification_B_labels.csv,alternative_reading,R-CELL account handle,2
+classification/classifier_B/classification_B_labels.csv,alternative_reading,R-CELL account handle,3
 classification/classifier_B/classification_B_labels.csv,alternative_reading,R-CELL verbatim post text,7
 classification/classifier_B/classification_B_labels.csv,grok_claim_basis,R-CELL verbatim post text,803
-classification/classifier_B/classification_B_labels.csv,labeler_notes,R-CELL account handle,2
+classification/classifier_B/classification_B_labels.csv,labeler_notes,R-CELL account handle,3
 classification/classifier_B/classification_B_labels.csv,labeler_notes,R-CELL verbatim post text,15
 classification/comparison/reply_comparison_labels.csv,alternative_reading_B,R-CELL verbatim post text,1
 classification/comparison/reply_comparison_labels.csv,labeler_notes_B,R-CELL verbatim post text,5

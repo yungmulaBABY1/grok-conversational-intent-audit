@@ -18,7 +18,7 @@ The private archive is preserved unchanged; no original file was edited, redacte
 ## Derivation rules (implemented in `scripts/build_public_release.py`)
 
 * **R-COL** – drop columns designed to carry post text, handles, display names, profile URLs or verbatim indicator/claim quotations. Status, label, disposition, reason, hash and ID columns are kept. Per-file dropped columns are listed in `PUBLIC_TO_ORIGINAL_MANIFEST.csv`.
-* **R-CELL** – in every remaining table cell, replace content with `[WITHHELD:verbatim-post-text]` if it contains any 8-word span found verbatim in a collected post, or `[WITHHELD:account-handle]` if it contains a non-Grok `@handle`. Counts per file/column: `withheld_cells_summary.csv`.
+* **R-CELL** – in every remaining table cell, replace content with `[WITHHELD:verbatim-post-text]` if it contains any 8-word span found verbatim in a collected post, or `[WITHHELD:account-handle]` if it contains a non-Grok `@handle` (post authors, and — since v1.0.0 — accounts @-mentioned in collected posts; this caught two tagged handles in classifier-B notes that the author-only list missed). Counts per file/column: `withheld_cells_summary.csv`.
 * **R-URL** – rewrite `x.com/<non-grok-handle>/status/<id>` to `x.com/i/status/<id>` (same post, no handle).
 * **R-TREE** – conversation tree keeps every ID, edge, branch and `participant_changed` flag; drops `prompting_human` handles.
 * **Guarded copies** – a byte-identical copy is only published if the same scans pass, unless explicitly allowed below. One file was refused by the guard (`guard_withheld_files.csv`).
