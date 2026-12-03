@@ -58,3 +58,15 @@ v1.1.0 adds material and changes nothing in v1.0.0. The technical report, the or
 Residual risk: the extension's public post IDs let anyone with X access rehydrate the posts, including A1's disclosures, as they can for every v1.0.0 post ID. Quoting and naming are minimized; the IDs are needed for verification.
 
 Note on the manifest: `scripts/build_public_release.py` regenerates only the v1.0.0 rows of `PUBLIC_TO_ORIGINAL_MANIFEST.csv`. The 12 v1.1.0 rows were appended separately: 7 byte-identical extension scripts and 5 derived extension tables, each mapped to its source file in the private verification package. The addenda, precedent registry, extension Markdown documents, supplementary index and `check_extension.py` are original v1.1.0 documentation or code, not derived from a private file, so like `README.md` and `REGULATORY_SOURCES.md` they have no manifest row.
+
+## v1.2.0 decisions (appended; editorial and disclosure revision)
+
+| Item | Decision | Reason |
+|---|---|---|
+| Technical report | **Kept byte-identical**; revised edition added as `reports/Committing_to_the_Bit_Technical_Report_v1.2.txt` | The report is a hash-pinned original artifact (sha256 `7cfe082e…9a87a`), and `build_public_release.py` copies it from the submission package. A new file follows the v1.1.0 approach (additions beside originals, not edits to them). |
+| Root-post link in the revised report | `x.com/i/status/<id>` form | Matches the README's handle-rewriting rule; the original report keeps its original link. |
+| Addendum A | Edited in place with a revision note; Sections 1–6 unchanged; README §11.8 text appended verbatim as §7 | Addendum A is v1.1.0 release documentation, not a derived research artifact; its v1.1.0 text stays at tag `v1.1.0` and its hash is recorded in `CHANGES.md`. |
+| README §2 finding order | Reordered with an explicit numbering map | Leads with the directly documented behaviour; external references to "finding 6" can be mapped. |
+| Indeterminate breakdown | Tabulated from existing columns only (Classifier A `reply_outcome_rule`; adjudicator `triggered` and `grounding_quality`) | No new judgments. The adjudication ledger has no outcome-rule column, so its split stays coarse; 63 adjudicated indeterminate outcomes with a determinate grounding label are not further divided. |
+| Reviewer comments | Published verbatim with the investigator's instruction and a response table | Provenance; the reviewer's dual role (Classifier A, protocol contributor) is disclosed in the file. |
+| `featured_evidence_index.csv`, ledgers, labels, figures, `public_metric_checks.csv` | **Unchanged** | No label or count changed. |

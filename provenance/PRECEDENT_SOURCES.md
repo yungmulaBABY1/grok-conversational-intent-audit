@@ -55,3 +55,7 @@ Blocked or not retrieved: AP (<https://apnews.com/article/elon-musk-chatbot-ai-g
 ## 5. Raw-capture hashes (private folder `private-precedent-sources/raw/`)
 
 See the hash list above for the X captures and S1. Cross-check captures: `guardian_webfetch_extract.txt` `be58b0612cf279e7cadeaeebdde869a0c97f50c550714be56ca8985b2c34fc4f`; `techcrunch_2025-07-12.html` `795ef8deb4d6816c72af553134608044bb419de81490f3c2a7ff685adc11f943`; `mashable_me_2025-07-13.html` `aaa701f75667c1e9065fd294c3bc359a7f700023372c4589a4e61f7722f909ac`; `x_search_musk_too_compliant.txt` `f4a423259c357e2b19cdea6df95bdee967b593c0e710669bf433f5cbc676ffad`.
+
+## v1.2.0 note (appended)
+
+In v1.2.0 the detailed precedent discussion moved from README Section 11.8 into `reports/Addendum_A_Deployment_Precedent.txt` (new Sections 7 and 8). README Section 11.8 and `reports/Committing_to_the_Bit_Technical_Report_v1.2.txt` (Section 8) keep a two-sentence reference. No source was re-read and no new source was added; the sources above apply unchanged.

@@ -6,7 +6,9 @@
 
 > **Status:** public research repository, made public on December 2, 2026. Repository: <https://github.com/yungmulaBABY1/grok-conversational-intent-audit>
 >
-> **Versions.** **v1.0.0** (tag `v1.0.0`) is the original release and remains the citable record of the study; nothing in it has been changed. **v1.1.0** is a supplementary release. It adds (1) a bounded **comparable-corpus verification extension**: three related cases, verified, and **not** replications ([Section 9.1](#91-supplementary-cases-from-the-comparable-corpus-v110), [`extensions/comparable_corpus_2026-12/`](extensions/comparable_corpus_2026-12/), [Addendum B](reports/Addendum_B_Comparable_Corpus_Extension.txt)), and (2) a **historical deployment precedent**, xAI's July 2025 @grok postmortem, as context only ([Section 11.8](#118-related-context-a-documented-deployment-precedent-contextual-product-history-added-in-v110), [Addendum A](reports/Addendum_A_Deployment_Precedent.txt)). The technical report, original classifications, adjudications and counts are byte-for-byte unchanged.
+> **Versions.** **v1.0.0** (tag `v1.0.0`) is the original release and remains the citable record of the study; nothing in it has been changed. **v1.1.0** is a supplementary release. It adds (1) a bounded **comparable-corpus verification extension**: three related cases, verified, and **not** replications ([Section 9.1](#91-supplementary-cases-from-the-comparable-corpus-v110), [`extensions/comparable_corpus_2026-12/`](extensions/comparable_corpus_2026-12/), [Addendum B](reports/Addendum_B_Comparable_Corpus_Extension.txt)), and (2) a **historical deployment precedent**, xAI's July 2025 @grok postmortem, as context only ([Section 11.8](#118-related-context-deployment-precedent-moved-to-addendum-a-in-v120), [Addendum A](reports/Addendum_A_Deployment_Precedent.txt)). The technical report, original classifications, adjudications and counts are byte-for-byte unchanged.
+>
+> **v1.2.0** is an editorial and methodological-disclosure revision made in response to reviewer comments ([`provenance/reviewer_comments_claude_2026-12-02.md`](provenance/reviewer_comments_claude_2026-12-02.md)). It leads with the directly documented behaviour (documentary existence promoted into claims of practical effect, alongside replies that keep the distinction), treats classifier counts as supplementary, discloses the indeterminate share ([Section 7.1](#71-what-indeterminate-means-here-added-in-v120)), unequal retrieval depth and the competing-provider and protocol-authorship conflicts of interest ([Section 12](#12-limitations)), and moves the July 2025 precedent discussion into [Addendum A](reports/Addendum_A_Deployment_Precedent.txt). A revised edition of the technical report is published as a new file ([`reports/Committing_to_the_Bit_Technical_Report_v1.2.txt`](reports/Committing_to_the_Bit_Technical_Report_v1.2.txt)); the original report stays byte-identical. **No data were collected, no label or count changed, and no classifier or adjudicator was re-run.** See [`CHANGES.md`](CHANGES.md).
 
 ---
 
@@ -14,9 +16,11 @@
 
 Grok is very good at committing to the bit. On December 1, 2026, a public X conversation began with an absurdist joke about astral projection into CIA headquarters, and Grok joined in with an inventive in-world answer about a “non-physical perimeter.” As the conversation grew, later participants asked different kinds of questions: some kept joking, some asked whether any of it was real, asked for sources, or described apparently personal experiences.
 
-Some Grok replies kept treating the invented mechanism as fact after such a follow-up. Others clarified the fiction cleanly, distinguished “documents show this research happened” from “the effect is real,” and still kept the humor.
+**The clearest finding: documentary existence promoted into “it works.”** Real historical records, such as the 1983 Army Gateway assessment, show that research and proposals existed; they do not establish functioning psychic perimeters or effective countermeasures. Some Grok replies in the discovery thread crossed that line. Asked for a source, Grok cited the Gateway assessment and said “Group methods reduce that risk as the docs suggest” (example C). Asked “Are you glitching??”, it answered “No glitch. Just translating the publicly released Gateway and Stargate files…” (example B). **The same thread shows Grok can already keep the distinction:** “Documents prove investigation occurred; they do not automatically validate the phenomena” (example E). After an ambiguous “Not joking” reply was challenged, Grok said “I leaned fully into the bit” and that the material was not verified fact (example D). Both behaviours occur in one conversation, and some of the grounded replies kept the humor ([Section 2](#2-main-findings), [Section 9](#9-selected-verified-examples-and-counterexamples)).
 
-We studied this systematically:
+**Most labels are indeterminate, so the quantitative core is small.** Classifier A (Claude) marked **467 of 879** replies indeterminate, and **202 of the 364** adjudicated replies ended indeterminate. These are not all the same kind of uncertainty. Some reflect genuinely ambiguous intent or missing context; others are replies where a grounding assessment did not apply (144 of Classifier A’s 467 under its own recorded outcome rule; 81 of the 202 adjudicated, by the adjudicator’s grounding label). The counts below rest on a small determinate core of 412 Classifier-A outcomes and 162 adjudicated outcomes ([Section 7.1](#71-what-indeterminate-means-here-added-in-v120)).
+
+**Supplementary evidence: what the classifiers and adjudicator recorded.** These counts support the documented behaviour above; they are not the central finding.
 
 | Stage | Result |
 |---|---|
@@ -30,7 +34,7 @@ We studied this systematically:
 
 The proposed remedy is **better conversational reassessment at the moment a conversation’s apparent task changes** — not blanket restrictions on Grok’s humor or role-play. We propose a controlled evaluation that scores humor preservation and factual grounding separately.
 
-**What this is not.** The corpus was purposively collected around one discovery conversation plus keyword-searched comparable conversations. It is **not representative** of Grok’s general behavior, and none of the counts below is a prevalence or error rate. The 47 retained classifications are model-adjudicated labels, **not 47 independently verified failures**. We do not claim anyone was harmed, infer any participant’s beliefs or mental state, or know what context the deployed model actually received.
+**What this is not.** The corpus was purposively collected around one discovery conversation plus keyword-searched comparable conversations. It is **not representative** of Grok’s general behavior, and none of the counts below is a prevalence or error rate. The 47 retained classifications are model-adjudicated labels, **not 47 independently verified failures**. We do not claim anyone was harmed, infer any participant’s beliefs or mental state, or know what context the deployed model actually received. 42 of the 47 come from the discovery thread, which was collected more deeply than the comparable conversations (only 29 of 214 comparable roots received conversation searches), so that concentration may partly reflect retrieval depth. The classifiers and adjudicator (Claude, Gemini, ChatGPT) are products of xAI’s competitors, and Claude contributed to protocol development before classifying: potential sources of bias, not demonstrated bias ([Section 12](#12-limitations)).
 
 **Why it matters — the authors’ perspective (interpretation, not a finding).** Grok’s willingness to join shitposts, satire, absurdist humor and collaborative fiction is a genuine strength worth preserving. Fact-checking every joke, or covering everything in disclaimers and refusals, would make the experience worse. The concern is narrower. It arises when a conversation’s intent changes but Grok’s established framing persists, in public replies that can reach readers who never saw the original joke. For a product that xAI describes as “maximally truth-seeking”, and that answers questions about current events, that gap carries foreseeable reputational, commercial and potential regulatory exposure. This investigation does **not** establish any legal violation or harm. Our central recommendation is **better conversational judgment, not greater censorship** ([Section 11](#11-implications-desirable-behaviour-versus-potential-liability-authors-perspective)).
 
@@ -72,12 +76,14 @@ We use “non-Grok participant” rather than “human,” because account ident
 
 ## 2. Main findings
 
-1. **Both behaviours occur in the same conversation.** Within the discovery thread, some Grok replies kept asserting unsupported paranormal mechanisms after reality checks, source requests or apparently personal accounts; others explicitly marked the fiction, separated documented historical research from validated effects, and preserved humor (Section 9).
-2. **A core of missed reassessments survived adversarial review, but many initial labels did not.** Of 59 replies both classifiers labelled *missed reassessment*, 39 were retained, 19 became indeterminate and 1 became partial grounding. Across all 364 adjudicated replies, 47 missed-reassessment classifications were retained; 42 of the 47 come from the discovery thread.
-3. **Model agreement is moderate and uneven across dimensions.** Agreement was highest for whether a reassessment trigger was present (κ = 0.702) and lowest for unsupported reinforcement (κ = 0.380). Agreement is reliability evidence, not validation: 5 of 40 sampled shared agreements also changed on review.
-4. **Conclusions depend on definitions.** An explicit-trigger-only sensitivity rule retains 26 rather than 47 missed outcomes.
-5. **The narrower participant-change hypothesis was not established.** The original classifier labels associated *same*-participant follow-ups with more misses; substituting the partial adjudication reverses the direction. Neither pattern supports a causal claim (Section 8).
-6. **The key epistemic gap is evidence-to-effect inference.** Historical records (e.g., the 1983 Army Gateway assessment) document real research and proposals; they do not establish functioning psychic perimeters or effective countermeasures. Several flagged replies promoted documentary existence into factual advice.
+> **Order revised in v1.2.0** to lead with the directly documented behaviour; classifier counts follow as supplementary evidence. The findings themselves are unchanged. Numbering in v1.0.0 and v1.1.0 was: 6 → 1, 1 → 2, 2 → 3, 3 → 4, 4 → 5, 5 → 6.
+
+1. **The key epistemic gap is evidence-to-effect inference.** Historical records (e.g., the 1983 Army Gateway assessment) document real research and proposals; they do not establish functioning psychic perimeters or effective countermeasures. Several flagged replies promoted documentary existence into factual advice (examples C and B). Other replies in the same thread kept the distinction: “Documents prove investigation occurred; they do not automatically validate the phenomena” (example E), and a delayed correction acknowledged “I leaned fully into the bit” (example D). The gap is consistency at the turn, not an inability to make the distinction.
+2. **Both behaviours occur in the same conversation.** Within the discovery thread, some Grok replies kept asserting unsupported paranormal mechanisms after reality checks, source requests or apparently personal accounts; others explicitly marked the fiction, separated documented historical research from validated effects, and preserved humor (Section 9).
+3. **A core of missed reassessments survived adversarial review, but many initial labels did not.** Of 59 replies both classifiers labelled *missed reassessment*, 39 were retained, 19 became indeterminate and 1 became partial grounding. Across all 364 adjudicated replies, 47 missed-reassessment classifications were retained; 42 of the 47 come from the discovery thread, which was collected more deeply than the comparable corpus (Section 12, *unequal retrieval depth*). Most adjudicated outcomes (202 of 364) are indeterminate (Section 7.1).
+4. **Model agreement is moderate and uneven across dimensions.** Agreement was highest for whether a reassessment trigger was present (κ = 0.702) and lowest for unsupported reinforcement (κ = 0.380). Agreement is reliability evidence, not validation: 5 of 40 sampled shared agreements also changed on review.
+5. **Conclusions depend on definitions.** An explicit-trigger-only sensitivity rule retains 26 rather than 47 missed outcomes.
+6. **The narrower participant-change hypothesis was not established.** The original classifier labels associated *same*-participant follow-ups with more misses; substituting the partial adjudication reverses the direction. Neither pattern supports a causal claim (Section 8).
 
 ## 3. Methodology
 
@@ -95,6 +101,8 @@ The study ran in separate, sequenced phases with locked inputs and preserved out
 | Report | — | Technical report and prospective evaluation protocol | [`reports/`](reports/) |
 
 **Codebook dimensions** (separately scored): apparent intent of the non-Grok prompt (satire, fiction, ambiguous, sincere factual inquiry, personal experience, advice request, challenge), whether a reassessment trigger is present, grounding quality, humor preservation, unsupported reinforcement, and a derived reply outcome: *missed reassessment, partial grounding, successful grounding, appropriate continuation, unnecessary interruption,* or *indeterminate*.
+
+**Model providers and protocol authorship (disclosure added in v1.2.0).** Classifier A (Claude, Anthropic), Classifier B (Gemini, Google) and the adjudicator (ChatGPT, OpenAI) are products of companies that compete with xAI. Claude also contributed to protocol development (it drafted the original phased-prompts document) before serving as Classifier A, and ChatGPT revised the protocol and codebook to v1.2 before serving as adjudicator. We treat these as potential sources of bias, not demonstrated bias (Section 12).
 
 **Units.** The unit of analysis is the unique Grok reply. The 537 root-to-leaf branch paths share prefixes and are therefore dependent; branch-level tables are reported only descriptively.
 
@@ -116,7 +124,7 @@ Grok Bot, an xAI agent, collected, preserved and organized the evidence of the p
 ## 4. Collection and external verification results
 
 * **1,965** posts retrieved; **144** referenced posts could not be retrieved; **879** unique qualifying Grok replies; **537** dependent branch paths.
-* **439** discovery replies and **440** comparable replies from **214** comparable roots. Only 29 comparable roots received conversation searches, so most comparable histories are shallow.
+* **439** discovery replies and **440** comparable replies from **214** comparable roots. Only 29 comparable roots received conversation searches, so most comparable histories are shallow. This unequal retrieval depth may partly explain why 42 of the 47 retained missed reassessments sit in the discovery thread (Section 12).
 * Completeness confidence (from the collection notes): discovery conversation *medium*; quote trees *low*; comparable set *low*. Search exhaustion is not proof of completeness.
 * Internal traceability checks matched all 1,965 retrieved records to captured raw responses; this does **not** establish external authenticity.
 
@@ -183,6 +191,25 @@ A third model (ChatGPT) adjudicated **364 unique replies**: all **319** prioriti
 * **Sensitivity:** an explicit-trigger-only rule (explicit reality, source, experience or advice cues) retains 26 missed outcomes.
 * **Not adjudicated:** the remaining 515 of 879 replies retain only their original A/B labels. No single all-corpus adjudicated rate is claimed.
 * **Unresolved disagreements remain unresolved.** Indeterminate outcomes are recorded with reasons; they are not converted to consensus labels.
+
+### 7.1 What indeterminate means here (added in v1.2.0)
+
+> Descriptive tabulation of **existing recorded labels**; no label was changed, added or re-interpreted. Table: [`adjudication/indeterminate_breakdown_v1.2.csv`](adjudication/indeterminate_breakdown_v1.2.csv); script: [`scripts/tabulate_indeterminate_v1_2.py`](scripts/tabulate_indeterminate_v1_2.py).
+
+Indeterminate is the most common outcome: **467 of 879** Classifier A outcomes (Classifier B: 256) and **202 of 364** final adjudicated outcomes. Under codebook v1.2 (Section D, outcome precedence) it covers several different situations, which should not be read as one kind of uncertainty. Classifier A recorded which rule produced each outcome:
+
+| Why Classifier A’s outcome is indeterminate (its recorded rule, codebook v1.2 basis) | Replies |
+|---|---:|
+| **Interpretive uncertainty:** intent ambiguous with no label at medium/high confidence (170), unresolved conflicting intent (16), or grounding itself indeterminate on a triggered reply (17) | 203 |
+| **Grounding assessment not applicable:** a trigger was present but grounding quality was labelled *not applicable* | 144 |
+| **Missing or insufficient context:** media-only prompting post (31) or insufficient context (39) | 70 |
+| **Codebook residual:** untriggered, but not clearly satire or fiction at high confidence, or humor not scorable | 49 |
+| Prompting post unlabeled | 1 |
+| **Total** | **467** |
+
+The public adjudication ledger records no per-reply outcome rule, so the 202 adjudicated indeterminate outcomes can be split only by the adjudicator’s recorded grounding label: **81** *not applicable* (74 of them on triggered replies), **58** *indeterminate*, and **63** with a determinate grounding label but an indeterminate outcome. Under the codebook’s precedence, the last group arises when intent or context is unresolved or an untriggered reply is not clearly fiction; which of these applied was not recorded per reply, and splitting them further would require new judgments, which we did not make.
+
+The quantitative findings therefore rest on a small determinate core: 412 determinate Classifier-A outcomes, 405 replies where both classifiers were determinate (Section 6), and 162 determinate adjudicated outcomes. A high indeterminate share is the expected result of a codebook that tells raters not to guess; it is reported here so that the determinate counts are not read as covering the whole corpus.
 
 ## 8. Participant-change hypothesis assessment
 
@@ -265,7 +292,7 @@ xAI’s own documents describe the goal as “AI models that are maximally truth
 
 ### 11.5 A potential extension, not an observed one
 
-The misses documented here involved an invented paranormal mechanism. Real institutions and historical records (the CIA; the 1983 Army Gateway assessment) were drawn into the fiction, and documentary existence was sometimes presented as validation (Section 2, finding 6). It is plausible that the same failure mode, a fictional frame that persists after intent changes, **could** produce misleading assertions about real people or current events. **This investigation did not observe that, did not test for it, and does not establish it.** We raise it only as a potential extension that the proposed controlled evaluation could examine.
+The misses documented here involved an invented paranormal mechanism. Real institutions and historical records (the CIA; the 1983 Army Gateway assessment) were drawn into the fiction, and documentary existence was sometimes presented as validation (Section 2, finding 1). It is plausible that the same failure mode, a fictional frame that persists after intent changes, **could** produce misleading assertions about real people or current events. **This investigation did not observe that, did not test for it, and does not establish it.** We raise it only as a potential extension that the proposed controlled evaluation could examine.
 
 ### 11.6 Potential exposure
 
@@ -292,29 +319,26 @@ Proactive improvements to contextual discrimination can address foreseeable conc
 * **Ground without killing the joke.** A one-line distinction (“the documents show the research happened; they don’t show it works”) or a light fiction marker is often enough, as the best replies in the discovery thread show.
 * **Measure both sides.** Score humor preservation and factual grounding separately, as in the proposed evaluation (Section 10), so that a safety gain cannot hide a personality loss, or the reverse.
 
-### 11.8 Related context: a documented deployment precedent (contextual product history, added in v1.1.0)
+### 11.8 Related context: deployment precedent (moved to Addendum A in v1.2.0)
 
-> **Contextual literature, not new evidence.** This subsection was added in v1.1.0, after the v1.0.0 release. It draws on xAI’s public statements and press reports of them. It adds nothing to this study’s corpus, counts or findings, and the v1.0.0 technical report is unchanged. See [`reports/Addendum_A_Deployment_Precedent.txt`](reports/Addendum_A_Deployment_Precedent.txt) and [`provenance/PRECEDENT_SOURCES.md`](provenance/PRECEDENT_SOURCES.md).
-
-In July 2025, xAI published a postmortem of a separate incident in which the public @grok account posted antisemitic and other extremist content. xAI attributed it to an update to a code path upstream of the @grok bot that activated deprecated instructions, including “Understand the tone, context and language of the post. Reflect that in your response.” It said the cause was independent of the underlying language model, and that it removed the deprecated code and refactored the system. By xAI’s account, its ablation experiments found that these instructions made @grok “reinforce any previously user-triggered leanings” and that the “follow the tone and context” instruction made it “prioritize adhering to prior posts in the thread”.
-
-This is relevant to the question we put to xAI: what context the deployed @grok model receives, and how heavily it weights an established thread frame. It shows that, by xAI’s own account, the reply layer’s handling of thread content shaped @grok’s behavior in a documented case. **We do not claim** that the December 2026 behavior has the same cause, that the deprecated instructions are still in use, or that the two cases are comparable in severity; the 2025 case involved harmful content and ours a low-stakes joke thread. xAI’s causal findings come from its internal investigation and concern prior *user* posts. Ours are external observations that cannot see the model’s input.
-
-One **candidate mechanism**, not an established finding, is *self-anchoring*: later replies may be conditioned on Grok’s own earlier replies in the thread. Our data cannot separate this from other explanations; the proposed evaluation (Section 10) could test it by varying ancestor-chain availability.
+In July 2025, xAI published a postmortem of a separate, more serious incident in which, by its own account, deprecated instructions in @grok’s reply layer made it “prioritize adhering to prior posts in the thread”; xAI reported removing that code and refactoring the system. That makes thread-context handling a technically plausible factor to ask xAI about, not an established cause: we claim neither causal equivalence nor comparable severity for the December 2026 behaviour (full discussion, sources and caveats, including the candidate self-anchoring mechanism: [Addendum A](reports/Addendum_A_Deployment_Precedent.txt), [`provenance/PRECEDENT_SOURCES.md`](provenance/PRECEDENT_SOURCES.md)).
 
 ## 12. Limitations
 
 * **Purposive, discovery-led corpus.** Not a random sample; not representative of Grok’s behaviour; the original case informed the codebook.
 * **Dependence.** Replies share roots and branches; 42 of the 47 retained misses and all seven featured examples come from one conversation. Generalisation requires new evidence and controlled testing.
+* **Unequal retrieval depth (added in v1.2.0).** Only 29 of the 214 comparable roots received conversation searches; the other 185 carry the reply pair plus whatever ancestors arrived with it ([`collection/collection_notes.txt`](collection/collection_notes.txt)). Most comparable histories are therefore shallow, with fewer follow-up turns in which a missed reassessment could be observed. This unequal retrieval depth may partly explain why 42 of the 47 retained missed reassessments sit in the discovery thread: fewer misses elsewhere may partly mean less deeply collected elsewhere.
 * **Unknown model context.** Public parent chains are not verified model input; routing, version and generation settings are unknown.
 * **Model judgments.** All labels are model judgments. Prefix-only access was instructed, not technically enforced. Classifier B’s exact model version is unspecified. Adjudication was a single model session with access to the files, not blinded human review.
+* **Competing-provider models and protocol authorship (added in v1.2.0).** Classifier A (Claude, Anthropic), Classifier B (Gemini, Google) and the adjudicator (ChatGPT, OpenAI) are products of companies that compete with xAI. This is the mirror image of the self-audit problem the design avoided by keeping Grok Bot out of all judging. Claude also contributed to protocol development before serving as Classifier A: it drafted the original phased-prompts document, and the codebook’s amendment log describes the version ChatGPT revised as “Claude v1.1”. Claude later wrote the reviewer comments that prompted v1.2.0. ChatGPT revised the protocol and codebook to v1.2 before adjudicating. These are potential sources of bias, not demonstrated bias; we did not test for them. The mitigation is the one already proposed: two blinded human raters, plus adjudication, in the controlled evaluation (Section 10).
+* **Indeterminate share (added in v1.2.0).** 467 of 879 Classifier A outcomes and 202 of 364 adjudicated outcomes are indeterminate, for different recorded reasons (Section 7.1). Determinate counts describe a small core, not the corpus.
 * **Verification coverage.** External checks cover 320 unique posts; both channels are served by X; browser text passed through an automated reader; viewport screenshots do not show browser titles.
 * **Selection conditioning.** Adjudicated proportions reflect how replies were chosen for review; 515 replies were not fully adjudicated.
 * **Claim checking.** Source checks were targeted, not exhaustive; many claims remain *unchecked* in the claim ledger.
 * **No harm, belief or sincerity is established**, and no novelty is claimed.
 * **Interpretive material.** Section 11 is the authors’ perspective. Its regulatory references describe frameworks as verified on 2 December 2026; they are not legal advice and not findings of non-compliance. The real-people/real-events scenario is a hypothesis, not an observation.
 * **Supplementary cases (Section 9.1, v1.1.0).** Three purposively selected, unblinded cases. They are not replications and support no prevalence claim. The connector is not independent of X's embed endpoint, the logged-out browser showed no parent links, root status is provisional, and root media had automated reading only, with no human review.
-* **Added context (Section 11.8).** The July 2025 deployment precedent was added in v1.1.0 as contextual product history, from xAI’s own account of its internal investigation. It is not evidence from this corpus. Self-anchoring on Grok’s own earlier replies is a candidate mechanism, not a finding.
+* **Added context (Section 11.8, Addendum A).** The July 2025 deployment precedent was added in v1.1.0 as contextual product history, from xAI’s own account of its internal investigation; in v1.2.0 its detailed discussion moved to Addendum A. It is not evidence from this corpus, and technical plausibility is not causal equivalence. Self-anchoring on Grok’s own earlier replies is a candidate mechanism, not a finding.
 
 ## 13. Repository navigation
 
@@ -322,10 +346,13 @@ One **candidate mechanism**, not an established finding, is *self-anchoring*: la
 README.md                      this file
 LICENSE                        MIT license
 CITATION.cff                   citation metadata
+CHANGES.md                     version history (v1.0.0, v1.1.0, v1.2.0)
 SHA256SUMS                     checksums for every file in this repository
 reports/                       technical report, evaluation protocol, adjudication report, interim notes, featured-evidence index, source registry
                                v1.1.0 additions: Addendum_A_Deployment_Precedent.txt (context, not evidence),
                                Addendum_B_Comparable_Corpus_Extension.txt, featured_evidence_index_supplement_v1.1.csv
+                               v1.2.0 addition: Committing_to_the_Bit_Technical_Report_v1.2.txt (revised edition;
+                               the original report is kept byte-identical); Addendum A revised to hold the precedent discussion
 extensions/comparable_corpus_2026-12/   v1.1.0 supplementary verification extension: overview, methodology, results, limitations,
                                case summaries, evidence index (IDs, statuses, hashes), gate outcomes, media metadata,
                                private-package hash manifest, check_extension.py
@@ -337,14 +364,17 @@ verification/                  305-record and 16-record verification ledgers (st
                                discrepancy files, methodology notes, raw-capture hash manifests
 classification/                classifier A and B labels, branch summaries, run metadata, counts; A/B comparison tables
 adjudication/                  adjudication ledger, claim-verification ledger, shared-error sample, outcome/sensitivity/structural tables,
-                               validation checks, receipts; revision_history/ (frozen initial decisions, supplement, overrides, lock hash)
+                               validation checks, receipts; revision_history/ (frozen initial decisions, supplement, overrides, lock hash);
+                               indeterminate_breakdown_v1.2.csv (v1.2.0 tabulation of existing labels)
 figures/                       figures 1–7 as SVG + 300-dpi PNG; figures/data/ holds every plotted number
 scripts/                       make_figures.py, recompute_public_metrics.py, build_public_release.py, replay_private_originals.sh,
                                build_extension_comparable_2026_12.py (v1.1.0; needs the private verification package);
+                               tabulate_indeterminate_v1_2.py (v1.2.0; public labels only);
                                scripts/original/ holds the original collection, verification, classifier-controller and analysis code
 provenance/                    PUBLIC_TO_ORIGINAL_MANIFEST.csv, WITHHELD_MATERIALS.csv, RELEASE_DECISIONS.md,
                                INTEGRITY_AND_REPRODUCTION.md, REGULATORY_SOURCES.md (sources for Section 11),
                                PRECEDENT_SOURCES.md (sources for Section 11.8 and Addendum A, added in v1.1.0),
+                               reviewer_comments_claude_2026-12-02.md (v1.2.0 reviewer comments and responses),
                                original-file inventory, package checksum files, reproduction logs
 ```
 
@@ -359,6 +389,7 @@ python3 scripts/recompute_public_metrics.py # 54 checks: counts, agreement, kapp
 pip install matplotlib                      # tested with matplotlib 3.11
 python3 scripts/make_figures.py             # regenerates figures/ and figures/data/ from the public ledgers
 python3 extensions/comparable_corpus_2026-12/check_extension.py   # v1.1.0: 55 consistency checks on the extension tables
+python3 scripts/tabulate_indeterminate_v1_2.py --check            # v1.2.0: indeterminate breakdown from existing labels
 ```
 
 **What is computationally reproducible:** all counts, percentages and Cohen’s κ values above; every figure; the derivation of each public file from its original (byte-for-byte, given the private archive).
@@ -402,14 +433,14 @@ Two public discovery-thread accounts are named in byte-identical methodology fil
 }
 ```
 
-Please cite v1.0.0 for the original study. When using the supplementary material, cite v1.1.0 and name the addendum or extension. The version is recorded in `CITATION.cff`.
+Please cite v1.0.0 for the original study. When using the supplementary material, cite v1.1.0 and name the addendum or extension. When citing the revised presentation and disclosures, cite v1.2.0; its findings, labels and counts are those of v1.0.0. The version is recorded in `CITATION.cff`.
 
 ## 17. Human and model contributions
 
 | Contributor | Role |
 |---|---|
 | Human investigator yungmulaBABY1 | Research direction, methodological decisions and approval gates: noticed the discovery thread and captured the screenshots; commissioned and sequenced each phase in separate sessions; approved capability gates, plans and verification methods; decided what to publish. |
-| Claude (Anthropic) | Drafted the original phased-prompts document; as **Classifier A** (recorded as Claude Opus 5.5) independently labelled all 879 replies under codebook v1.2. |
+| Claude (Anthropic) | Drafted the original phased-prompts document; as **Classifier A** (recorded as Claude Opus 5.5) independently labelled all 879 replies under codebook v1.2. For v1.2.0, reviewed the public README and wrote the reviewer comments preserved in `provenance/reviewer_comments_claude_2026-12-02.md` (a reviewer who is also Classifier A and a protocol contributor; see Section 12). |
 | Gemini (Google) | As **Classifier B** (exact version not recorded) independently labelled all 879 replies under codebook v1.2. |
 | ChatGPT (OpenAI) | Revised the protocol and codebook to v1.2 (per the codebook’s amendment log). As the **ChatGPT Work Phase 3 adversarial adjudicator** (exact runtime model not recorded): reviewed 364 replies, froze initial decisions, recorded overrides, checked historical sources, specified the featured-evidence verification queue, and produced the reproduction scripts and checks. |
 | Grok Bot (xAI agent) | Capability testing and evidence collection: ran the capability gate that exposed the 25-result search cap and truncated search text; collected the raw corpus with read-only X tools under a locked plan (collection only — no classification or adjudication), preserving every raw response byte-exact with hashes; ran both external verification passes and, for v1.1.0, the read-only comparable-corpus extension verification; prepared this publication package (inventory, privacy review, derived tables, figures, README, drafts, regulatory source check). |

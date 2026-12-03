@@ -4,8 +4,8 @@ title: "Committing to the Bit: Persistent Conversational Framing and Intent Reas
 type: dataset
 authors:
   - name: "yungmulaBABY1"
-version: "1.1.0"
+version: "1.2.0"
 date-released: "2026-12-02"
 url: "https://github.com/yungmulaBABY1/grok-conversational-intent-audit"
-abstract: "Independent observational audit of 879 public Grok replies on X, independently classified by two model classifiers and subjected to model-based adversarial adjudication. Purposively collected; not representative; no prevalence, causal or harm claims. Version 1.1.0 is a supplementary release adding a bounded three-case comparable-corpus verification extension (not replications) and historical deployment context; the v1.0.0 study is unchanged."
+abstract: "Independent observational audit of 879 public Grok replies on X, independently classified by two model classifiers and subjected to model-based adversarial adjudication. Purposively collected; not representative; no prevalence, causal or harm claims. Version 1.1.0 is a supplementary release adding a bounded three-case comparable-corpus verification extension (not replications) and historical deployment context; the v1.0.0 study is unchanged. Version 1.2.0 is an editorial and methodological-disclosure revision (findings reordered to lead with documented behaviour; indeterminate share, unequal retrieval depth and competing-provider and protocol-authorship conflicts of interest disclosed; precedent discussion moved to Addendum A); no data, labels or counts changed."
 keywords: [Grok, conversational intent, humor, factual grounding, model behavior, audit]

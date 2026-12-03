@@ -66,3 +66,15 @@ Run with `scripts/replay_private_originals.sh` on copies extracted to a scratch 
 | Private comparable-corpus package | `sha256sum -c SHA256SUMS` 192/192 OK; ZIP sha256 `8b38237a…f09e` unchanged |
 | `scripts/build_extension_comparable_2026_12.py` | Rebuilt the three derived extension tables from the private package; byte-identical to the published copies |
 | `extensions/comparable_corpus_2026-12/check_extension.py` | 55/55 passed |
+
+## v1.2.0 editorial release checks (staged; run 2 Dec 2026, PT)
+
+| Check | Result |
+|---|---|
+| v1.1.0 files | Every file at v1.1.0 (26fff01) is byte-identical in v1.2.0 except `README.md`, `CITATION.cff`, `SHA256SUMS`, `reports/Addendum_A_Deployment_Precedent.txt` (revision note and appended §7–8) and three append-only provenance files (`RELEASE_DECISIONS.md`, `PRECEDENT_SOURCES.md`, this file) |
+| Technical report | sha256 `7cfe082e5b6669772b1f67870cca9a060b4bea5db44afaa4f6715b4fc9f9a87a` (unchanged) |
+| `scripts/recompute_public_metrics.py` | 54/54 passed (original numbers unchanged; `public_metric_checks.csv` byte-identical) |
+| `scripts/tabulate_indeterminate_v1_2.py --check` | `adjudication/indeterminate_breakdown_v1.2.csv` matches |
+| `extensions/comparable_corpus_2026-12/check_extension.py` | 55/55 passed |
+| `scripts/make_figures.py` | Not re-run: no plotted input changed; figure files match `SHA256SUMS` |
+| Private replay | **Not re-run** for v1.2.0: no derived file changed |
